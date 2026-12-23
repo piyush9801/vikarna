@@ -52,9 +52,13 @@ The masters were first drawn by the geometry in `sources/letters.py`, `extras.py
 
 ## How it was made
 
-**Vikarna was designed by Piyush Kumar and Aayush Kumar.** Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
+**Vikarna was designed by Piyush Kumar and Aayush Kumar** through a geometric approach to type design.
 
-**AI tools were used to make it.** The outlines, spacing, kerning, build code and images were produced with Claude, an AI model by Anthropic, under their direction. The letters are drawn as geometry in code. No image generator was used, and no outlines were taken from another font.
+The design process began with visual research, defining the proportions, typographic grid and structural principles of the letterforms. Each character was developed and refined to achieve consistency in stroke weight, optical balance, curves, counters and negative space.
+
+The letterforms were developed through geometric construction, with careful refinement of Bézier curves, anchor points, spacing and kerning to ensure visual consistency and typographic balance across all weights and styles. Vikarna features original letterforms, without borrowing outlines from existing typefaces.
+
+AI tools were used: the outlines, spacing, kerning, build code and images were made with them, under the designers' direction.
 
 **References.** Inter set the height of the small letters, the sturdiness of Regular and the grey of a paragraph. Helvetica, Helvetica Neue and Futura were measured for scale. Three pictures of lettering were followed as ideas: their makers are not known to us. [documentation/DESIGN-RECORD.md](documentation/DESIGN-RECORD.md) says what was taken from each, what was not, and what cannot be known.
 
