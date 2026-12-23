@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dcaron.round" format="2">
+  <advance width="762"/>
+  <outline>
+    <component base="d.round"/>
+    <component base="apostrophemod" xOffset="606" yOffset="621"/>
+  </outline>
+</glyph>

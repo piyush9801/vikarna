@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="aogonek.ss02" format="2">
+  <advance width="556"/>
+  <anchor x="307" y="540" name="top"/>
+  <anchor x="217" y="0" name="bottom"/>
+  <outline>
+    <component base="a.ss02"/>
+    <component base="uni0328" xOffset="618"/>
+  </outline>
+</glyph>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1EB2" format="2">
+  <advance width="680"/>
+  <unicode hex="1EB2"/>
+  <anchor x="340" y="0" name="bottom"/>
+  <anchor x="574" y="0" name="ogonek"/>
+  <anchor x="340" y="996" name="top"/>
+  <outline>
+    <component base="A"/>
+    <component base="breve_hook" xOffset="540" yOffset="180"/>
+  </outline>
+</glyph>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="y" format="2">
+  <advance width="482"/>
+  <unicode hex="0079"/>
+  <anchor x="241" y="540" name="top"/>
+  <anchor x="358" y="0" name="dot"/>
+  <anchor x="241" y="-188" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="128" y="-180" type="line"/>
+      <point x="243" y="-180" type="line"/>
+      <point x="484" y="540" type="line"/>
+      <point x="369" y="540" type="line"/>
+      <point x="262" y="184" type="line"/>
+      <point x="158" y="540" type="line"/>
+      <point x="-2" y="540" type="line"/>
+      <point x="190" y="7" type="line"/>
+    </contour>
+  </outline>
+</glyph>

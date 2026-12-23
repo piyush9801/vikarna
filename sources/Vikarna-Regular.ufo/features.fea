@@ -1,0 +1,73 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn ROM;
+languagesystem latn MOL;
+
+@TOPMARK = [acutecomb gravecomb uni0302 uni030C tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni0312 hookabovecomb];
+@LOWMARK = [uni0326 uni0327 uni0328 dotbelowcomb uni0329 uni0331 uni0330 uni032D uni032E uni0324 uni0325 uni031B];
+
+feature ccmp {
+  lookup pasted {
+    sub uniFB00 by f f;
+    sub uniFB01 by f i;
+    sub uniFB02 by f l;
+    sub uniFB03 by f f i;
+    sub uniFB04 by f f l;
+  } pasted;
+  lookup softdot {
+    sub uni0268' @TOPMARK by uni0268.dotless;
+    sub uni0268' @LOWMARK @TOPMARK by uni0268.dotless;
+    sub [i j]' @TOPMARK by [dotlessi uni0237];
+    sub [i j]' @LOWMARK @TOPMARK by [dotlessi uni0237];
+    sub [i j]' @LOWMARK @LOWMARK @TOPMARK by [dotlessi uni0237];
+    sub iogonek' @TOPMARK by dotlessi uni0328;
+    sub uni1E2D' @TOPMARK by dotlessi uni0330;
+    sub uni1E2D' @LOWMARK @TOPMARK by dotlessi uni0330;
+    sub uni1ECB' @TOPMARK by dotlessi dotbelowcomb;
+    sub uni1ECB' @LOWMARK @TOPMARK by dotlessi dotbelowcomb;
+    sub iogonek' @LOWMARK @TOPMARK by dotlessi uni0328;
+  } softdot;
+} ccmp;
+
+feature locl {
+  script latn;
+  language ROM;
+    lookup commabelow { sub [Scedilla scedilla uni0162 uni0163] by [uni0218 uni0219 uni021A uni021B]; } commabelow;
+  language MOL;
+    lookup commabelow;
+} locl;
+
+feature sups { sub [zero one two three four five six seven eight nine plus minus equal parenleft parenright n] by [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079 uni207A uni207B uni207C uni207D uni207E uni207F]; } sups;
+feature subs { sub [zero one two three four five six seven eight nine plus minus equal parenleft parenright] by [uni2080 uni2081 uni2082 uni2083 uni2084 uni2085 uni2086 uni2087 uni2088 uni2089 uni208A uni208B uni208C uni208D uni208E]; } subs;
+feature numr { sub [zero one two three four five six seven eight nine] by [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079]; } numr;
+feature dnom { sub [zero one two three four five six seven eight nine] by [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom]; } dnom;
+
+feature frac {
+  lookup numerators { sub [zero one two three four five six seven eight nine] by [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079]; } numerators;
+  lookup line { sub slash by fraction; } line;
+  lookup denominators { sub [fraction zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom] [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079]' by [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom]; } denominators;
+} frac;
+
+feature ordn { sub [zero one two three four five six seven eight nine] [A a]' by ordfeminine; sub [zero one two three four five six seven eight nine] [O o]' by ordmasculine; } ordn;
+feature case { sub [hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright guilsinglleft guilsinglright guillemotleft guillemotright periodcentered bullet exclamdown questiondown at] by [hyphen.case endash.case emdash.case parenleft.case parenright.case bracketleft.case bracketright.case braceleft.case braceright.case guilsinglleft.case guilsinglright.case guillemotleft.case guillemotright.case periodcentered.case bullet.case exclamdown.case questiondown.case at.case]; } case;
+feature zero { sub [zero zero.tf] by [zero.zero zero.zero.tf]; } zero;
+feature dlig { sub hyphen greater by uni2192; sub less hyphen by uni2190; } dlig;
+
+feature tnum { sub [zero one two three four five six seven eight nine] by [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf]; } tnum;
+feature pnum { sub [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf] by [zero one two three four five six seven eight nine]; } pnum;
+feature ss01 {
+  featureNames { name "Round E and square W"; };
+  sub [E W Egrave Eacute Ecircumflex Edieresis Emacron Ebreve Edotaccent Eogonek Ecaron Wcircumflex uni0228 uni1E16 uni1E18 uni1E1A uni1E1C Wgrave Wacute Wdieresis uni1E86 uni1E88 uni1EB8 uni1EBA uni1EBC uni1EBE uni1EC0 uni1EC2 uni1EC4 uni1EC6] by [E.ss01 W.ss01 Egrave.ss01 Eacute.ss01 Ecircumflex.ss01 Edieresis.ss01 Emacron.ss01 Ebreve.ss01 Edotaccent.ss01 Eogonek.ss01 Ecaron.ss01 Wcircumflex.ss01 uni0228.ss01 uni1E16.ss01 uni1E18.ss01 uni1E1A.ss01 uni1E1C.ss01 Wgrave.ss01 Wacute.ss01 Wdieresis.ss01 uni1E86.ss01 uni1E88.ss01 uni1EB8.ss01 uni1EBA.ss01 uni1EBC.ss01 uni1EBE.ss01 uni1EC0.ss01 uni1EC2.ss01 uni1EC4.ss01 uni1EC6.ss01];
+} ss01;
+feature ss02 {
+  featureNames { name "Round a"; };
+  sub [a agrave aacute acircumflex atilde adieresis aring amacron abreve aogonek uni01CE uni01DF uni01E1 aringacute uni0227 uni1E01 uni1EA1 uni1EA3 uni1EA5 uni1EA7 uni1EA9 uni1EAB uni1EAD uni1EAF uni1EB1 uni1EB3 uni1EB5 uni1EB7] by [a.ss02 agrave.ss02 aacute.ss02 acircumflex.ss02 atilde.ss02 adieresis.ss02 aring.ss02 amacron.ss02 abreve.ss02 aogonek.ss02 uni01CE.ss02 uni01DF.ss02 uni01E1.ss02 aringacute.ss02 uni0227.ss02 uni1E01.ss02 uni1EA1.ss02 uni1EA3.ss02 uni1EA5.ss02 uni1EA7.ss02 uni1EA9.ss02 uni1EAB.ss02 uni1EAD.ss02 uni1EAF.ss02 uni1EB1.ss02 uni1EB3.ss02 uni1EB5.ss02 uni1EB7.ss02];
+} ss02;
+feature ss03 {
+  featureNames { name "Round y"; };
+  sub [y yacute ydieresis ycircumflex uni0233 uni1E8F uni1E99 ygrave uni1EF5 uni1EF7 uni1EF9] by [y.ss03 yacute.ss03 ydieresis.ss03 ycircumflex.ss03 uni0233.ss03 uni1E8F.ss03 uni1E99.ss03 ygrave.ss03 uni1EF5.ss03 uni1EF7.ss03 uni1EF9.ss03];
+} ss03;
+feature ss04 {
+  featureNames { name "Stem melts into the bowl of b d p q"; };
+  sub [b d p q dcroat dcaron uni0253 uni0257 uni0256] by [b.round d.round p.round q.round dcroat.round dcaron.round uni0253.round uni0257.round uni0256.round];
+} ss04;

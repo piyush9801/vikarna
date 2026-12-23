@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="W.ss01" format="2">
+  <advance width="914"/>
+  <anchor x="457" y="720" name="top"/>
+  <anchor x="457" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="822" y="720" type="line"/>
+      <point x="794" y="720" type="line"/>
+      <point x="794" y="0" type="line"/>
+      <point x="822" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="120" y="720" type="line"/>
+      <point x="92" y="720" type="line"/>
+      <point x="92" y="0" type="line"/>
+      <point x="120" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="822" y="0" type="line"/>
+      <point x="459" y="363" type="line"/>
+      <point x="96" y="0" type="line"/>
+      <point x="120" y="0" type="line"/>
+      <point x="446" y="326" type="line"/>
+      <point x="772" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>
