@@ -47,7 +47,7 @@ The masters were first drawn by the geometry in `sources/letters.py`, `extras.py
 ## Known limits
 
 - For outlined text, use the fixed weights. A variable font is made of overlapping parts, and an outline shows them.
-- Capitals with stacked accents, as in Vietnamese or Yoruba, need a line height of 1.2 or more.
+- Capitals with stacked accents, as in Vietnamese or Yoruba, need a line height of 1.25 or more.
 - Black headlines can be tightened to about -2 percent before letters start to touch.
 
 ## How it was made
