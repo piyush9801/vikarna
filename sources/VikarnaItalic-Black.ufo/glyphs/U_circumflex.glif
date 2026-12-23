@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ucircumflex" format="2">
-  <advance width="714"/>
+  <advance width="775"/>
   <unicode hex="00DB"/>
-  <anchor x="697" y="626" name="horn"/>
-  <anchor x="312" y="0" name="bottom"/>
-  <anchor x="332" y="0" name="ogonek"/>
-  <anchor x="476" y="985" name="top"/>
+  <anchor x="758" y="626" name="horn"/>
+  <anchor x="342" y="0" name="bottom"/>
+  <anchor x="365" y="0" name="ogonek"/>
+  <anchor x="506" y="986" name="top"/>
   <outline>
     <component base="U"/>
-    <component base="uni0302" xOffset="587" yOffset="180"/>
+    <component base="uni0302" xOffset="639" yOffset="180"/>
   </outline>
 </glyph>

@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflex_grave" format="2">
-  <anchor x="-155" y="540" name="_top"/>
-  <anchor x="-111" y="804" name="top"/>
+  <anchor x="-177" y="540" name="_top"/>
+  <anchor x="-131" y="816" name="top"/>
   <outline>
     <contour>
-      <point x="-312" y="580" type="line"/>
-      <point x="-242" y="580" type="line"/>
-      <point x="-148" y="654" type="line"/>
-      <point x="-78" y="580" type="line"/>
-      <point x="39" y="580" type="line"/>
-      <point x="-110" y="738" type="line"/>
+      <point x="-336" y="580" type="line"/>
+      <point x="-262" y="580" type="line"/>
+      <point x="-169" y="653" type="line"/>
+      <point x="-100" y="580" type="line"/>
+      <point x="17" y="580" type="line"/>
+      <point x="-133" y="738" type="line"/>
     </contour>
     <contour>
-      <point x="-219" y="707" type="line"/>
-      <point x="-300" y="804" type="line"/>
-      <point x="-362" y="751" type="line"/>
-      <point x="-281" y="654" type="line"/>
+      <point x="-231" y="710" type="line"/>
+      <point x="-320" y="816" type="line"/>
+      <point x="-385" y="761" type="line"/>
+      <point x="-296" y="654" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Atilde" format="2">
-  <advance width="680"/>
+  <advance width="746"/>
   <unicode hex="00C3"/>
-  <anchor x="295" y="0" name="bottom"/>
-  <anchor x="494" y="0" name="ogonek"/>
-  <anchor x="445" y="902" name="top"/>
+  <anchor x="328" y="0" name="bottom"/>
+  <anchor x="527" y="0" name="ogonek"/>
+  <anchor x="479" y="906" name="top"/>
   <outline>
     <component base="A"/>
-    <component base="tildecomb" xOffset="570" yOffset="180"/>
+    <component base="tildecomb" xOffset="625" yOffset="180"/>
   </outline>
 </glyph>

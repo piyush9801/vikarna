@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EF7.ss03" format="2">
-  <advance width="586"/>
-  <anchor x="531" y="0" name="dot"/>
-  <anchor x="208" y="-200" name="bottom"/>
-  <anchor x="370" y="776" name="top"/>
+  <advance width="635"/>
+  <anchor x="585" y="0" name="dot"/>
+  <anchor x="231" y="-200" name="bottom"/>
+  <anchor x="393" y="776" name="top"/>
   <outline>
     <component base="y.ss03"/>
-    <component base="hookabovecomb" xOffset="486"/>
+    <component base="hookabovecomb" xOffset="531"/>
   </outline>
 </glyph>

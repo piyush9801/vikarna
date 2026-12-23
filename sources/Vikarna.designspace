@@ -15,8 +15,8 @@
       <map input="500" output="80"/>
       <map input="600" output="91"/>
       <map input="700" output="104"/>
-      <map input="800" output="117"/>
-      <map input="900" output="130"/>
+      <map input="800" output="137"/>
+      <map input="900" output="170"/>
     </axis>
   </axes>
   <rules>
@@ -51,10 +51,16 @@
         <dimension name="Weight" xvalue="70"/>
       </location>
     </source>
+    <source filename="Vikarna-Bold.ufo" name="Vikarna-Bold" familyname="Vikarna" stylename="Bold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
     <source filename="Vikarna-Black.ufo" name="Vikarna-Black" familyname="Vikarna" stylename="Black">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </source>
     <source filename="VikarnaTitle-Thin.ufo" name="VikarnaTitle-Thin" familyname="Vikarna" stylename="Thin">
@@ -69,10 +75,16 @@
         <dimension name="Weight" xvalue="70"/>
       </location>
     </source>
+    <source filename="VikarnaTitle-Bold.ufo" name="VikarnaTitle-Bold" familyname="Vikarna" stylename="Bold">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
     <source filename="VikarnaTitle-Black.ufo" name="VikarnaTitle-Black" familyname="Vikarna" stylename="Black">
       <location>
         <dimension name="Optical Size" xvalue="48"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </source>
   </sources>
@@ -122,13 +134,13 @@
     <instance name="Vikarna ExtraBold" familyname="Vikarna" stylename="ExtraBold" filename="instances/Vikarna-ExtraBold.ufo" stylemapfamilyname="Vikarna ExtraBold" stylemapstylename="regular">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="117"/>
+        <dimension name="Weight" xvalue="137"/>
       </location>
     </instance>
     <instance name="Vikarna Black" familyname="Vikarna" stylename="Black" filename="instances/Vikarna-Black.ufo" stylemapfamilyname="Vikarna Black" stylemapstylename="regular">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </instance>
   </instances>

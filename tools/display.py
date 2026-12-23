@@ -1,8 +1,8 @@
 """python tools/display.py : the last step of the build.
-1. The fixed text fonts: letters whose parts lie over each other are marked as such.
+1. The fixed text fonts: steps of one unit in the middle of an edge are taken out, and letters whose parts lie over each other are marked as such.
 2. The headline cut as its own family, Vikarna Title: eighteen fixed fonts and two variable ones, for apps that cannot choose an optical size by themselves.
 3. Web fonts of everything that changed."""
-import os, glob, pathops, yaml; from array import array; from multiprocessing import Pool
+import os, glob, math, pathops, yaml; from array import array; from multiprocessing import Pool
 from fontTools import subset
 from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont; from fontTools.ttLib.removeOverlaps import removeOverlaps
 from fontTools.ttLib.tables import _g_l_y_f as G
@@ -32,8 +32,38 @@ def single(c, P, F):          # drops a point only where that cannot move the cu
         else: i += 1
     return c
 
+def level(f):          # merging parts on whole units can leave a step of one unit in the middle of an edge: its two points become one place. No point is taken out, screen hints count them
+    g = f['glyf']; done = 0
+    for n in f.getGlyphOrder():
+        q = g[n]
+        if q.isComposite() or q.numberOfContours < 1: continue
+        P, F, a, hit = q.coordinates, q.flags, 0, False
+        for e in q.endPtsOfContours:
+            m = e-a+1; at = lambda j: a+(j-a) % m
+            for i in range(a, e+1):
+                j, h, k = at(i+1), at(i-1), at(i+2)
+                if m < 5 or not (F[i] & 1 and F[j] & 1) or not 0 < math.dist(P[i], P[j]) <= 2.3: continue
+                d, u, v = (P[j][0]-P[i][0], P[j][1]-P[i][1]), (P[i][0]-P[h][0], P[i][1]-P[h][1]), (P[k][0]-P[j][0], P[k][1]-P[j][1]); lu, lv = math.hypot(*u), math.hypot(*v)
+                if min(lu, lv) < 2 or abs(u[0]*v[1]-u[1]*v[0]) > .12*lu*lv or u[0]*v[0]+u[1]*v[1] < 0 or abs(u[0]*d[1]-u[1]*d[0]) < .4*lu: continue
+                if lv >= lu: P[j] = P[i]          # the longer edge gives way
+                else: P[i] = P[j]
+                hit = True; done += 1
+            a = e+1
+        if hit: q.recalcBounds(g)
+    return done
+
+def rooted(q, g):          # a round outline of handles only is allowed, but old programs stumble on it: it gets one real point, between two handles where that is a whole unit
+    P, F, ends, a, new = list(q.coordinates), list(q.flags), [], 0, ([], [])
+    for e in q.endPtsOfContours:
+        c = list(range(a, e+1)); a = e+1; p, f = [P[i] for i in c], [F[i] for i in c]
+        if p and not any(z & 1 for z in f):
+            m = len(p); mid = lambda i: (p[i-1][0]+p[i][0], p[i-1][1]+p[i][1]); i = next((i for i in range(m) if mid(i)[0] % 2 == mid(i)[1] % 2 == 0), 0); x, y = mid(i)
+            p, f = [(round(x/2), round(y/2))]+p[i:]+p[:i], [1]+f[i:]+f[:i]
+        new[0].extend(p); new[1].extend(f); ends.append(len(new[0])-1)
+    if len(new[0]) > len(P): q.coordinates = G.GlyphCoordinates(new[0]); q.flags = array('B', new[1]); q.endPtsOfContours = ends; q.recalcBounds(g)
+
 def join(f, names=None):          # joins overlapping parts, drops contours that have shrunk to a point, and takes the "parts overlap" mark off
-    removeOverlaps(f, names); g = f['glyf']
+    removeOverlaps(f, names); level(f); g = f['glyf']
     for n in f.getGlyphOrder():
         q = g[n]
         if q.isComposite():
@@ -46,6 +76,7 @@ def join(f, names=None):          # joins overlapping parts, drops contours that
                 q.coordinates = G.GlyphCoordinates([P[i] for i in ix]); q.flags = array('B', [q.flags[i] for i in ix]); ends = []; t = -1
                 for c in keep: t += len(c); ends.append(t)
                 q.endPtsOfContours = ends; q.numberOfContours = len(ends); q.recalcBounds(g)
+            rooted(q, g)
             if len(q.flags): q.flags[0] &= ~G.flagOverlapSimple
 
 def reach(f):          # leaves out glyphs that no character and no feature can call
@@ -67,7 +98,7 @@ def mark(f, hit):          # and says so in the file, as the format asks. Outlin
         if q.isComposite(): q.components[0].flags = q.components[0].flags & ~G.OVERLAP_COMPOUND | (G.OVERLAP_COMPOUND if n in hit else 0)
         elif q.numberOfContours > 0: q.flags[0] = q.flags[0] & ~G.flagOverlapSimple | (G.flagOverlapSimple if n in hit else 0)
 
-def text(p): f = TTFont(p); mark(f, overlapping(f)); f.save(p); web(f, os.path.basename(p)[:-4])
+def text(p): f = TTFont(p); level(f); mark(f, overlapping(f)); f.save(p); web(f, os.path.basename(p)[:-4])
 
 def named(f, s, it, fixed):
     n = f['name']; ver = n.getDebugName(5); rib = not fixed or s in ('Regular', 'Bold'); sty = (s+(' '+it if it else '')).replace('Regular Italic', 'Italic')

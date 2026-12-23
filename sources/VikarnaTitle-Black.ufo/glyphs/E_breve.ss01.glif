@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ebreve.ss01" format="2">
-  <advance width="782"/>
-  <anchor x="395" y="0" name="bottom"/>
-  <anchor x="445" y="0" name="ogonek"/>
-  <anchor x="395" y="922" name="top"/>
+  <advance width="870"/>
+  <anchor x="435" y="0" name="bottom"/>
+  <anchor x="491" y="0" name="ogonek"/>
+  <anchor x="435" y="922" name="top"/>
   <outline>
     <component base="E.ss01"/>
-    <component base="uni0306" xOffset="595" yOffset="180"/>
+    <component base="uni0306" xOffset="657" yOffset="180"/>
   </outline>
 </glyph>

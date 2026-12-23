@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EF5.ss03" format="2">
-  <advance width="640"/>
-  <anchor x="312" y="540" name="top"/>
-  <anchor x="189" y="-200" name="bottom"/>
+  <advance width="699"/>
+  <anchor x="335" y="540" name="top"/>
+  <anchor x="212" y="-200" name="bottom"/>
   <outline>
     <component base="y.ss03"/>
-    <component base="dotbelowcomb" xOffset="753"/>
+    <component base="dotbelowcomb" xOffset="829"/>
   </outline>
 </glyph>

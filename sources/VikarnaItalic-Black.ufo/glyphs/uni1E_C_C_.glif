@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1ECC" format="2">
-  <advance width="790"/>
+  <advance width="830"/>
   <unicode hex="1ECC"/>
-  <anchor x="470" y="720" name="top"/>
-  <anchor x="704" y="602" name="horn"/>
-  <anchor x="380" y="0" name="ogonek"/>
-  <anchor x="315" y="-208" name="bottom"/>
+  <anchor x="491" y="720" name="top"/>
+  <anchor x="753" y="602" name="horn"/>
+  <anchor x="405" y="0" name="ogonek"/>
+  <anchor x="336" y="-213" name="bottom"/>
   <outline>
     <component base="O"/>
-    <component base="dotbelowcomb" xOffset="595"/>
+    <component base="dotbelowcomb" xOffset="638"/>
   </outline>
 </glyph>

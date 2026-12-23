@@ -1,8 +1,9 @@
-"""Writes six masters, a reading cut and a headline cut at Thin, Regular and Black, and the designspace.
+"""Writes eight masters, a reading cut and a headline cut at Thin, Regular, Bold and Black, and the designspace.
 
-The weight axis is measured in stem width: 20, 70 and 130 units. The three weights of a cut carry the same
-advance widths and the same kerning, so a line keeps its length at every weight."""
-import os, sys, shutil, math, collections, unicodedata as ud
+The weight axis is measured in stem width: 20, 70, 104 and 170 units. Thin, Regular and Bold carry the same
+advance widths and the same kerning, so a line keeps its length from Thin to Bold. The Black is wider and has
+spacing and kerning of its own; ExtraBold lies halfway between Bold and Black."""
+import os, sys, copy, shutil, math, collections, unicodedata as ud
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import ufoLib2, glyphsets
 from fontTools.agl import UV2AGL
@@ -11,16 +12,19 @@ from fontTools.pens.basePen import AbstractPen
 from pen import *
 from extras import build
 from more import name_of, LETTERS, STACK
-from letters import FIT, ITAL, SLOPE, SWAP
+import letters
+from letters import FIT, FITB, ITAL, SLOPE, SWAP, WIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, VERSION = 'Vikarna', (1, 0)
+FAMILY, VERSION = 'Vikarna', (1, 1)
 REPO = 'https://github.com/piyush9801/vikarna'
 MAKER = 'Piyush Kumar'; DESIGNER = 'Piyush Kumar, Aayush Kumar'
 CUTS = [('', 1, 14), ('Title', 0, 48)]                    # the reading cut is the default
-MASTERS = [('Thin', 0, 100, 20), ('Regular', 1, 400, 70), ('Black', 2, 900, 130)]
-WEIGHTS = [('Thin', 100, 20), ('ExtraLight', 200, 33), ('Light', 300, 50), ('Regular', 400, 70), ('Medium', 500, 80), ('SemiBold', 600, 91), ('Bold', 700, 104), ('ExtraBold', 800, 117), ('Black', 900, 130)]
+MASTERS = [('Thin', 0, 100, 20), ('Regular', 1, 400, 70), ('Heavy', 2, 900, 130)]          # drawn by the rules; the heavy end is not a weight of its own, the Bold is taken from the way there
+BOLD, BLACK = 104, 170; OUT = [('Thin', 100, 20), ('Regular', 400, 70), ('Bold', 700, BOLD), ('Black', 900, BLACK)]
+WEIGHTS = [('Thin', 100, 20), ('ExtraLight', 200, 33), ('Light', 300, 50), ('Regular', 400, 70), ('Medium', 500, 80), ('SemiBold', 600, 91), ('Bold', 700, BOLD), ('ExtraBold', 800, 137), ('Black', 900, BLACK)]
 GAP = 40
+ROOM = (.765, .73)         # white between the letters of the Black, against the Regular: reading cut, headline cut
 CAPS = 50                # least room between two capitals in the headline Black: 44 left CD, KE and RI almost touching, 54 opened the Regular too far
 SETS = ('GF_Latin_Core', 'GF_Latin_Plus', 'GF_Latin_Vietnamese', 'GF_Latin_PriAfrican')
 uni = sorted({u for n in SETS for u in glyphsets.unicodes_per_glyphset(n)} | set(range(0x100, 0x180))-{0x149, 0x17F} | {0x2070, 0x2080, 0x2126, 0x3A9, 0x2BB, 0x17F, 0x1E6, 0x1E7, 0x1E8, 0x1E9, 0x1FC, 0x1FD, 0x1FE, 0x1FF, 0x21E, 0x21F})      # and all of Latin Extended-A in use today
@@ -47,6 +51,7 @@ APOS = dict(dcaron='d', lcaron='l', Lcaron='L', tcaron='t'); COMMA = {'G', 'K', 
 ALT = dict(E='E.ss01', W='W.ss01', a='a.ss02', y='y.ss03'); SP = {1: 268, 0: 228}
 IT = 'Italic' if ITAL else ''; STY = lambda s: s if not ITAL else 'Italic' if s == 'Regular' else s+' Italic'
 STAND = {'.notdef'} | {n for n, u in ARROWS.items() if u != 0x20B9} | {'uni2194', 'uni2195'} | {name_of(u) for u in uni if 0x25A0 <= u <= 0x25FF or u in (0x2605, 0x2606, 0x2713, 0x2717)}          # arrows and plain shapes stay upright in the italic
+PLAIN = STAND | set('multiply plus minus equal plusminus divide less greater lessequal greaterequal notequal approxequal logicalnot asciicircum asciitilde percent perthousand guilsinglleft guilsinglright guillemotleft guillemotright asterisk copyright registered degree bullet infinity emptyset uni2205 uni2113 uni24B9 uni2117'.split())          # signs built on exact circles and 45 degrees: heavier in the Black, not wider
 ROUNDS = ['b', 'd', 'p', 'q', 'dcroat', 'dcaron', 'uni0253', 'uni0257', 'uni0256']
 CASE = 'hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright guilsinglleft guilsinglright guillemotleft guillemotright periodcentered bullet exclamdown questiondown at'.split()
 
@@ -81,14 +86,23 @@ class Rounded(AbstractPen):
             if best:
                 if len(a) == 3: A[1] = best[1]
                 if len(b) == 3: B_[0] = best[2]
+        w = Path(); w.p = [('M', O[0][0]), *[('L' if len(c) == 1 else 'C', *c) for c in O[1:]]]; O = [[O[0][0]], *[list(c[1:]) for c in settle(w).p[1:]]]
         s.p.moveTo(O[0][0])
         for c in O[1:]: s.p.lineTo(c[0]) if len(c) == 1 else s.p.curveTo(*c)
         s.p.closePath()
     def endPath(s): raise ValueError('open path')
 
 
-def master(style, W, wght, T):
-    D, M, k = build(W, T); D['uni0237'] = D.pop('dotlessj'); X, H, A, DE = k.X, k.H, k.A, k.DE
+EASED = []          # which curves were given a gentle start, for tools/easy.py
+
+
+def master(style, W, wght, T, wide=False):
+    """wide: the Black. Its letters are drawn narrow and widened here by F; marks, arrows and exact signs keep their width"""
+    letters.BLACK = None; F = 1
+    if wide:
+        letters.BLACK = letters.SIGNS; D0, _, _ = build(W, T); letters.BLACK = letters.MARKS; _, M, _ = build(W, T); letters.BLACK = WIDE; D, _, k = build(W, T); letters.BLACK = None; F = k.F; D.update({n: D0[n] for n in PLAIN if n in D0})
+    else: D, M, k = build(W, T)
+    D['uni0237'] = D.pop('dotlessj'); X, H, A, DE = k.X, k.H, k.A, k.DE; own = set(PLAIN)
     f = ufoLib2.Font(); i = f.info
     i.familyName, i.styleName = FAMILY, STY(style); i.versionMajor, i.versionMinor = VERSION
     i.unitsPerEm, i.capHeight, i.xHeight, i.ascender, i.descender = 1000, H, X, A, DE
@@ -103,19 +117,23 @@ def master(style, W, wght, T):
     if ITAL: i.italicAngle = -round(math.degrees(math.atan(SLOPE)), 2); i.styleMapStyleName = 'italic'; i.styleMapFamilyName = FAMILY if style == 'Regular' else f'{FAMILY} {style}'; i.openTypeHheaCaretSlopeRise, i.openTypeHheaCaretSlopeRun, i.openTypeHheaCaretOffset = 1000, round(1000*SLOPE), -round(SLOPE*X/2)
 
     def new(n, width, u=None):
-        gl = f.newGlyph(n); gl.width = int(round(width)); gl.unicodes = [] if u is None else [u]; return gl
+        gl = f.newGlyph(n); gl.width = int(round(width)) if F == 1 else width; gl.unicodes = [] if u is None else [u]; return gl
     def ink(gl, ps, dx=0, dy=0):
-        for q in shift(ps, dx, dy): draw(slant(q.right(), SLOPE, X/2) if ITAL and gl.name not in STAND else q, Rounded(gl.getPen()))
-    def anchor(gl, n, x, y): gl.appendAnchor(dict(name=n, x=round(x), y=round(y)))
+        fx = 1 if gl.name in own else F
+        for q in shift(ps, dx, dy):
+            if ITAL and gl.name not in STAND: q = slant(q.right(), SLOPE/fx, X/2)
+            q = q if fx == 1 else q.map(lambda x, y: (x*fx, y)); r = eased(even(q)); EASED.append((gl.name, q, r)) if r.p != q.p else 0; draw(r, Rounded(gl.getPen()))
+    num = round if F == 1 else float
+    def anchor(gl, n, x, y): gl.appendAnchor(dict(name=n, x=num(x), y=round(y)))
     pos = lambda n, a: next((q.x, q.y) for q in f[n].anchors if q.name == a)
-    def comp(gl, base, dx=0, dy=0): gl.getPointPen().addComponent(base, (1, 0, 0, 1, round(dx), round(dy)))
+    def comp(gl, base, dx=0, dy=0): gl.getPointPen().addComponent(base, (1, 0, 0, 1, num(dx), round(dy)))
 
     mix_ = lambda a, b, c: a+(b-a)*W if W <= 1 else b+(c-b)*(W-1)
     # .notdef: the square and its diagonal
     nd = new('.notdef', 600); t = 40; sq = k.box(60, 0, 540, 480); hole = lambda *p: setattr(q_ := poly(*p), 'hole', True) or q_
-    ink(nd, [sq, hole(60+t, 480-t*2.4, 540-t*2.4, t, 60+t, t), hole(540-t, t*2.4, 60+t*2.4, 480-t, 540-t, 480-t)])
+    own |= {'.notdef'}; ink(nd, [sq, hole(60+t, 480-t*2.4, 540-t*2.4, t, 60+t, t), hole(540-t, t*2.4, 60+t*2.4, 480-t, 540-t, 480-t)])
     new('space', SP[T], 0x20); new('uni00A0', SP[T], 0xA0)
-    for u, w_ in SPACES.items(): new('uni%04X' % u, w_, u)
+    for u, w_ in SPACES.items(): new('uni%04X' % u, w_, u); own.add('uni%04X' % u)
     new('uni2007', TFS[T], 0x2007); new('uni2008', D['period']['w'], 0x2008); ink(new('figuredash', TFS[T], 0x2012), [k.hy(TFS[T]-110)], 55)
 
     # ---- drawn glyphs and their anchors
@@ -129,7 +147,7 @@ def master(style, W, wght, T):
         n = n_.replace('.round', ''); b0 = n.split('.')[0]; u = u_of.get(b0)
         if u is None or n == 'space' or not ud.category(chr(u)).startswith('L') or n in ('ordfeminine', 'ordmasculine', 'uni2113', 'uni2126', 'uni00B5', 'uni03C0', 'uni2116', 'uni02BC', 'uni24B9', 'uni212E') or n in SOLO: continue
         gl = f[n_]; x0, _, x1, _ = bounds(d['p']); cap = chr(u).isupper(); cx = (x0+x1)/2
-        top = H if cap else A if n in ('b', 'd', 'h', 'k', 'l', 'f', 'thorn', 'hbar', 'dcroat', 'lslash', 'germandbls', 'eth') else X+120 if n == 't' else X
+        top = H if cap else A if n in ('b', 'd', 'h', 'k', 'l', 'f', 'thorn', 'hbar', 'dcroat', 'lslash', 'germandbls', 'eth') else X+max(120, k.th_t-32) if n == 't' else X
         if n in ROUND: cx = x0+ROUND[n]
         if n in ('i', 'dotlessi', 'I'): cx = d['w']/2
         if n in ('j', 'uni0237'): cx = x1-k.V/2 if n == 'uni0237' else x1-k.pd if k.pd > k.V/2 else x1-k.V/2
@@ -165,10 +183,12 @@ def master(style, W, wght, T):
     for a_, y_ in (('top', X), ('bottom', 0), ('ogonek', 0), ('horn', X*.8), ('dot', 0)): anchor(f['uni25CC'], a_, D['uni25CC']['w']/2, y_)
 
     # ---- marks: zero width, sitting over the letter before them
+    inked = set()
     def put(nm, ps, u, code=None):
-        gl = new(nm, 0, code); low = u in LOWS; b = bounds(ps)
-        if u == 0x31B: ink(gl, ps, MX, X-mix_(86, 92, 100)); anchor(gl, '_horn', MX, X-mix_(86, 92, 100)); return
-        ink(gl, ps, MX, 0 if low else X+GAP)
+        own.add(nm)
+        gl = new(nm, 0, code); low = u in LOWS; b = bounds(ps); inked.add(nm)
+        if u == 0x31B: ink(gl, ps, MX*F, X-mix_(86, 92, 100)); anchor(gl, '_horn', MX, X-mix_(86, 92, 100)); return
+        ink(gl, ps, MX*F, 0 if low else X+GAP)
         if low:
             anchor(gl, '_ogonek' if u == 0x328 else '_bottom', MX, 0)
             if u == 0x323: anchor(gl, '_dot', MX, 0)
@@ -179,6 +199,7 @@ def master(style, W, wght, T):
         src = next(q for q, v in cp.items() if v == u); put(mark[u]+'.narrow', M['dieresis.narrow'] if fx is None else [q.map(lambda x, y: (x*fx, y)) for q in M[src]], u)
     for nm in PAIR.values(): put(nm, M[nm], 0x302)
     put('uni031B.u', M['horn.u'], 0x31B)
+    put('uni0328.flat', M['ogonek.flat'], 0x328)
     g_ap = new('apostrophemod', 0); ap = scale([k.com], .92); b = bounds(ap); ap = shift(ap, -b[0], -b[1]); ab = bounds(ap); ink(g_ap, ap)
 
     # ---- composites
@@ -187,13 +208,18 @@ def master(style, W, wght, T):
         if cs:
             for q in cs: comp(gl, q.baseGlyph, q.transformation[4]+dx, q.transformation[5])
         else: comp(gl, base, dx)
+    def foot_of(g): return sorted({q.x for c in f[g].contours for q in c.points if q.segmentType and abs(q.y) < .5})[-2:]          # the two ends of a flat foot, the right one if there are more
     def accented(n, base, b, u, pair=None):
         an = 'ogonek' if b == 0x328 else 'horn' if b == 0x31B else 'bottom' if b in LOWS else 'top'
         if b == 0x323 and base[0] == 'y': an = 'dot'
         wide = {'dotlessi': 100, 'I': 160, 'i': 80}.get(base, 0)*(b in (0x302, 0x303, 0x304, 0x306, 0x308, 0x30C, 0x330)); extra = HORN[base[0]] if b == 0x31B else 90 if b == 0x323 and base == 'y.ss03' else 0        # room for an accent wider than its stem
         gl = new(n, f[base].width+wide+extra, u); laid(gl, base, wide/2); mk = pair or 'uni031B.u' if b == 0x31B and base in 'uU' else pair or mark[b]+('.narrow' if base in ('dotlessi', 'uni0237') and b in NARROW else '')
+        flat = b == 0x328 and base in ('a', 'a.ss02', 'A', 'i', 'dotlessi', 'I', 'E'); mk = 'uni0328.flat' if flat else mk
         (bx, by), (mx, my) = pos(base, an), pos(mk, '_'+an); by -= mix_(0, 0, 30)*(base == 'h' and b == 0x302); bx -= 45*(base == 'D' and b == 0x327); bx += mix_(70, 58, 45)*(base == 't' and b == 0x327);          # the cedilla of t hangs from the level part of its foot
                   # D rises to the right: its cedilla hangs from the level part
+        # the hook leaves at the left corner of the stem. In the two-storey a, where the bowl runs on to the left, it meets the right corner. In Thin the stem is hardly wider than the hook, so it sits in the middle
+        if flat and base == ('a.ss02' if ITAL else 'a'): bx = mx+(foot_of(base)[1]-foot_of(mk)[-1])/F          # F: the Black is widened later
+        elif flat and base != 'E' and W < 1: bx = mx+(sum(foot_of(base))-sum(foot_of(mk)))/2
         comp(gl, mk, bx-mx+wide/2, by-my)
         for q in f[base].anchors:
             if q.name != an: anchor(gl, q.name, q.x+wide/2, q.y)
@@ -228,9 +254,10 @@ def master(style, W, wght, T):
             both(n, base, b, u, pair)
             continue
         sp = {0x60: 0x300, 0xB4: 0x301, 0xA8: 0x308, 0xAF: 0x304, 0xB8: 0x327, 0x2C6: 0x302, 0x2C7: 0x30C, 0x2D8: 0x306, 0x2D9: 0x307, 0x2DA: 0x30A, 0x2DB: 0x328, 0x2DC: 0x303, 0x2DD: 0x30B}.get(u)
+        if sp == 0x328: b = bounds(M['ogonek.alone']); own.add(n); ink(new(n, 220, u), M['ogonek.alone'], 110-(b[0]+b[2])/2); continue
         if sp:
             b = bounds(M[next(q for q, v in cp.items() if v == sp)]); wd = {0x327: 220, 0x328: 220, 0x307: 220, 0x300: 280, 0x301: 280, 0x30A: 300}.get(sp, 400)
-            gl = new(n, wd, u); comp(gl, mark[sp], wd/2-(b[0]+b[2])/2-MX, 0); continue
+            gl = new(n, wd, u); comp(gl, mark[sp], wd/2-(b[0]+b[2])/2-MX*F, 0); own.add(n); continue
         print('MISSING', hex(u), chr(u), n)
     for q in later: both(*q)
     for u, seq in LIGS.items():
@@ -303,6 +330,13 @@ feature pnum {{ sub [{J(n+'.tf' for n in FIGS)}] by [{J(FIGS)}]; }} pnum;
     cats = {n: 'mark' for n in list(mark.values())+hidden}; cats.update({gl.name: 'base' for gl in f if gl.name not in cats}); f.lib['public.openTypeCategories'] = cats
     f.lib['public.skipExportGlyphs'] = hidden+['apostrophemod']; f.lib['public.openTypeMeta'] = {'dlng': ['Latn'], 'slng': ['Latn']}
     order = ['.notdef', 'space', 'uni00A0']+[name_of(u) for u in uni if name_of(u) in f and u not in (0x20, 0xA0)]; f.lib['public.glyphOrder'] = order+[gl.name for gl in f if gl.name not in order]
+    if F != 1:                                                 # the Black: widths, anchors and the places of parts grow with the letters
+        for n in CASE: own |= {n+'.case'} if n in own else set()
+        for gl in f:
+            fx = 1 if gl.name in own else F; gl.width = int(round(gl.width*fx)); fa = F if gl.name in inked else fx
+            for q in gl.anchors: q.x = round(q.x*fa)
+            for q in gl.components: t = list(q.transformation); t[4] = round(t[4]*fx); q.transformation = type(q.transformation)(*t)
+        D = {n: d if n in own else dict(d, p=[q.map(lambda x, y: (x*F, y)) for q in d['p']], w=round(d['w']*F)) for n, d in D.items()}
     if ITAL:                                                   # accents and parts follow the lean of what they stand on
         for gl in f:
             for q in gl.anchors: q.x = round(q.x+SLOPE*(q.y-X/2))
@@ -338,27 +372,68 @@ def pairs():
     n = sum(C.values()); return {k: v/n for k, v in C.items()}
 
 
+YS = [y-2 if y else 2 for y in range(-200, 780, 20)]; CAP = 230            # lines that catch the corners at the base, the x-height and the capitals
+def shut(p, k=8):
+    """an opening between two arms, as in E or c, counts as filled: only the outer shape is spaced"""
+    q = [999 if v is None else v for v in p]; out = [min(v, max(min(q[max(0, i-k):i+1]), min(q[i:i+k+1]))) for i, v in enumerate(q)]; return [None if v >= 999 else v for v in out]
+SLANT_ = (0, 4, 18)                   # parts 20 or 40 units apart in height need less room between them
+
+
+def near(pr, a, b):
+    r_, l_ = pr[a][1], pr[b][0]; return min([r_[i]+l_[i+j]+SLANT_[abs(j)] for i in range(len(YS)) for j in (-2, -1, 0, 1, 2) if 0 <= i+j < len(YS) and r_[i] is not None and l_[i+j] is not None] or [999])
+
+
+def area(pr, a, b):
+    r_, l_ = pr[a][1], pr[b][0]; za = [i for i, v in enumerate(r_) if v is not None]; zb = [i for i, v in enumerate(l_) if v is not None]
+    lo, hi = max(za[0], zb[0]), min(za[-1], zb[-1])
+    if hi-lo < 4: lo, hi = min(za[0], zb[0]), max(za[-1], zb[-1])
+    tot = [min((CAP if r_[i] is None else min(r_[i], CAP))+(CAP if l_[i] is None else min(l_[i], CAP)), CAP) for i in range(lo, hi+1)]; return sum(tot)/len(tot)
+
+
+def spaced(D):
+    """the characters that are spaced and kerned"""
+    letters = [n for n in D if len(n) == 1 and n != '_']+list(ALT.values())+['AE', 'OE', 'ae', 'oe', 'Eth', 'eth', 'Thorn', 'thorn', 'Oslash', 'oslash', 'germandbls', 'uni1E9E', 'dotlessi', 'uni0237', 'Lslash', 'lslash', 'Hbar', 'hbar', 'dcroat']+LETTERS
+    punct = 'period comma colon semicolon hyphen endash emdash quoteright quoteleft quotedblright quotedblleft quotesingle quotedbl slash parenleft parenright guilsinglleft guilsinglright guillemotleft guillemotright question exclam ampersand at asterisk ellipsis quotesinglbase quotedblbase'.split()
+    return letters, punct
+
+
+def solve_fit(W_, n1, n2, g1, g2, letters):
+    """side space for every letter, by least squares: what most of its pairs ask for"""
+    import numpy as np
+    k1, k2 = [a for a in n1 if a in letters], [b for b in n2 if b in letters]; of1 = {m: k for k, ms in g1.items() for m in ms}; F = collections.Counter(); r1 = {m: ms[0] for ms in g1.values() for m in ms}; r2 = {m: ms[0] for ms in g2.values() for m in ms}
+    for (a, b), q in pairs().items(): F[r1[a], r2[b]] += q
+    A, y = [], []
+    for i, a in enumerate(k1):
+        for j, b in enumerate(k2):
+            q = (F[a, b]+4e-5)**.5; row = np.zeros(len(k1)+len(k2)); row[i] = row[len(k1)+j] = q; A.append(row); y.append(q*W_[a, b])
+    # one room for one shape: sides that look the same get the same room, and a symmetrical letter gets it on both sides
+    def tie(p, q, d=0):
+        row = np.zeros(len(k1)+len(k2))
+        for (n, side), z in ((p, 3.), (q, -3.)): row[k1.index(r1[n]) if side else len(k1)+k2.index(r2[n])] += z
+        if row.any(): A.append(row); y.append(d*3.)
+    for side, ms in ((0, 'cdegoq'), (0, 'bhiklmnpr'), (0, 'CGOQ'), (0, 'BDEFHIKLMNPR'), (1, 'obp'), (1, 'idq'), (1, 'nhm'), (1, 'OD'), (1, 'HIMN')):
+        for m_ in ms[1:]: tie((ms[0], side), (m_, side))
+    for m_ in 'oOHIivwxAVWTYUuMNX': tie((m_, 0), (m_, 1))
+    A.append(np.r_[np.ones(len(k1)), -np.ones(len(k2))]*.02); y.append(0); A = np.vstack(A+[np.eye(len(k1)+len(k2))*.004]); y = np.r_[y, np.zeros(len(k1)+len(k2))]
+    s = np.linalg.lstsq(A, y, rcond=None)[0]; R = dict(zip(k1, s)); L = dict(zip(k2, s[len(k1):])); fit = {}
+    for n in letters: t = 2*round((L[r2[n]]+R[r1[n]])/2); dl = round((L[r2[n]]-R[r1[n]]+t)/2); fit[n] = (dl, t-dl)
+    return fit
+
+
+def keep_fit(file, name, out):
+    with open(os.path.join(HERE, file), 'w') as fh:
+        fh.write(f'"""Side space of each letter (left, right), solved by build_ufo.py --fit from how often letters meet.\nIndex 0 is the headline cut, 1 the reading cut."""\n{name} = (\n' + ',\n'.join('    {'+', '.join(f"'{n}': {v}" for n, v in f_.items() if v != (0, 0))+'}' for f_ in out)+')\n')
+
+
 def kerning(fonts, DD, refit=False):
     """one table for the weights of a cut: spaced by eye-area in Regular, checked for collisions in Black and Thin"""
-    YS = [y-2 if y else 2 for y in range(-200, 780, 20)]; CAP = 230; TARGETS = (182, 150)            # lines that catch the corners at the base, the x-height and the capitals
-    letters = [n for n in DD[1] if len(n) == 1 and n != '_']+list(ALT.values())+['AE', 'OE', 'ae', 'oe', 'Eth', 'eth', 'Thorn', 'thorn', 'Oslash', 'oslash', 'germandbls', 'uni1E9E', 'dotlessi', 'uni0237', 'Lslash', 'lslash', 'Hbar', 'hbar', 'dcroat']+LETTERS
-    punct = 'period comma colon semicolon hyphen endash emdash quoteright quoteleft quotedblright quotedblleft quotesingle quotedbl slash parenleft parenright guilsinglleft guilsinglright guillemotleft guillemotright question exclam ampersand at asterisk ellipsis quotesinglbase quotedblbase'.split()
+    TARGETS = (182, 150)
+    letters, punct = spaced(DD[1])
     prof = [{n: profile(D, n, YS) for n in letters+punct} for D in DD]
     for i, p in enumerate(prof):                                                   # measured as if no letter had been fitted
         for n in letters:
             dl, dr = FIT[CUTS[i//3][1]].get(SWAP.get(n, n), (0, 0)); L, R = p[n]; p[n] = ([None if v is None else v-dl for v in L], [None if v is None else v-dr for v in R])
-    def shut(p, k=8):
-        """an opening between two arms, as in E or c, counts as filled: only the outer shape is spaced"""
-        q = [999 if v is None else v for v in p]; out = [min(v, max(min(q[max(0, i-k):i+1]), min(q[i:i+k+1]))) for i, v in enumerate(q)]; return [None if v >= 999 else v for v in out]
     shp = [{n: tuple(map(shut, p[n])) for n in p} for p in prof]
-    SLANT_ = (0, 4, 18)                   # parts 20 or 40 units apart in height need less room between them
-    def near(pr, a, b):
-        r_, l_ = pr[a][1], pr[b][0]; return min([r_[i]+l_[i+j]+SLANT_[abs(j)] for i in range(len(YS)) for j in (-2, -1, 0, 1, 2) if 0 <= i+j < len(YS) and r_[i] is not None and l_[i+j] is not None] or [999])
-    def area(pr, a, b):
-        r_, l_ = pr[a][1], pr[b][0]; za = [i for i, v in enumerate(r_) if v is not None]; zb = [i for i, v in enumerate(l_) if v is not None]
-        lo, hi = max(za[0], zb[0]), min(za[-1], zb[-1])
-        if hi-lo < 4: lo, hi = min(za[0], zb[0]), max(za[-1], zb[-1])
-        tot = [min((CAP if r_[i] is None else min(r_[i], CAP))+(CAP if l_[i] is None else min(l_[i], CAP)), CAP) for i in range(lo, hi+1)]; return sum(tot)/len(tot)
     key = lambda p: tuple(None if v is None else round(v/8) for v in p); g1, g2 = collections.OrderedDict(), collections.OrderedDict()
     for n in letters+punct: g1.setdefault(sum((key(p[n][1]) for p in prof), ()), []).append(n); g2.setdefault(sum((key(p[n][0]) for p in prof), ()), []).append(n)
     f = fonts[1]; members = collections.defaultdict(list)
@@ -388,39 +463,61 @@ def kerning(fonts, DD, refit=False):
                 if must: v = max(v, -tight[c]-fs-6)
                 if must or abs(v) >= (10 if v > 0 and not (low(a) and not low(b)) else least): T_[c][(n1[a], n2[b])] = 2*round(v/2)
     if refit:
-        import numpy as np
-        k1, k2 = [a for a in n1 if a in letters], [b for b in n2 if b in letters]; of1 = {m: k for k, ms in g1.items() for m in ms}; F = collections.Counter(); r1 = {m: ms[0] for ms in g1.values() for m in ms}; r2 = {m: ms[0] for ms in g2.values() for m in ms}
-        for (a, b), q in pairs().items(): F[r1[a], r2[b]] += q
-        out = []
-        for c in (1, 0):                                                          # FIT is indexed by T: 0 headline, 1 reading
-            A, y = [], []
-            for i, a in enumerate(k1):
-                for j, b in enumerate(k2):
-                    q = (F[a, b]+4e-5)**.5; row = np.zeros(len(k1)+len(k2)); row[i] = row[len(k1)+j] = q; A.append(row); y.append(q*W_[a, b][c])
-            # one room for one shape: sides that look the same get the same room, and a symmetrical letter gets it on both sides
-            def tie(p, q, d=0):
-                row = np.zeros(len(k1)+len(k2))
-                for (n, side), z in ((p, 3.), (q, -3.)): row[k1.index(r1[n]) if side else len(k1)+k2.index(r2[n])] += z
-                if row.any(): A.append(row); y.append(d*3.)
-            for side, ms in ((0, 'cdegoq'), (0, 'bhiklmnpr'), (0, 'CGOQ'), (0, 'BDEFHIKLMNPR'), (1, 'obp'), (1, 'idq'), (1, 'nhm'), (1, 'OD'), (1, 'HIMN')):
-                for m_ in ms[1:]: tie((ms[0], side), (m_, side))
-            for m_ in 'oOHIivwxAVWTYUuMNX': tie((m_, 0), (m_, 1))
-            A.append(np.r_[np.ones(len(k1)), -np.ones(len(k2))]*.02); y.append(0); A = np.vstack(A+[np.eye(len(k1)+len(k2))*.004]); y = np.r_[y, np.zeros(len(k1)+len(k2))]
-            s = np.linalg.lstsq(A, y, rcond=None)[0]; R = dict(zip(k1, s)); L = dict(zip(k2, s[len(k1):])); fit = {}
-            for n in letters: t = 2*round((L[r2[n]]+R[r1[n]])/2); dl = round((L[r2[n]]-R[r1[n]]+t)/2); fit[n] = (dl, t-dl)
-            out.append(fit)
-        with open(os.path.join(HERE, 'fit.py'), 'w') as fh:
-            fh.write('"""Side space of each letter (left, right), solved by build_ufo.py --fit from how often letters meet.\nIndex 0 is the headline cut, 1 the reading cut."""\nFIT = (\n' + ',\n'.join('    {'+', '.join(f"'{n}': {v}" for n, v in f_.items() if v != (0, 0))+'}' for f_ in out)+')\n')
+        out = [solve_fit({q: v[c] for q, v in W_.items()}, n1, n2, g1, g2, letters) for c in (1, 0)]          # FIT is indexed by T: 0 headline, 1 reading
+        keep_fit('fit.py', 'FIT', out)
     for i, q in enumerate(fonts): q.kerning.update(T_[i//3])
     print('kerning pairs', len(T_[0]), len(T_[1]), 'classes', len(n1), len(n2))
 
 
-def clear(fonts):
+def kerning_black(wide, DB, f0, D1, refit=False):
+    """the Black, spaced and kerned by the same eye as the Regular. Its white is measured against its own letters: they are darker inside, so they stand closer"""
+    letters, punct = spaced(DB[0]); g1, g2 = [{ms[0]: [m for m in ms if m in DB[0]] for g, ms in f0.groups.items() if g.startswith(f'public.kern{z}')} for z in (1, 2)]; n1, n2 = [{a: f'public.kern{z}.{a}' for a in g} for z, g in ((1, g1), (2, g2))]
+    P = pairs(); out = {}
+    for c, (q, D) in enumerate(zip(wide, DB)):
+        T = CUTS[c][1]; F = WIDE[1]; TARGET = (182, 150)[c]*ROOM[c]; prof = {n: profile(D, n, YS) for n in letters+punct}; side = lambda n, z: FITB[T].get(SWAP.get(n, n), (0, 0))[z]*F*(n in letters)
+        for n in letters: L, R = prof[n]; prof[n] = ([None if v is None else v-side(n, 0) for v in L], [None if v is None else v-side(n, 1) for v in R])
+        shp = {n: tuple(map(shut, prof[n])) for n in prof}; W_ = {}; K = {}
+        for a in n1:
+            for b in n2:
+                if a in punct and b in punct: continue
+                av, mn = area(shp, a, b), near(prof, a, b); floor = (56, CAPS if a[0].isupper() and b[0].isupper() and a in letters and b in letters else 46)[c]
+                v = -min((av-TARGET)*.8, 120) if av > TARGET+16 else 0
+                v = max(v, floor-mn) if v or mn < floor-10 else 0; W_[a, b] = 2*round(v/2); low = lambda n: n[0].islower() and n in letters; least = 20 if a in punct or b in punct else 26 if low(a) and not low(b) else 12
+                fs = side(a, 1)+side(b, 0); v = W_[a, b]-fs; must = mn-floor+fs < -16 and not (a in punct or b in punct)
+                if must: v = max(v, floor-mn-fs-6)
+                if must or abs(v) >= (10 if v > 0 and not (low(a) and not low(b)) else least): K[n1[a], n2[b]] = 2*round(v/2)
+        if refit:
+            fit = out[T] = solve_fit(W_, n1, n2, g1, g2, letters); least_ = (32, 23)[c]          # two rounds that meet keep this much each, or in the Black they would read as one dark spot
+            def belly(p):
+                """how near a round side comes to the edge; None for a side that is not round"""
+                q = [i for i, v in enumerate(p) if v is not None]; i = min(q, key=lambda i: p[i]); return p[i] if min(p[q[0]], p[q[-1]])-p[i] > 40 and q[0]+3 < i < q[-1]-3 else None
+            for n in letters: fit[n] = tuple(v if (z := belly(p)) is None or z+v >= least_ else round(least_-z) for v, p in zip(fit[n], prof[n]))
+        q.groups.update({g: list(ms) for g, ms in f0.groups.items()}); q.kerning.update(K)
+        m = sum(P.get((a, b), 0)*area(shp, a, b) for a in letters for b in letters if len(a)+len(b) == 2)/sum(P.get((a, b), 0) for a in letters for b in letters if len(a)+len(b) == 2)
+        print(CUTS[c][0] or 'reading', 'Black: kerning pairs', len(K), 'mean white', round(m), 'aimed at', round(TARGET))
+    if refit: keep_fit('fit_black.py', 'FITB', [{n: tuple(round(z/WIDE[1]) for z in v) for n, v in out[T].items()} for T in (0, 1)])
+
+
+def halfway(a, b, t, style, wght):
+    """the Bold: a point on the way from the Regular to the heavy end, so everything from Thin to Bold is what it was before the wide Black came"""
+    f = copy.deepcopy(a); w = lambda p, q: round(p+(q-p)*t); f.info.styleName = STY(style); f.info.openTypeOS2WeightClass = wght
+    if ITAL: f.info.styleMapFamilyName = f'{FAMILY} {style}'
+    for gl in f:
+        h = b[gl.name]; gl.width = w(gl.width, h.width); assert len(gl.contours) == len(h.contours) and len(gl.components) == len(h.components), gl.name
+        for p, q in zip(gl.contours, h.contours):
+            assert len(p) == len(q), gl.name
+            for u, v in zip(p, q): u.x, u.y = w(u.x, v.x), w(u.y, v.y)
+        for p, q in zip(gl.components, h.components): r = list(p.transformation); r[4], r[5] = w(r[4], q.transformation[4]), w(r[5], q.transformation[5]); p.transformation = type(p.transformation)(*r)
+        for p, q in zip(gl.anchors, h.anchors): assert p.name == q.name; p.x, p.y = w(p.x, q.x), w(p.y, q.y)
+    return f
+
+
+def clear(fonts, per=3, FLOOR=((26, 24, 14), (22, 18, 10))):
     """No two characters may touch. Every pair that can meet in real text is measured in Thin, Regular and Black, accents and punctuation included;
     the few that come too close get their own value, the same in every weight"""
     import numpy as np
     from fontTools.pens.recordingPen import DecomposingRecordingPen
-    B, Y0, N = 10, -340, 144; FLOOR = ((26, 24, 14), (22, 18, 10)); f0 = fonts[0]; cats = f0.lib['public.openTypeCategories']; skip = set(f0.lib['public.skipExportGlyphs'])
+    B, Y0, N = 10, -340, 144; f0 = fonts[0]; cats = f0.lib['public.openTypeCategories']; skip = set(f0.lib['public.skipExportGlyphs'])
     uni_of = {}
     for gl in f0:
         for u in gl.unicodes[:1]: uni_of[gl.name] = u
@@ -454,23 +551,28 @@ def clear(fonts):
         return np.minimum.reduce([L, np.roll(L, 1, 1), np.roll(L, -1, 1)]), R
     g1 = {m: g for g, ms in f0.groups.items() if g.startswith('public.kern1') for m in ms}; g2 = {m: g for g, ms in f0.groups.items() if g.startswith('public.kern2') for m in ms}; made = {0: {}, 1: {}}
     for c in (0, 1):
-        kr = fonts[c*3].kerning; now = np.array([[kr.get((g1.get(a), g2.get(b)), 0) for b in names] for a in names]); more_ = np.zeros_like(now, float)
-        for m in range(3):
-            L, R = sides(fonts[c*3+m]); gap = np.array([(R[i][None]+L).min(1) for i in range(len(names))])+now; more_ = np.maximum(more_, FLOOR[c][m]-gap)
+        kr = fonts[c*per].kerning; now = np.array([[kr.get((g1.get(a), g2.get(b)), 0) for b in names] for a in names]); more_ = np.zeros_like(now, float)
+        for m in range(per):
+            L, R = sides(fonts[c*per+m]); gap = np.array([(R[i][None]+L).min(1) for i in range(len(names))])+now; more_ = np.maximum(more_, FLOOR[c][m]-gap)
         for i, j in np.argwhere(ok & (more_ > 1)): made[c][names[i], names[j]] = int(2*math.ceil((now[i, j]+more_[i, j])/2))
         made[c, 'now'] = now
     ix = {n: i for i, n in enumerate(names)}
     for c in (0, 1):
         for q in made[1-c].keys()-made[c].keys(): made[c][q] = int(made[c, 'now'][ix[q[0]], ix[q[1]]])          # both cuts list the same pairs
-        for f in fonts[c*3:c*3+3]: f.kerning.update(made[c])
+        for f in fonts[c*per:c*per+per]: f.kerning.update(made[c])
     print('pairs that needed room of their own', len(made[0]))
     return made
 
 
 if __name__ == '__main__':
-    built = [master(s, W, w, T) for _, T, _ in CUTS for s, W, w, _ in MASTERS]; fonts = [b[0] for b in built]; kerning(fonts, [b[1] for b in built], '--fit' in sys.argv)
-    if '--fit' in sys.argv: sys.exit()
-    clear(fonts)
+    refit = '--fit' in sys.argv; built = [master(s, W, w, T) for _, T, _ in CUTS for s, W, w, _ in MASTERS]; light = [b[0] for b in built]; kerning(light, [b[1] for b in built], refit and '--black' not in sys.argv)
+    made = [master('Black', 2, 900, T, wide=True) for _, T, _ in CUTS]; wide = [b[0] for b in made]; kerning_black(wide, [b[1] for b in made], light[0], built[1][1], refit)
+    if refit: sys.exit()
+    clear(light); clear(wide, 1, ((14,), (10,))); fonts = []; t = (BOLD-MASTERS[1][3])/(MASTERS[2][3]-MASTERS[1][3])
+    for c in (0, 1): thin, reg, end = light[c*3:c*3+3]; fonts += [thin, reg, halfway(reg, end, t, 'Bold', 700), wide[c]]
+    every = {q for f in fonts for q in f.kerning}; back = [{m: g for g, ms in light[0].groups.items() if g.startswith(f'public.kern{z}') for m in ms} for z in (1, 2)]
+    for f in fonts:                                            # every weight lists the same pairs, a pair it does not need with the value it has anyway
+        kr = dict(f.kerning); val = lambda a, b: next((kr[q] for q in ((a, b), (a, back[1].get(b)), (back[0].get(a), b), (back[0].get(a), back[1].get(b))) if q in kr), 0); f.kerning.update({q: val(*q) for q in every if q not in kr})
     ys = []
     for f in fonts:
         def ext(n, dy=0):
@@ -482,7 +584,7 @@ if __name__ == '__main__':
     ax = AxisDescriptor(tag='wght', name='Weight', minimum=100, default=400, maximum=900); ax.map = [(w, d) for _, w, d in WEIGHTS]; ds.addAxis(ax)
     ds.addRule(RuleDescriptor(name='round stems', conditionSets=[[dict(name='Optical Size', minimum=24, maximum=48)]], subs=[(n, n+'.round') for n in ROUNDS]))
     for i, f in enumerate(fonts):
-        (cut, _, z), (s, W, w, d) = CUTS[i//3], MASTERS[i%3]; main = i == 1; nm = f'Vikarna{cut}{IT}-{s}'
+        (cut, _, z), (s, w, d) = CUTS[i//4], OUT[i%4]; main = i == 1; nm = f'Vikarna{cut}{IT}-{s}'
         f.info.openTypeOS2WinAscent, f.info.openTypeOS2WinDescent = int(max(ys)), int(-min(ys)); p = os.path.join(HERE, nm+'.ufo')
         if os.path.exists(p): shutil.rmtree(p)
         f.save(p); ds.addSource(SourceDescriptor(filename=nm+'.ufo', name=nm, familyName=FAMILY, styleName=STY(s), location={'Weight': d, 'Optical Size': z}, copyInfo=main, copyFeatures=main, copyLib=main))

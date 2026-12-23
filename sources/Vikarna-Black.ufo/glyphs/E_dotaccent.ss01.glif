@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Edotaccent.ss01" format="2">
-  <advance width="778"/>
-  <anchor x="395" y="0" name="bottom"/>
-  <anchor x="445" y="0" name="ogonek"/>
-  <anchor x="395" y="932" name="top"/>
+  <advance width="830"/>
+  <anchor x="416" y="0" name="bottom"/>
+  <anchor x="472" y="0" name="ogonek"/>
+  <anchor x="416" y="937" name="top"/>
   <outline>
     <component base="E.ss01"/>
-    <component base="uni0307" xOffset="595" yOffset="180"/>
+    <component base="uni0307" xOffset="638" yOffset="180"/>
   </outline>
 </glyph>

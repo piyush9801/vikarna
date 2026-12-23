@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EB5.ss02" format="2">
-  <advance width="556"/>
-  <anchor x="221" y="0" name="bottom"/>
-  <anchor x="346" y="0" name="ogonek"/>
-  <anchor x="347" y="757" name="top"/>
+  <advance width="613"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="365" y="0" name="ogonek"/>
+  <anchor x="376" y="759" name="top"/>
   <outline>
     <component base="a.ss02"/>
-    <component base="breve_tilde" xOffset="466"/>
+    <component base="breve_tilde" xOffset="516"/>
   </outline>
 </glyph>

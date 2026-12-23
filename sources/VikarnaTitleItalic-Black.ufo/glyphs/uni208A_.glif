@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni208A" format="2">
-  <advance width="336"/>
+  <advance width="360"/>
   <unicode hex="208A"/>
   <outline>
     <contour>
-      <point x="-9" y="19" type="line"/>
-      <point x="261" y="19" type="line"/>
-      <point x="270" y="75" type="line"/>
-      <point x="1" y="75" type="line"/>
+      <point x="-10" y="17" type="line"/>
+      <point x="286" y="17" type="line"/>
+      <point x="296" y="77" type="line"/>
+      <point x="0" y="77" type="line"/>
     </contour>
     <contour>
-      <point x="76" y="-88" type="line"/>
-      <point x="140" y="-88" type="line"/>
-      <point x="185" y="182" type="line"/>
-      <point x="121" y="182" type="line"/>
+      <point x="84" y="-86" type="line"/>
+      <point x="158" y="-86" type="line"/>
+      <point x="202" y="181" type="line"/>
+      <point x="128" y="181" type="line"/>
     </contour>
   </outline>
 </glyph>

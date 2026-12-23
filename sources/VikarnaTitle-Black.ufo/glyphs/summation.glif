@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="summation" format="2">
-  <advance width="570"/>
+  <advance width="650"/>
   <unicode hex="2211"/>
   <outline>
     <contour>
-      <point x="15" y="-110" type="line"/>
-      <point x="555" y="-110" type="line"/>
-      <point x="555" y="-8" type="line"/>
-      <point x="198" y="-8" type="line"/>
-      <point x="414" y="325" type="line"/>
-      <point x="198" y="658" type="line"/>
-      <point x="555" y="658" type="line"/>
-      <point x="555" y="760" type="line"/>
-      <point x="15" y="760" type="line"/>
-      <point x="15" y="658" type="line"/>
-      <point x="231" y="325" type="line"/>
-      <point x="15" y="-8" type="line"/>
+      <point x="26" y="-110" type="line"/>
+      <point x="625" y="-110" type="line"/>
+      <point x="625" y="7" type="line"/>
+      <point x="258" y="7" type="line"/>
+      <point x="498" y="325" type="line"/>
+      <point x="258" y="643" type="line"/>
+      <point x="625" y="643" type="line"/>
+      <point x="625" y="760" type="line"/>
+      <point x="26" y="760" type="line"/>
+      <point x="26" y="643" type="line"/>
+      <point x="265" y="325" type="line"/>
+      <point x="26" y="7" type="line"/>
     </contour>
   </outline>
 </glyph>

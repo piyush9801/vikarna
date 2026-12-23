@@ -58,11 +58,11 @@
     </contour>
     <contour>
       <point x="561" y="280" type="line"/>
-      <point x="561" y="299"/>
-      <point x="563" y="318"/>
-      <point x="566" y="335" type="curve" smooth="yes"/>
-      <point x="588" y="449"/>
-      <point x="686" y="532"/>
+      <point x="560" y="315"/>
+      <point x="567" y="355"/>
+      <point x="585" y="393" type="curve" smooth="yes"/>
+      <point x="624" y="476"/>
+      <point x="708" y="532"/>
       <point x="807" y="532" type="curve" smooth="yes"/>
       <point x="949" y="532"/>
       <point x="1070" y="419"/>

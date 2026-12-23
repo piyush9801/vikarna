@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EAD.ss02" format="2">
-  <advance width="630"/>
-  <anchor x="470" y="0" name="ogonek"/>
-  <anchor x="302" y="-204" name="bottom"/>
-  <anchor x="308" y="805" name="top"/>
+  <advance width="675"/>
+  <anchor x="494" y="0" name="ogonek"/>
+  <anchor x="330" y="-217" name="bottom"/>
+  <anchor x="336" y="806" name="top"/>
   <outline>
     <component base="a.ss02"/>
-    <component base="dotbelowcomb" xOffset="502"/>
-    <component base="uni0302" xOffset="508"/>
+    <component base="dotbelowcomb" xOffset="552"/>
+    <component base="uni0302" xOffset="558"/>
   </outline>
 </glyph>

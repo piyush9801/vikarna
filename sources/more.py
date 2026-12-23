@@ -13,13 +13,13 @@ NEWER = [name_of(u) for u in (0x259, 0x18F, 0x1DD, 0x18E, 0x197, 0x268, 0x244, 0
 STACK = [(0x308, 0x300), (0x308, 0x301), (0x308, 0x304), (0x308, 0x30C), (0x307, 0x304), (0x303, 0x301), (0x303, 0x308), (0x303, 0x304), (0x304, 0x300), (0x304, 0x301), (0x304, 0x308), (0x301, 0x307), (0x30C, 0x307), (0x30A, 0x301)]
 
 
-def more(W, T, G, M, k, S, wave, ar):
+def more(W, T, G, M, k, S, wave, ar, L):
     mix, box, ring, dot, leg, el, inn, loop, ends, g = k.mix, k.box, k.ring, k.dot, k.leg, k.el, k.inn, k.loop, k.ends, k.g
     X, H, A, DE, o, V, h, hs, VC, hC, hc = k.X, k.H, k.A, k.DE, k.o, k.V, k.h, k.hs, k.VC, k.hC, k.hc
     st, rd, dg, op, sC, rC, pr, pd, vN, hN, hn, ln, lc = k.st, k.rd, k.dg, k.op, k.sC, k.rC, k.pr, k.pd, k.vN, k.hN, k.hn, k.ln, k.lc
     m, M_, nw, Nw, Hw, vh, hh = k.m, k.M_, k.nw, k.Nw, k.Hw, k.vh, k.hh_
     raw = lambda n, D=G: shift(D[n]['p'], -bounds(D[n]['p'])[0]); wid = lambda ps: bounds(ps)[2]-bounds(ps)[0]
-    mini = lambda n, f, y=0: shift(scale(raw(n, S), f), 0, y); u = name_of
+    mini = lambda n, f, y=0: shift(scale(raw(n, S), f), 0, y); u = name_of; F, rot = k.F, k.rot_
     hz = mix(17, 48, 70); bar = lambda x0, x1, y, t=hz: box(x0, y-t/2, x1, y+t/2)
 
     # ---- letters with hooks: one hook, the one j already has, on whichever stem the letter needs
@@ -73,7 +73,7 @@ def more(W, T, G, M, k, S, wave, ar):
     def frac(a, b):
         na, nb = mini(a, f, up), mini(b, f); x = lean_(na)[2]+rm+by*(a == 'seven'); return [*na, fs(x), *shift(nb, x+fv+rm+by*(b == 'four')-lean_(nb)[0])]          # a slope beside the bar looks closer than it is
     for c, a, b in ((0xBC, 'one', 'four'), (0xBD, 'one', 'two'), (0xBE, 'three', 'four'), (0x2153, 'one', 'three'), (0x2154, 'two', 'three')): g(u(c), sb+4, sb+4, *frac(a, b))
-    z = raw('zero'); zw = wid(z); zi = mix(66, 58, 44); zs = mix(18, 40, 50); za, zb, zc, zd = zw-vN-zi*.2-zs, vN+zi*.2, H-hN-zi*1.5, hN+zi*1.5; zt = mix(13, 34, 52, 18, 34, 52); ze = zt*(za-zb)/(zc-zd); g('zero.zero', rd, rd, *z, leg(za+ze, zs, zc+zt, zb-ze, zs, zd-zt))          # the slash runs on into the ring, so its cut ends never show
+    z = raw('zero'); zw = wid(z); zi = mix(66, 58, 44); zs = mix(18, 40, 50); za, zb, zc, zd = zw-vN-zi*.2-zs, vN+zi*.2, H-hN-zi*1.5, hN+zi*1.5; zt = mix(13, 34, 52, 18, 34, 52)+(18 if k.HV else 0); ze = zt*(za-zb)/(zc-zd); g('zero.zero', rd, rd, *z, leg(za+ze, zs, zc+zt, zb-ze, zs, zd-zt))          # the slash runs on into the ring, so its cut ends never show
 
     # ---- maths
     pL, pc, eq = k.pL, k.pc, mix(84, 84, 90); g(u(0xB1), op+8, op+8, *shift(raw('plus'), 0, 76), box(0, 30, pL, 30+T_(k))); t = T_(k)
@@ -86,35 +86,37 @@ def more(W, T, G, M, k, S, wave, ar):
     dw, de = mix(600, 620, 680), mix(22, 84, 146); y = H-de*H/(dw/2); hl = Path(hC*(dw/2)/H+de, hC).l(dw-hC*(dw/2)/H-de, hC, dw/2, y); hl.hole = True; g(u(0x2206), dg+4, dg+4, Path(0, 0).l(dw, 0, dw/2, H), hl)
     y0, y1 = -110, H+40; pw = mix(590, 610, 660); px = mix(80, 74, 56); g(u(0x220F), op, op, box(0, y1-hC, pw, y1), box(px, y0, px+VC, y1), box(pw-px-VC, y0, pw-px, y1))
     sw, ym = mix(480, 500, 540), (y0+y1)/2; sm, sf = sw*mix(.52, .48, .40), VC*1.25; g(u(0x2211), op, op, Path(0, y0).l(sw, y0, sw, y0+hC, sf, y0+hC, sm+sf, ym, sf, y1-hC, sw, y1-hC, sw, y1, 0, y1, 0, y1-hC, sm, ym, 0, y0+hC))
-    rf, re = mix(20, 92, 150), mix(20, 62, 96); rw = mix(560, 580, 620); g(u(0x221A), op-10, op-20, box(0, 330, 100, 330+hs), leg(100-rf*.6, rf, 330+hs, 190, rf, 0), leg(rw-re, re, H+60, 190+rf-re, re, 0))
+    rf, re = mix(20, 92, 150), mix(20, 62, 96); rw = mix(560, 580, 620); g(u(0x221A), op-10, op-20, box(0, 330, 100, 330+hs), leg(max(0, 100-rf*.6), rf, 330+hs, 190, rf, 0), leg(rw-re, re, H+60, 190+rf-re, re, 0))
     iq = mix(118, 124, 144); hook = (iq, mix(170, 184, 224), iq-mix(20, 62, 104)); mid = (A+DE)/2; g(u(0x222B), op-20, op-20, *shift(flip([k.foot(0, mid-DE+20, vh, hh, *hook)], vh), 0, DE), *flop([k.foot(0, A-mid+20, vh, hh, *hook)], A))
     re_ = mix(256, 262, 276); g(u(0x2205), op, op, *ring(re_, pc, re_, mix(18, 54, 82), mix(18, 50, 76), s=ln*.5), *rot([box(re_-(re_+46)*R2, pc-hz*.45, re_+(re_+46)*R2, pc+hz*.45)], 45, re_, pc))
 
     # ---- punctuation and marks of reference
     dv = V*mix(1, .92, .84); dl = mix(150, 156, 176); g(u(0x2020), op, op, box(dl-dv/2, -100, dl+dv/2, A), bar(0, 2*dl, X-30, hs)); g(u(0x2021), op, op, box(dl-dv/2, -100, dl+dv/2, A), bar(0, 2*dl, X-30, hs), bar(0, 2*dl, 130, hs))
     p_ = raw('percent'); x = wid(p_)+mix(30, 26, 22); g(u(0x2030), rd-4, rd-4, *p_, *ring(x+k_rp(mix), -o+k_rp(mix), k_rp(mix), mix(19, 54, 84), mix(18, 50, 78)))
-    pm = lambda x: leg(x+92, mix(22, 66, 104), H+20, x, mix(18, 50, 80), H-190); g(u(0x2032), op, op, pm(0)); g(u(0x2033), op, op, pm(0), pm(mix(104, 116, 142)))
+    pm = lambda x: leg(x+92, mix(22, 66, 104), H+20, x, mix(18, 50, 80), H-190); g(u(0x2032), op, op, pm(0)); g(u(0x2033), op, op, pm(0), pm(mix(104, 116, 142)+(26 if k.HV else 0)))
     g(u(0x2016), st, st, box(0, -160, dv, A+60), box(dv+mix(90, 88, 84), -160, 2*dv+mix(90, 88, 84), A+60))
     aw, af = mix(150, 156, 176), mix(20, 74, 116); ab = Path(0, 300).l(aw, -140, aw+af, -140, af, 300, aw+af, A+30, aw, A+30); g(u(0x27E8), op, op-10, ab); g(u(0x27E9), op-10, op, *flip([ab], aw+af))
     nn = raw('N'); oo = mini('o', .60); x = Nw+mix(64, 58, 40); g(u(0x2116), sC, rd-10, *nn, *shift(oo, x, H-(X+o)*.60), box(x, H-(X+o)*.60-mix(70, 74, 78)-hz, x+wid(oo), H-(X+o)*.60-mix(70, 74, 78)))
     # the litre sign is one ribbon: up at 45 degrees, over the top, down as the stem and out along the foot
     lv, lu, lt, lw = mix(20, 62, 96, 26, 72, 102), mix(18, 52, 78, 24, 60, 84), mix(18, 50, 72, 24, 58, 78), mix(172, 200, 256, 180, 212, 266); lr = mix(250, 250, 270); cy = A+o-lw*.72; ys = cy-mix(70, 62, 40)
     O_, I_ = (lambda q: arc(lw/2, cy, lw/2, lw*.72, q)), (lambda q: arc((lv+lw-lu)/2, cy, (lw-lu-lv)/2, lw*.72-lt, q)); turn = lambda r: seg(lw-lr, ys, r, 0, -45); end = turn(lr-lu)[3][0]+mix(92, 94, 108)
-    ribbon = Path(lv, cy-40).l(0, cy-40).b(rev(O_(1))).b(rev(O_(0))).b(turn(lr)); ribbon.l(ribbon.x-end, ribbon.y-end); a_ = turn(lr-lu)[3]; ribbon.l(a_[0]-end, a_[1]-end).b(rev(turn(lr-lu))).b(I_(0)).b(I_(1))
-    g(u(0x2113), op-10, op-10, k.foot(0, cy, lv, lt, *k.hk), ribbon)
+    # stem and ribbon are one outline that crosses itself: two pieces laid end to end leave a step of a unit between the drawn weights
+    a_, b_, stem = turn(lr-lu)[3], turn(lr)[3], k.foot(0, cy, lv, lt, *k.hk)
+    ribbon = Path(lv, cy).b(rev(I_(1))).b(rev(I_(0))).b(turn(lr-lu)).l(a_[0]-end, a_[1]-end, b_[0]-end, b_[1]-end, *b_).b(rev(turn(lr))).b(O_(0)).b(O_(1)); ribbon.p += stem.p[2:]; ribbon.x, ribbon.y = stem.x, stem.y
+    g(u(0x2113), op-10, op-10, ribbon)
     g(u(0x212E), rC, rC-6, *k.ee(k.RC*.94, H*.47, mix(20, 96, 150), mix(20, 40, 60), mix(20, 48, 70), 0, rx=k.RC*1.0))
     cc = mini('D', .48); b = bounds(cc); Rc = mix(350, 358, 366); g(u(0x24B9), rd, rd, *ring(Rc, M_, Rc, mix(18, 42, 60), mix(18, 40, 58), s=lc*.4), *shift(cc, Rc-(b[0]+b[2])/2+6, M_-(b[1]+b[3])/2))
 
     # ---- currency: the letter, and strokes that cross it
-    hy = mix(17, 46, 66); C, wC = raw('C'), wid(raw('C')); vk = mix(19, 56, 80); nub = lambda x, a, b: box(x-vk/2, a, x+vk/2, b)
-    sl = lambda x, s: leg(x+150, s, H+60, x-80, s, -60); s2 = mix(18, 46, 58); g(u(0x20A1), rC, op-14, *C, sl(k.Rc*.70, s2), sl(k.Rc*.70+mix(110, 116, 120), s2))
-    y2, y3 = M_+mix(58, 58, 62), M_-mix(58, 58, 62); ov = mix(56, 54, 46); g(u(0x20A6), op-20, op-20, *nn, bar(-ov, Nw+ov, y2, hy), bar(-ov, Nw+ov, y3, hy))
-    Rr = raw('R'); g(u(0x20A8), sC, op, *Rr, *shift(raw('s'), wid(Rr)+mix(40, 26, 8))); w_ = scale(raw('W', S), .84, 1); ww = wid(w_); g(u(0x20A9), op-24, op-24, *w_, bar(-20, ww+20, y2+20, hy), bar(-20, ww+20, y3+20, hy))
-    v = mix(20, 66, 100); sW = mix(580, 590, 640); sg = mix(92, 84, 76); he = [box(0, 0, v, H), k.arch(0, sW-v-sg, v, mix(20, 60, 88), H, foot=mix(190, 190, 200), sx=0)]; g(u(0x20AA), st, st, *he, *spin(he, sW, H))
-    dd = raw('dcroat'); g(u(0x20AB), rd, op-10, *dd, box(20, -118, k.bw-6, -118+hy)); xv = VC+mix(6, 10, 4); (ke, kf) = ((raw('K')[1].p[1][1][0]-raw('K')[1].p[2][1][0])*mix(1, .97, .92), (raw('K')[2].p[1][1][0]-raw('K')[2].p[0][1][0])*mix(1, .97, .92)); arm = lambda f, s: Path(VC*.5, M_+s*(VC*.5-xv)).l(xv+M_, M_+s*M_, xv+M_-f, M_+s*M_, VC*.5, M_+s*(VC*.5-xv+f)); lg = arm(kf, -1)
+    hy = mix(17, 46, 66)*(.88 if k.HV else 1); C, wC = raw('C'), wid(raw('C')); vk = mix(19, 56, 80); nub = lambda x, a, b: box(x-vk/2, a, x+vk/2, b)
+    sl = lambda x, s: leg(x+150, s, H+60, x-80, s, -60); s2 = mix(18, 46, 58)*(.9 if k.HV else 1); g(u(0x20A1), rC, op-14, *C, sl(k.Rc*(.65 if k.HV else .70), s2), sl(k.Rc*(.65 if k.HV else .70)+mix(110, 116, 120), s2))
+    y2, y3 = M_+mix(58, 58, 62), M_-mix(58, 58, 62); ov = mix(56, 54, 46); g(u(0x20A6), op-20, op-20, *raw('N', L), bar(-ov, Nw+ov, y2, hy), bar(-ov, Nw+ov, y3, hy))
+    Rr = raw('R'); g(u(0x20A8), sC, op, *Rr, *shift(raw('s'), wid(Rr)+mix(40, 26, 8))); w_ = scale(raw('W', L if k.HV else S), .84, 1); ww = wid(w_); g(u(0x20A9), op-24, op-24, *w_, bar(-20, ww+20, y2+20, hy), bar(-20, ww+20, y3+20, hy))
+    v = mix(20, 66, 100); sW = mix(580, 590, 640); sg = mix(92, 84, 76); he = [box(0, 0, v, H), k.arch(0, sW-v-sg, v, mix(20, 60, 88), H, foot=mix(190, 190, 200), sx=mix(4, 10, 14))]; g(u(0x20AA), st, st, *he, *spin(he, sW, H))
+    dd = raw('dcroat'); g(u(0x20AB), rd, op-10, *dd, box(20, -118, k.bw-6, -118+hy)); xv = VC+mix(6, 10, 4); (ke, kf) = ((raw('K')[1].p[1][1][0]-raw('K')[1].p[2][1][0])*mix(1, .97, .92), (raw('K')[2].p[1][1][0]-raw('K')[2].p[0][1][0])*mix(1, .97, .92)); arm = lambda f, s: Path(VC*.5, M_+s*(VC*.5-xv)*F).l(xv+M_/F, M_+s*M_, xv+M_/F-f, M_+s*M_, VC*.5, M_+s*(VC*.5-xv+f)*F); lg = arm(kf, -1)
     g(u(0x20AD), op-20, dg-6, box(0, 0, VC, H), arm(ke, 1), lg, bar(-ov, (xv+M_)*.9, M_, hy))          # arm and leg meet at the stem and the bar runs through their meeting point: no speck of white in any weight
     g(u(0x20AE), op-10, op-10, *raw('T'), *[q for y in (M_+40, M_-70) for q in rot([box(Tw/2-150, y-hy/2, Tw/2+150, y+hy/2)], 24, Tw/2, y)])
-    P = raw('P'); yp, Pw = k.yp, k.Pw; g(u(0x20B1), op-20, op-20, *P, bar(-ov, Pw+ov, H-mix(158, 156, 150), hy*.9), bar(-ov, Pw+ov, H-mix(264, 270, 280), hy*.9)); g(u(0x20BD), op-20, op-8, *P, box(-ov, yp, VC, yp+hc), box(-ov, yp-mix(96, 90, 72)-hy, Pw*.62, yp-mix(96, 90, 72)))
+    P = raw('P', L); yp, Pw = k.yp, k.Pw; g(u(0x20B1), op-20, op-20, *P, bar(-ov, Pw+ov, H-mix(158, 156, 150), hy*.9), bar(-ov, Pw+ov, H-mix(264, 270, 280), hy*.9)); g(u(0x20BD), op-20, op-8, *P, box(-ov, yp, VC*(.7 if k.HV else 1), yp+hc/(k.HV[0] if k.HV else 1)), box(-ov, yp-mix(96, 90, 72)-hy, Pw*.62, yp-mix(96, 90, 72)))
     Gg = raw('G'); g(u(0x20B2), rC, rC, *Gg, nub(k.Rc, H+o-hC*.5, H+90), nub(k.Rc, -90, hC*.5-o)); g(u(0x20B5), rC, op-14, *C, nub(k.Rc, H+o-hC*.5, H+90), nub(k.Rc, -90, hC*.5-o))
     w = mix(440, 456, 500); s_ = flip([k.ess(w, H, mix(20, 76, 118), hc, mix(180, 190, 197), mix(21, 70, 96), mix(358, 372, 384), mix(15, 17, 19))], w);          # the sign carries two bars, so its S is lighter than the letter
     w = wid(s_); g(u(0x20B4), op-20, op-20, *s_, bar(-40, w+40, y2, hy*mix(.9, .9, .82)), bar(-40, w+40, y3, hy*mix(.9, .9, .82)))
@@ -122,7 +124,7 @@ def more(W, T, G, M, k, S, wave, ar):
     lx, lr = mix(110, 106, 96), mix(290, 296, 310); O, I = arc(lx+vN+6, lr, lr-vN*.6, lr, 3), arc(lx+vN+6, lr, lr-vN*1.6, lr-hN, 3)
     sb_ = lambda y: Path(lx-106, y).l(lx+vN+130, y+126, lx+vN+130, y+126+hy, lx-106, y+hy); g(u(0x20BA), op-20, op-6, box(lx, 0, lx+vN, H), Path(lx+vN*.5, 0).b(O).b(rev(I)).l(lx+vN*.5, hN), sb_(mix(330, 326, 310)), sb_(mix(450, 452, 460)))
     r = mix(290, 296, 316); cy = mix(320, 320, 316); O, I = el(r, cy, r), el(r, cy, r-vN, r-hN); g(u(0x20BC), st-10, st-10, Path(2*r-vN, 0).l(2*r, 0).b(O[0]).b(O[1]).l(0, 0, vN, 0).b(rev(I[1])).b(rev(I[0])), nub(r, 60, H+10))
-    r = mix(296, 300, 316); cy = r-o; O, I = el(r, cy, r), inn(r, cy, r-vN, r-hN, 0); g(u(0x20BE), rd, rd, Path().b(O[0]).b(O[1]).b(O[2]).l(r, hN-o).b(rev(I[2])).b(rev(I[1])).b(rev(I[0])), box(r-20, -o, 2*r, hN-o), nub(r-mix(58, 58, 66), cy, H+30), nub(r+mix(58, 58, 66), cy, H+30))
+    r = mix(296, 300, 316); cy = r-o; O, I = el(r, cy, r), inn(r, cy, r-vN, r-hN, 0); g(u(0x20BE), rd, rd, Path().b(O[0]).b(O[1]).b(O[2]).l(2*r, -o, 2*r, hN-o, r, hN-o).b(rev(I[2])).b(rev(I[1])).b(rev(I[0])), nub(r-mix(58, 58, 66)-(5 if k.HV else 0), cy, H+30), nub(r+mix(58, 58, 66)+(5 if k.HV else 0), cy, H+30))
     B = raw('B'); bx = VC+mix(56, 40, 24); g(u(0x20BF), sC, rC-8, *B, nub(bx, H-hc*.5, H+86), nub(bx+mix(130, 134, 144), H-hc*.5, H+86), nub(bx, -86, hc*.5), nub(bx+mix(130, 134, 144), -86, hc*.5)); g(u(0xE3F), sC, rC-8, *B, nub(bx+70, H-hc*.5, H+90), nub(bx+70, -90, hc*.5))
 
     # ---- arrows that point both ways, and shapes
@@ -161,12 +163,12 @@ def more(W, T, G, M, k, S, wave, ar):
         """u without its stem; the right side turns in at the top on a quarter circle"""
         r = w/2; O, I = el(r, r-o, r), inn(r, r-o, r-v, r-ht, s); y = top+o-q
         return Path(0, top).b(O[2]).b(O[3]).l(w, y, w-v, y).b(rev(I[3])).b(rev(I[2])).l(v, top), curl(w-q, top+o, v, ht, run=mix(26, 20, 4), rq=q)
-    g(u(0x28B), st-10, st-10, *vhook(k.uw, V, h, X, mix(120, 128, 160), ln*.6)); g(u(0x1B2), sC-4, sC-4, *vhook(k.Hw, VC, hC, H, mix(150, 160, 196), lc*.6))
+    g(u(0x28B), st-10, st-10, *vhook(k.uw, V, h, X, mix(120, 128, 160)+(30 if k.HV else 0), ln*.6)); g(u(0x1B2), sC-4, sC-4, *vhook(k.Hw, VC, hC, H, mix(150, 160, 196)+(30 if k.HV else 0), lc*.6))
     g(u(0x294), op-6, op-2, k.ques[0], box(-vN/2, 0, vN/2, k.yq-k.rq+hN)); g(u(0x191), op-20, op-14, *low(0, VC, M_), *raw('F'))
     iq = mix(118, 124, 144); hook = (iq, mix(170, 184, 224), iq-mix(20, 62, 104)); mid = (A+DE)/2
     g('florin', op-20, op-24, *shift(flip([k.foot(0, mid-DE+20, vh, hh, *hook)], vh), 0, DE), *flop([k.foot(0, A-mid+20, vh, hh, *hook)], A), box(-mix(84, 84, 76), X-h, vh+mix(110, 108, 92), X))
     for c in (0xA78B, 0xA78C): g(u(c), op+12, op+12, *raw('quotesingle'))
-    g(u(0x24C), op-26, dg-6, *raw('R'), bar(-ob, k.VC+ob*mix(1.3, 1.3, .9), H*mix(.30, .285, .235))); g(u(0x24D), op-26, op-16, *raw('r'), bar(-ob*1.2, V+ob*1.6, X*.36))
+    g(u(0x24C), op-26, dg-6, *raw('R'), bar(-ob, k.VC+ob*mix(1.3, 1.3, .6), H*mix(.30, .285, .21))); g(u(0x24D), op-26, op-16, *raw('r'), bar(-ob*1.2, V+ob*1.6, X*.36))
     # turned quotes, half rings for Arabic and Hebrew names, small letters above the line
     fq = flip(raw('quoteright'), wid(raw('quoteright'))); g(u(0x201B), op+8, op+8, *fq); g(u(0x2BD), op+8, op+8, *fq); g(u(0x201F), op+8, op+8, *fq, *shift(fq, k.gp))
     r = mix(86, 94, 112); O, I = el(0, H-r, r), el(0, H-r, r-mix(18, 48, 70), r-mix(18, 44, 60)); hf = Path().b(O[3]).b(O[0]).b(rev(I[0])).b(rev(I[3])); g(u(0x2BE), op, op+6, hf); g(u(0x2BF), op+6, op, *flip([hf], 0))
@@ -177,7 +179,7 @@ def more(W, T, G, M, k, S, wave, ar):
     for c, a, b in ((0x2150, 'one', 'seven'), (0x2151, 'one', 'nine'), (0x2155, 'one', 'five'), (0x2156, 'two', 'five'), (0x2157, 'three', 'five'), (0x2158, 'four', 'five'), (0x2159, 'one', 'six'), (0x215A, 'five', 'six'), (0x215B, 'one', 'eight'), (0x215C, 'three', 'eight'), (0x215D, 'five', 'eight'), (0x215E, 'seven', 'eight')): g(u(c), sb0+4, sb0+4, *frac(a, b))
     # signs people paste
     dr = raw('degree'); x = wid(dr)+mix(40, 34, 28); g(u(0x2103), op, op-14, *dr, *shift(raw('C'), x)); g(u(0x2109), op, op-14, *dr, *shift(raw('F'), x+mix(20, 14, 8)))
-    s0_, m0 = mini('S', .44, H*.56), mini('M', .44, H*.56); g(u(0x2120), op, op+6, *s0_, *shift(m0, wid(s0_)+mix(34, 32, 30)))
+    s0_, m0 = mini('S', .44, H*.56), mini('M', .44, H*.56); g(u(0x2120), op, op+6, *s0_, *shift(m0, wid(s0_)+mix(34, 32, 30)+(12 if k.HV else 0)))
     cc = mini('P', .48); b = bounds(cc); Rc = mix(350, 358, 366); g(u(0x2117), rd, rd, *ring(Rc, M_, Rc, mix(18, 42, 60), mix(18, 40, 58), s=lc*.4), *shift(cc, Rc-(b[0]+b[2])/2+8, M_-(b[1]+b[3])/2))
     ct = mix(22, 76, 128); ck = rot([poly(0, 0, 560, 0, 560, ct, ct, ct, ct, 250+ct*.3, 0, 250+ct*.3)], 45); g(u(0x2713), op+6, op+6, *shift(ck, 0, 70)); cr = rot([box(-300, -ct/2, 300, ct/2)], 45)+rot([box(-300, -ct/2, 300, ct/2)], -45); g(u(0x2717), op+6, op+6, *shift(cr, 0, ac))
     def star(R, q=1): return poly(*[c for i in range(10) for c in (R*q*(.382 if i % 2 else 1)*math.cos(math.radians(90+36*i)), R*q*(.382 if i % 2 else 1)*math.sin(math.radians(90+36*i)))])

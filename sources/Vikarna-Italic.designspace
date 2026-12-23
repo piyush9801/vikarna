@@ -15,8 +15,8 @@
       <map input="500" output="80"/>
       <map input="600" output="91"/>
       <map input="700" output="104"/>
-      <map input="800" output="117"/>
-      <map input="900" output="130"/>
+      <map input="800" output="137"/>
+      <map input="900" output="170"/>
     </axis>
   </axes>
   <rules>
@@ -51,10 +51,16 @@
         <dimension name="Weight" xvalue="70"/>
       </location>
     </source>
+    <source filename="VikarnaItalic-Bold.ufo" name="VikarnaItalic-Bold" familyname="Vikarna" stylename="Bold Italic">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
     <source filename="VikarnaItalic-Black.ufo" name="VikarnaItalic-Black" familyname="Vikarna" stylename="Black Italic">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </source>
     <source filename="VikarnaTitleItalic-Thin.ufo" name="VikarnaTitleItalic-Thin" familyname="Vikarna" stylename="Thin Italic">
@@ -69,10 +75,16 @@
         <dimension name="Weight" xvalue="70"/>
       </location>
     </source>
+    <source filename="VikarnaTitleItalic-Bold.ufo" name="VikarnaTitleItalic-Bold" familyname="Vikarna" stylename="Bold Italic">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
     <source filename="VikarnaTitleItalic-Black.ufo" name="VikarnaTitleItalic-Black" familyname="Vikarna" stylename="Black Italic">
       <location>
         <dimension name="Optical Size" xvalue="48"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </source>
   </sources>
@@ -122,13 +134,13 @@
     <instance name="Vikarna ExtraBold Italic" familyname="Vikarna" stylename="ExtraBold Italic" filename="instances/Vikarna-ExtraBoldItalic.ufo" stylemapfamilyname="Vikarna ExtraBold" stylemapstylename="italic">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="117"/>
+        <dimension name="Weight" xvalue="137"/>
       </location>
     </instance>
     <instance name="Vikarna Black Italic" familyname="Vikarna" stylename="Black Italic" filename="instances/Vikarna-BlackItalic.ufo" stylemapfamilyname="Vikarna Black" stylemapstylename="italic">
       <location>
         <dimension name="Optical Size" xvalue="14"/>
-        <dimension name="Weight" xvalue="130"/>
+        <dimension name="Weight" xvalue="170"/>
       </location>
     </instance>
   </instances>

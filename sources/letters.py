@@ -13,13 +13,23 @@ Rules
      and levels sit in between. Every straight stroke weighs what the O weighs at its angle.
   3. A stem is a tangent of its circle: b d p q are one shape, turned over.
   4. A curve ends on a 45 degree line, a level stroke ends upright. The dot is a square standing on its corner.
-  5. The advance width of a glyph is the same in every weight of a cut, so a line never reflows.
-Each cut is drawn at three weights (Thin 100, Regular 400, Black 900) by the same instructions."""
+  5. From Thin to Bold the advance width of a glyph is the same in every weight of a cut, so a line never reflows.
+     Above Bold the letters grow wider as well as heavier, and carry their own spacing: a Black that keeps the width of
+     the Bold has no room left to look any darker than it.
+Each cut is drawn at three weights (Thin 100, Regular 400 and the heavy end of that range, which sets Bold 700), and once
+more, wider, for Black 900, by the same instructions."""
 import os
 from pen import *
 try: from fit import FIT               # each letter's own side space, solved from letter-pair frequencies by build_ufo.py --fit
 except ImportError: FIT = ({}, {})
 
+try: from fit_black import FITB       # the same for the Black, which has its own widths
+except ImportError: FITB = FIT
+
+BLACK = None                  # the wide Black: (how much heavier its strokes are drawn, how much wider its letters). None: the range from Thin to Bold
+WIDE = (1.15, 1.11)           # strokes and letters of the Black
+SIGNS = (1.12, 1.0)           # its exact signs, arrows and shapes keep their width
+MARKS = (1.05, 1.0)           # and its accents, which have no room to grow
 ADVS = {0: {}, 1: {}}         # advance widths of the headline cut and the reading cut
 LEFT = {0: {}, 1: {}}         # where the ink starts in the Regular
 EDGE = {0: {'C': 20, 'J': -18, **dict.fromkeys('BDEFHKLMNPR', 54)}, 1: {'C': 47, 'J': -8, **dict.fromkeys('BDEFHKLMNPR', 62)}}          # and in the Black of each cut: every upright starts at the same place, so heavy capitals keep an even rhythm
@@ -29,12 +39,17 @@ SLOPE = 1/6 if ITAL else 0   # the italic leans one square for every six: two sq
 SWAP = {'a': 'a.ss02', 'a.ss02': 'a'} if ITAL else {}          # in the italic the one-storey a is the plain one
 
 
-def core(W, T=0):
+def core(W, T=0, F=None):
+    """F: the letters of the Black are drawn narrow here and widened by F when the font is written, so everything that has to
+    run at 45 degrees, and the square of the dot, is drawn steeper by F"""
     ADV = ADVS[T]
     if not ADV and W != 1: core(1, T)
+    HV = BLACK if W > 1 else None
+    if F is None: F = 1+(HV[1]-1)*(W-1) if HV else 1
     def mix(a, b, c, *t):
         """a value at Thin, Regular and Black; three more numbers give the reading cut its own"""
         if t and T: a, b, c = t
+        if HV and 14 <= a <= 32 and 35 <= b and c >= 1.05*b: c *= HV[0]          # a stroke, not a width: heavier in the Black
         return a+(b-a)*W if W <= 1 else b+(c-b)*(W-1)
     X, H, A, DE, o = 12*SQR, 16*SQR, 17*SQR, -4*SQR, 12
     snap = lambda v, n=5: max(n, round(v/n)*n)
@@ -46,23 +61,24 @@ def core(W, T=0):
     ln, lc = mix(.06, .24, .38, .055, .152, .24), mix(.05, .20, .34, .045, .14, .23)                       # how far the inside leans, small rounds and large
     if ITAL:
         # leaning a ring makes its falling side heavier and its rising side lighter; the inside gives that back beforehand
-        back = lambda v, l, R: .174*(v+l)/2/(R-(v+l)/2); ln -= back(V, h, X/2+12); lc -= back(VC, hC, H/2+12)
+        back = lambda v, l, R: .174/F*(v+l)/2/(R-(v+l)/2); ln -= back(V, h, X/2+12); lc -= back(VC, hC, H/2+12)
     def th(s2, rise, v=V, l=h, R=X/2+10, s=ln):
         """rule 3: the weight of a straight stroke is what the O weighs at that angle. rise: +1 for /, -1 for \\"""
         a, b = R-v, R-l; n = (1+s2)**.5; nx, ny = s2**.5/n, rise/n          # square to the stroke
         return R-(a*a*nx*nx+b*b*ny*ny+2*a*b*s*nx*ny)**.5
     lev = lambda s2, rise: th(s2, rise)*(1+1/s2)**.5                     # the same stroke measured level
     cap = lambda s2, rise: th(s2, rise, VC, hC, H/2+10, lc)*(1+1/s2)**.5
-    u1, u2, u8, d1, d2, d8 = [snap(lev(s2, q)) for q in (1, -1) for s2 in (1, 2, 8)]            # u rises, d falls
-    U1, U2, U8, c1, c2, c8 = [snap(cap(s2, q)) for q in (1, -1) for s2 in (1, 2, 8)]
+    u1, u2, u8, d1, d2, d8 = [snap(lev(s2, q)) for q in (1, -1) for s2 in (F*F, 2, 8)]            # u rises, d falls
+    U1, U2, U8, c1, c2, c8 = [snap(cap(s2, q)) for q in (1, -1) for s2 in (F*F, 2, 8)]
     k_ = mix(1, 1, .88); d1, d2, c1, c2 = [snap(q*k_) for q in (d1, d2, c1, c2)]           # in Black the falling strokes give way, or the letters clog
     G = {}
 
     def g(n, l, r, *paths, w=None, al=.5):
         if l or r: l += 5; r += 5
-        fl_, fr_ = FIT[T].get(SWAP.get(n, n).replace('.round', ''), (0, 0)); l += fl_; r += fr_
+        fl_, fr_ = (FITB if HV else FIT)[T].get(SWAP.get(n, n).replace('.round', ''), (0, 0)); l += fl_; r += fr_
         if not T and n in ('zero', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'): l += 8; r += 8          # figures are not kerned, so they carry their own room
         ps = list(paths); b = bounds(ps); x0, x1 = (b[0], b[2]) if w is None else w; adv = l+(x1-x0)+r
+        if HV: adv = snap(adv, 2); G[n] = dict(p=shift(ps, l-x0), w=adv); return          # its own width
         if W == 1: ADV[n] = snap(adv, 2)
         l += (ADV[n]-adv)*al
         if W == 1: LEFT[T][n] = l
@@ -92,13 +108,13 @@ def core(W, T=0):
             nb = I[q+1]; (ex, ey), (sx_, sy_) = nb[0], nb[3]; mid = (I[q][0][0]+sx_)/2; w_ = abs(mid-sx_); nx = sx_+s[0]*w_*max(abs(ex-sx_)/w_, wd or wide)
             I[q+1] = rev(tuple((sx_+s[0]*x_, sy_+s[1]*y_) for x_, y_ in turn90(abs(nx-sx_), abs(ey-sy_), hook(I[q+2 if q == 0 else 0], 0))))
         own = cx is None
-        if own: (cx, cy), _ = at(I[q], slope45(I[q], -s[0]*s[1]))
-        t, u = ray(O[q], cx, cy, *s), ray(I[q], cx, cy, *s)
+        if own: (cx, cy), _ = at(I[q], slope45(I[q], -s[0]*s[1]/F))
+        t, u = ray(O[q], cx, cy, s[0]/F, s[1]), ray(I[q], cx, cy, s[0]/F, s[1])
         if tp == 1: return t, u
         P, Q = at(O[q], t)[0], at(I[q], u)[0]; e, E = I[q+1][0] if q % 2 == 0 else I[q][0], O[q][3] if q % 2 == 0 else O[q][0]; way_ = 1 if q % 2 else -1; tn = min(math.dist(P, Q)*tp, abs(E[1]-e[1])*mix(9, 1.06, .90))/2**.5
         if own: t += reach*far*way_
         for _ in range(20):                                             # a heavy tail goes on until its inside has turned far enough, or it ends in a nib
-            P = at(O[q], t)[0]; Q = (P[0]-s[0]*tn, P[1]-s[1]*tn); dx, dy = (Q[0]-e[0])*s[0], abs(Q[1]-e[1])
+            P = at(O[q], t)[0]; Q = (P[0]-s[0]*tn/F, P[1]-s[1]*tn); dx, dy = (Q[0]-e[0])*s[0], abs(Q[1]-e[1])
             if W <= 1 or (dx > 0 and 2*math.atan2(dy, dx) > turn*far*(W-1)): break
             if _ < 19: t += .01*way_
         assert dx > 0, ('tail', q, W, e, Q)
@@ -106,7 +122,8 @@ def core(W, T=0):
         c = tuple((e[0]+s[0]*x_, e[1]+up*y_) for x_, y_ in runout(dx, dy, hook(nb, q % 2)))
         I[q] = rev(c) if q % 2 == 0 else c; return t, float(q % 2)
     SQ = (math.pi/2)**.5
-    def dot(cx, cy, r): d = r*SQ; return poly(cx, cy-d, cx+d, cy, cx, cy+d, cx-d, cy)
+    def dot(cx, cy, r): d = r*SQ; return poly(cx, cy-d, cx+d/F, cy, cx, cy+d, cx-d/F, cy)
+    def rot_(ps, a, cx=0, cy=0): return [q.map(lambda x, y: (cx+(x-cx)/F, y)) for q in rot(ps, a, cx, cy)]
     def leg(xt, wt, yt, xb, wb, yb): return poly(xb, yb, xb+wb, yb, xt+wt, yt, xt, yt)
     def ring_cut(cx, cy, O, I, qa, qb, far=1):
         """a round open from quarter qa on, running counter-clockwise to quarter qb"""
@@ -125,7 +142,8 @@ def core(W, T=0):
     # from about 26 points up the .round forms take over, where the stem melts into the circle (a rule in the designspace)
     s0, s1 = 0, X
     bo = ring(Rx, m, R, rx=Rx); g('o', rd, rd, *bo)
-    bi, Rb = (mix(8, 14, 50), Rx-mix(0, 0, 14)) if T else (3, Rx-1.5); bw = 2*Rb+bi          # bi: how far the circle starts inside the stem
+    cut = 22 if HV else 0                                                 # the wide stem would swallow the notch where the round leaves it
+    bi, Rb = (mix(8, 14, 50), Rx-mix(0, 0, 14)) if T else (3+cut, Rx-1.5-cut/2); bw = 2*Rb+bi          # bi: how far the circle starts inside the stem
     bL, bR = [[loop(el(x_+Rb, m, Rb, R)), loop(inside(V, m-R+h, bw-V, m+R-h), True)] for x_ in (bi, 0)]
     # where the inside of the bowl touches the stem, the stem steps back a little inside the ink: once both lean, two lines that only touch would cut a nick
     nk = min(4, V*.16)
@@ -139,9 +157,9 @@ def core(W, T=0):
         s *= mix(1, 1, .68); x = rx or R; O, I = el(x, m, x, R), inn(x, m, x-v, R-ht, s); yb = round(m-hb/2); yt = yb+round(hb); td, ti = ends(O, I, 3)
         e = Path(2*x, yb).l(2*x, m).b(O[0]).b(O[1]).b(O[2]).b(split(O[3], 0, td)).b(rev(split(I[3], 0, ti))).b(rev(split(I[2], level(I[2], yb), 1)))
         # the eye closes on the bar's upper edge. With little or no lean that lies above its widest point, so the cut falls on the quarter before
-        over = I[2][0][1] < yt; top = I[2][0][1] < yt+24; yc = yt+(I[1][0][1]-yt)*.22; a = split(I[1], 0, level(I[1], yc)) if top else I[1]; b = (split(I[1], level(I[1], yc), level(I[1], yt)) if over else bend(I[1], level(I[1], yc), I[2], level(I[2], yt))) if top else split(I[2], 0, level(I[2], yt))
+        over = I[2][0][1] < yt; top = I[2][0][1] < yt+64; yc = yt+(I[1][0][1]-yt)*.45; a = split(I[1], 0, level(I[1], yc)) if top else I[1]; b = (split(I[1], level(I[1], yc), level(I[1], yt)) if over else bend(I[1], level(I[1], yc), I[2], level(I[2], yt))) if top else split(I[2], 0, level(I[2], yt))
         eye = Path().b(split(I[0], level(I[0], yt), 1)).b(a)
-        if s: eye.b(b)
+        if s or top: eye.b(b)          # without a lean too, or the bar's upper edge would slope, as it did in the estimated sign of version 1.0
         eye.hole = True
         return [e, eye]
     g('e', rd, rd-4, *ee(R, m, V, h, hs, rx=Rx))
@@ -156,7 +174,7 @@ def core(W, T=0):
     def post(x0, y0, x1, y1, q):
         """a stem with a node exactly where the arch q leaves it, so the two never part at a slant"""
         return poly(x0, y0, x1, y0, x1, q if isinstance(q, float) else q.yj, x1, y1, x0, y1)
-    sa = mix(0, 10, 60); nw = mix(432, 440, 478, 432, 446, 484)
+    sa = mix(0, 10, 60)+(10 if HV else 0); nw = mix(432, 440, 478, 432, 446, 484)
     an = arch(0, nw, sx=sa); g('n', st, st-10, post(0, 0, V, X, an), an); g('h', st, st-10, post(0, 0, V, A, an), an)
     def cup(w, v, ht, top, s):
         """two stems and the half circle between them"""
@@ -173,16 +191,16 @@ def core(W, T=0):
         return Path(x+v, top).l(x, top).b(arc(x+r, r, r, r, 2)).l(x+e, 0, x+e, ht).b(rev(arc(x+v+ri, ht+ri, ri, ri, 2)))
     def tail(x, top, r, cy, v=V, ht=h, rx=None, nk=0):
         """a stem with its right edge at x that turns left on a circle around (x-r, cy)"""
-        q = rx or r; O, I = el(x-q, cy, q, r), inn(x-q, cy, q-v, r-ht, ln*op_); t, u = ends(O, I, 2, x-q, cy)
-        return Path().b(split(O[2], t, 1)).b(O[3]).l(x, top, *((x-v+nk, top, x-v+nk, top-44, x-v, top-44) if nk else (x-v, top))).b(rev(I[3])).b(rev(split(I[2], u, 1)))
+        q = rx or r; dn = 110 if HV else 44; O, I = el(x-q, cy, q, r), inn(x-q, cy, q-v, r-ht, ln*op_); t, u = ends(O, I, 2, x-q, cy)
+        return Path().b(split(O[2], t, 1)).b(O[3]).l(x, top, *((x-v+nk, top, x-v+nk, top-dn, x-v, top-dn) if nk else (x-v, top))).b(rev(I[3])).b(rev(split(I[2], u, 1)))
     vh = mix(20, 72, 126, 28, 85, 132); hh_ = mix(20, 57, 80, 25, 66, 84); hk = (mix(120, 130, 150), mix(180, 196, 236), mix(100, 66, 40)); hj = (hk[0], mix(180, 196, 244), hk[2])
     g('l', st, op-10, foot(0, A, vh, hh_, *hk))
     tb_ = mix(140, 136, 118); tl = mix(56, 54, 44, 80, 76, 56)                 # the head of t is cut at 45
-    tt = foot(0, X, vh, hh_, *hk); th_t = mix(120, 120, 150, 120, 126, 156); tt.p[0] = ('M', (vh, X+th_t)); tt.p[1] = ('L', (0, X+th_t-vh))          # above the bar the stem always shows before it is cut
+    tt = foot(0, X, vh, hh_, *hk); th_t = mix(120, 120, 150, 120, 126, 156); th_t = max(th_t, vh*F+24) if HV else th_t; tt.p[0] = ('M', (vh, X+th_t)); tt.p[1] = ('L', (0, X+th_t-vh*F))          # above the bar the stem always shows before it is cut
     g('t', op-20, op-20, tt, box(-tl, X-h, vh+tb_, X), w=(-tl, vh+tb_+6))
     fl = mix(56, 54, 44, 80, 76, 56); ft = shift(flop([foot(0, A, vh, hh_, *hk)], A), fl)[0]
     g('f', op-20, op-34, ft, box(0, X-h, fl+vh+mix(118, 114, 96), X))
-    pd = mix(30, 60, 84, 38, 66, 86); pr = pd/SQ; di = X+mix(80, 60, 40)+pd
+    pd = mix(30, 60, 84, 38, 66, 86) if not HV else mix(30, 60, 91/HV[0], 38, 66, 93/HV[0]); pr = pd/SQ; di = X+mix(80, 60, 40)+pd
     jt = shift(flip([foot(0, X-DE, V, hh_, *hj)], V), 0, DE)[0]
     g('i', st, st, box(0, 0, V, X), dot(V/2, di, pr), w=(0, V)); g('dotlessi', st, st, box(0, 0, V, X))
     g('j', st, st, jt, dot(V/2, di, pr), w=(0, V))
@@ -234,29 +252,29 @@ def core(W, T=0):
     def zed(w, top, ht, f):
         """two bars and a line from corner to corner, at 45 degrees in the Regular"""
         return Path(0, 0).l(w+foot_, 0, w+foot_, ht, f, ht, w, top-ht, w, top, 0, top, 0, top-ht, w-f, top-ht, 0, ht)
-    g('z', op, op, zed(mix(400, 414, 444, 410, 428, 456), X, h, u1))
+    g('z', op, op, zed(mix(400, 414, 444, 410, 428, 456), X, h, u1*(1.1 if HV else 1)))
     def kay(v, top, w, e, f):
         """an arm e that runs down to the stem and a leg f that leaves it at half height, both at 45 degrees"""
-        xs, cx, q = v*.5, w-top/2, e*.2; xl = (2*w-f-top)/2
-        return [Path(xs, top-w+xs).l(w, top, w-e, top, xs, top-w+e+xs), Path(w-f+foot_, 0).l(w+foot_, 0, cx-q+foot_/2, top/2+q+foot_/2, xl-q+foot_/2, xl+top-w+q+foot_/2)]
+        xs, cx, q = v*.5, w-top/2/F, e*.2; xl = w-f/2-top/2/F
+        return [Path(xs, top-(w-xs)*F).l(w, top, w-e, top, xs, top-(w-e-xs)*F), Path(w-f+foot_, 0).l(w+foot_, 0, cx-q/F+foot_/2, top/2+q+foot_/2*F, xl-q/F+foot_/2, top/2-f*F/2+q+foot_/2*F)]
     g('k', st, dg+14, box(0, 0, vh, A), *kay(vh, X, mix(410, 456, 522, 420, 472, 532), u1, d1))
 
     # ------------------------------------------------------------ capitals: the square
     sC, rC = st+4, rd+4; RC = H/2+o; M_ = H/2; Rc = RC*fx; Ow = 2*Rc
     g('O', rC, rC, *ring(Rc, M_, RC, VC, hC, s=lc, rx=Rc))
-    qi = RC*math.cos(math.radians(45)); ql = mix(130, 110, 14); qc = c1; qx = Rc*(1+2**-.5)+M_-qi-qc/2+mix(14, 14, 0)        # the tail of Q runs at 45 degrees and stands on the baseline, clear of the circle
-    qh = M_-qi+hC+ql; g('Q', rC, rC, *ring(Rc, M_, RC, VC, hC, s=lc, rx=Rc), leg(qx-qh, qc, qh, qx, qc, 0), w=(0, Ow+40))
+    qi = RC*math.cos(math.radians(45)); ql = mix(130, 110, 14); qc = c1; qx = Rc*(1+2**-.5)+(M_-qi)/F-qc/2+mix(14, 14, 0)        # the tail of Q runs at 45 degrees and stands on the baseline, clear of the circle
+    qh = M_-qi+hC+ql; g('Q', rC, rC, *ring(Rc, M_, RC, VC, hC, s=lc, rx=Rc), leg(qx-qh/F, qc, qh, qx, qc, 0), w=(0, Ow+40))
     OC, IC = el(Rc, M_, Rc, RC), inn(Rc, M_, Rc-VC, RC-hC, lc*op_)
     g('C', rC, op-14, ring_cut(Rc, M_, OC, list(IC), 0, 3, mix(1, 1, .8, 1, 1, .88)))
     g('E.ss01', rC, rC-6, *ee(RC, M_, VC, hC, hc, lc, rx=Rc))
     IT = list(IC); t, u = ends(OC, IT, 0, Rc, M_); gy = M_-hC/2; gx = Rc+mix(0, 10, 10)
     # the bar's lower edge meets the inside; when the inside is widest above the bar, the cut falls on the quarter below
-    under = IC[0][0][1] > gy; low = IC[0][0][1] > gy-24; yc = gy-(gy-IC[3][0][1])*.22; g3 = rev(split(IC[3], 0, level(IC[3], yc)) if low else IC[3]); g0 = rev((split(IC[3], level(IC[3], yc), level(IC[3], gy)) if under else bend(IC[3], level(IC[3], yc), IC[0], level(IC[0], gy))) if low else split(IC[0], 0, level(IC[0], gy)))
+    under = IC[0][0][1] > gy; low = IC[0][0][1] > gy-50; yc = gy-(gy-IC[3][0][1])*.45; g3 = rev(split(IC[3], 0, level(IC[3], yc)) if low else IC[3]); g0 = rev((split(IC[3], level(IC[3], yc), level(IC[3], gy)) if under else bend(IC[3], level(IC[3], yc), IC[0], level(IC[0], gy))) if low else split(IC[0], 0, level(IC[0], gy)))
     g('G', rC, rC, Path().b(split(OC[0], t, 1)).b(OC[1]).b(OC[2]).b(OC[3]).l(Ow, gy+hC, gx, gy+hC, gx, gy).b(g0).b(g3).b(rev(IC[2])).b(rev(IT[1])).b(rev(split(IT[0], u, 1))))
     mv = mix(20, 80, 140, 28, 88, 142); Mw = mix(730, 736, 776, 730, 748, 790); mf = c1; me = min(U1, mv-4)
-    M1 = [box(0, 0, mv, H), box(Mw-mv, 0, Mw, H), Path(0, H).l((Mw-mv+me)/2, H-(Mw-mv+me)/2, Mw-mv+me, H, Mw-mv, H, (Mw-mv+mf)/2, H-(Mw-mv-mf)/2, mf, H)]
+    M1 = [box(0, 0, mv, H), box(Mw-mv, 0, Mw, H), Path(0, H).l((Mw-mv+me)/2, H-(Mw-mv+me)/2*F, Mw-mv+me, H, Mw-mv, H, (Mw-mv+mf)/2, H-(Mw-mv-mf)/2*F, mf, H)]
     g('M', sC, sC, *M1); g('W.ss01', sC, sC, *spin(M1, Mw, H))
-    g('Z', op+2, op+2, zed(mix(540, 552, 590, 540, 560, 596), H, hC, U1))
+    g('Z', op+2, op+2, zed(mix(540, 552, 590, 540, 560, 596), H, hC, U1*(1.1 if HV else 1)))
     g('X', dg+4, dg+4, *ex(mix(580, 604, 640, 590, 624, 656), H, c2, U2, mix(0, 10, 10)))
 
     # ------------------------------------------------------------ capitals: half the square
@@ -268,7 +286,9 @@ def core(W, T=0):
         q = Path(VC, y0+ht).b(I[3]).b(I[0]).l(VC, y1-ht); q.hole = True; return [Path(0, y0).b(O[3]).b(O[0]).l(0, y1), q]
     Pw, Pr = mix(430, 446, 484, 440, 468, 504), mix(208, 212, 224); RP = Pw*.52; yp = H-2*Pr; bowl = dee(Pw, yp, H, vb, hc)
     g('P', sC, op-8, box(0, 0, VC, H), *bowl)
-    Rr = mix(508, 520, 560, 512, 540, 578); ry = yp+hc*.5; k_r = .781; ck = snap(c1*mix(1, 1, .94, 1, 1, .94)); cR = ck*.8975; xl = Rr-cR-k_r*yp            # the leg falls at 52 degrees in every weight and is as thick as the strokes at 45 degrees in K, Q and M
+    Rr = mix(508, 520, 560, 512, 540, 578); ry = yp+hc*.5; k_r = .781/F; ck = snap(c1*mix(1, 1, .94, 1, 1, .94)); cR = ck*.8975; xl = Rr-cR-k_r*yp
+    if HV and 0 < xl-VC < 26: Rr -= xl-VC; xl = VC          # beside the wide stem no sliver of a flat stays: the leg starts from the corner
+    # the leg falls at 52 degrees in every weight and is as thick as the strokes at 45 degrees in K, Q and M
     g('R', sC, dg-6, box(0, 0, VC, H), *bowl, leg(xl-k_r*hc*.5, cR, ry, Rr-cR, cR, 0))
     r1 = mix(182, 190, 200); r2 = (H+hc)/2-r1; g('B', sC, rC-8, *dee(mix(420, 434, 474, 426, 454, 490), H-2*r1, H, vb, hc), *dee(mix(444, 460, 500, 450, 482, 516), 0, 2*r2, vb, hc))
     g('S', op+8, op+6, ess(mix(440, 456, 500, 446, 484, 520), H, mix(20, 82, 143, 28, 91, 143), hc*mix(1, 1.04, 1.03), mix(180, 190, 197), mix(22, 85, 124, 28, 94, 124), mix(358, 368, 405), mix(15, 17, 19)))
@@ -279,26 +299,26 @@ def core(W, T=0):
     Hw = mix(520, 540, 580, 524, 560, 602); g('H', sC, sC, box(0, 0, VC, H), box(Hw-VC, 0, Hw, H), box(VC*.5, way, Hw-VC*.5, way+hc))
     g('I', sC, sC, box(0, 0, VC, H)); rj = mix(178, 190, 210, 178, 196, 215); g('J', op-10, sC-4, *shift([tail(2*rj, H, rj, rj-o, VC, hC)], 0))
     g('K', sC, dg-6, box(0, 0, VC, H), *kay(VC, H, mix(510, 560, 620, 520, 582, 636), U1, ck))
-    Nw = mix(556, 588, 632, 556, 606, 650); nf = snap(c2*mix(1, .88, .90)); nd = mix(0, 4, 12); g('N', sC, sC, box(0, 0, mv, H), box(Nw-mv, 0, Nw, H), leg(nd, nf-nd, H, Nw-nf, nf-nd, 0))          # three strokes in a narrow letter: the falling one gives way
+    Nw = mix(556, 588, 632, 556, 606, 650); nf = snap(c2*mix(1, .88, .90)); nf = mv if HV and abs(nf-mv) < 16 else nf; nd = mix(0, 4, 12); g('N', sC, sC, box(0, 0, mv, H), box(Nw-mv, 0, Nw, H), leg(nd, nf-nd, H, Nw-nf, nf-nd, 0))          # three strokes in a narrow letter: the falling one gives way
     Tw = mix(500, 508, 552, 510, 528, 564); g('T', op-10, op-10, box(Tw/2-VC/2, 0, Tw/2+VC/2, H), box(0, H-hC, Tw, H))
     ru = Hw/2; O, I = el(ru, ru-o, ru), inn(ru, ru-o, ru-VC, ru-hC, lc*.6); g('U', sC-4, sC-4, Path(0, H).b(O[2]).b(O[3]).l(Hw, H, Hw-VC, H).b(rev(I[3])).b(rev(I[2])).l(VC, H))
     Af = mix(20, 88, 156, 28, 96, 160); Aw = mix(590, 618, 660, 600, 640, 676); dA = mix(0, 14, 56); va = vee(Aw, H, c8, U8, Af, dA); by_ = mix(160, 152, 124)
     g('V', dg+5, dg+5, va['p']); g('A', dg+5, dg+5, *spin([va['p']], Aw, H), box((by_+hc)*(Aw-va['r0'])/H+U8*mix(.25, .5, .5), by_, Aw-(by_+hc)*va['l0']/H-c8*.5, by_+hc))
     g('W', dg, dg, double(mix(930, 950, 1000, 940, 980, 1020), H, c8*mix(1, 1, .95), U8*mix(1, 1, .95), mix(20, 80, 140), mix(20, 80, 130), mix(0, 18, 76)))
-    Yw = mix(560, 586, 630, 570, 610, 644); yl_ = Yw/2-VC/2; yv = H-yl_; g('Y', dg, dg, Path(yl_, 0).l(yl_+VC, 0, yl_+VC, yv, Yw, H, Yw-U1, H, (Yw-U1+c1)/2, H-(Yw-U1-c1)/2, c1, H, 0, H, yl_, yv))
+    Yw = mix(560, 586, 630, 570, 610, 644); yl_ = Yw/2-VC/2; yv = H-yl_*F; g('Y', dg, dg, Path(yl_, 0).l(yl_+VC, 0, yl_+VC, yv, Yw, H, Yw-U1, H, (Yw-U1+c1)/2, H-(Yw-U1-c1)/2*F, c1, H, 0, H, yl_, yv))
 
     # ------------------------------------------------------------ figures
     vN, hN, hn = mix(20, 76, 142, 27, 86, 146), mix(20, 64, 98, 26, 72, 102), mix(20, 58, 76, 26, 68, 80)
     r0 = mix(212, 220, 240, 216, 234, 248); O, P, I, Q = el(r0, H+o-r0, r0), el(r0, r0-o, r0), inn(r0, H+o-r0, r0-vN, r0-hN), inn(r0, r0-o, r0-vN, r0-hN)
     g('zero', rd, rd, loop([O[0], O[1], P[2], P[3]]).l(2*r0, H+o-r0), loop([I[0], I[1], Q[2], Q[3]], True).l(*I[0][0]))
-    f1 = mix(146, 156, 150, 160, 190, 184); q = snap(u1/2*mix(1, 1.15, 1.1)); g('one', op+6, st-10, Path(f1, 0).l(f1+vN, 0, f1+vN, H, f1, H, 0, H-f1, q, H-f1-q, f1, H-2*q))
+    f1 = mix(146, 156, 150, 160, 190, 184); q = snap(u1/2*mix(1, 1.15, 1.1)); g('one', op+6, st-10, Path(f1, 0).l(f1+vN, 0, f1+vN, H, f1, H, 0, H-f1*F, q/F, H-f1*F-q, f1, H-2*q))
     r2 = mix(204, 212, 226, 206, 220, 232); y2 = H+o-r2; l2_ = ln*mix(.8, .3, .2)          # an open figure: its inside leans less, so the diagonal keeps its weight
     O, I = el(0, 0, r2), inn(0, 0, r2-vN, r2-hN, l2_)
-    to = slope45(O[3]); (px, py), _ = at(O[3], to); py += y2; ri_ = slope45(I[3]); (ix_, iy), _ = at(I[3], ri_); iy += y2        # the arc turns into the diagonal where it runs at 45
-    x2 = r2+mix(0, 2, 6); e2 = iy-ix_; xb = x2-e2                                                  # the inner line meets the foot at x = 0
+    to = slope45(O[3], 1/F); (px, py), _ = at(O[3], to); py += y2; ri_ = slope45(I[3], 1/F); (ix_, iy), _ = at(I[3], ri_); iy += y2        # the arc turns into the diagonal where it runs at 45
+    x2 = r2+mix(0, 2, 6); e2 = iy/F-ix_; xb = x2-e2                                                  # the inner line meets the foot at x = 0
     x2 = e2-0; x2 = max(x2, 0); O, I = el(x2, y2, r2), inn(x2, y2, r2-vN, r2-hN, l2_); t, u = ends(O, I, 1, x2, y2)
     hz_ = hN*mix(1, 1.16, 1.14)                                         # an open figure stands on a heavier foot
-    g('two', op+4, op+6, Path(0, 0).l(x2+r2-10, 0, x2+r2-10, hz_, x2+px-py+hz_, hz_).b(split(O[3], to, 1)).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(split(I[3], ri_, 1))).l(0, 0))
+    g('two', op+4, op+6, Path(0, 0).l(x2+r2-10, 0, x2+r2-10, hz_, x2+px-(py-hz_)/F, hz_).b(split(O[3], to, 1)).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(split(I[3], ri_, 1))).l(0, 0))
     tot = H+2*o+hn; r1 = mix(184, 194, 204); r2 = tot/2-r1; mb = -o+2*r2-hn; xw = mix(1, 1.02, 1.1, 1, 1.07, 1.13); c3 = r2*xw-mix(22, 20, 14); mx = c3-mix(70, 70, 66)
     O, I = el(c3, H+o-r1, r1*xw, r1), inn(c3, H+o-r1, r1*xw-vN*.95, r1-hn, ln*op_); t, u = ends(O, I, 1)
     t3 = Path(mx, mb).b(O[3]).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(I[3])).l(mx, mb+hn)
@@ -310,9 +330,9 @@ def core(W, T=0):
     g('four', op-12, op-12, Path(x4, 0).l(x4+vN, 0, x4+vN, H, x4, H, 0, yB, 0, y4, x4, y4), hole, box(x4+vN*.5, y4, x4+vN+mix(80, 70, 50), yB))
     r5 = mix(212, 220, 236, 214, 230, 242); y5 = r5-o; x5 = r5-10; s5 = mix(30, 20, 10); v5 = mix(20, 70, 115); O, I = el(x5, y5, r5), inn(x5, y5, r5-vN, r5-hN, ln*op_); t, u = ends(O, I, 2, x5, y5)
     y5t = 2*r5-o; g('five', op, rd-2, Path().b(split(O[2], t, 1)).b(O[3]).b(O[0]).l(s5+v5*.5, y5t, s5+v5*.5, y5t-hN).b(rev(I[0])).b(rev(I[3])).b(rev(split(I[2], u, 1))), box(s5, y5t-hN, s5+v5, H), box(s5+v5*.5, H-hN, x5+r5-mix(40, 40, 36), H))
-    r6 = mix(212, 222, 240, 214, 234, 248); y6 = r6-o; O = el(r6, y6, r6); t = root(lambda t: at(O[1], t)[1][1]-R2*at(O[1], t)[1][0]); (ax_, ay_), _ = at(O[1], t); Dn = th(2, 1)*mix(1, 1.06, 1.1); n_ = 3**.5
-    ox, oy = Dn*R2/n_, -Dn/n_; tx = lambda x, y: x+(H-y)/R2
-    bx, by = ax_+ox, ay_+oy; tc = root(lambda t: (at(O[1], t)[0][0]-bx)*R2-(at(O[1], t)[0][1]-by)); tc = max(tc, .016); assert tc < t, ('six', W)          # where the leg's inner edge comes out of the bowl; in Black it narrows a little into the join
+    r6 = mix(212, 222, 240, 214, 234, 248); y6 = r6-o; O = el(r6, y6, r6); RF = R2*F; t = root(lambda t: at(O[1], t)[1][1]-RF*at(O[1], t)[1][0]); (ax_, ay_), _ = at(O[1], t); Dn = th(2, 1)*mix(1, 1.06, 1.1)*(1+F)/2; n_ = 3**.5
+    ox, oy = Dn*R2/n_/F, -Dn/n_; tx = lambda x, y: x+(H-y)/RF
+    bx, by = ax_+ox, ay_+oy; tc = root(lambda t: (at(O[1], t)[0][0]-bx)*RF-(at(O[1], t)[0][1]-by)); tc = max(tc, .016); assert tc < t, ('six', W)          # where the leg's inner edge comes out of the bowl; in Black it narrows a little into the join
     six = [Path().b(split(O[1], t, 1)).b(O[2]).b(O[3]).b(O[0]).b(split(O[1], 0, tc)).l(tx(bx, by), H, tx(ax_, ay_), H), ring(r6, y6, r6, vN, hN)[1]]
     g('six', rd, rd-6, *six); g('nine', rd-6, rd, *spin(six, 2*r6, H))
     w7 = mix(410, 424, 466, 412, 444, 478); f7 = U8; g('seven', op+(4-6*T), op-(4+4*T), Path(w7-230-f7, 0).l(w7-230, 0, w7, H-hN, w7, H, 0, H, 0, H-hN, w7-f7, H-hN))
@@ -334,7 +354,7 @@ def core(W, T=0):
     g('question', op-6, op-2, *ques, *shift([lo_], -pd))
     qv = mix(20, 60, 100); qg = qv+mix(70, 60, 40); q_ = lambda x: box(x, H-mix(180, 180, 200), x+qv, H+20)
     g('quotesingle', op+16, op+16, q_(0)); g('quotedbl', op+16, op+16, q_(0), q_(qg))
-    up_, dn_ = tick(H+20), tick(H+20, -1); gp = tk+mix(56, 50, 52, 64, 60, 58)
+    up_, dn_ = tick(H+20), tick(H+20, -1); gp = tk+mix(56, 50, 52, 64, 60, 58)+(8 if HV else 0)
     g('quoteright', op+8, op+8, up_); g('quotedblright', op+8, op+8, up_, *shift([up_], gp)); g('quoteleft', op+8, op+8, dn_); g('quotedblleft', op+8, op+8, dn_, *shift([dn_], gp))
     hw_ = mix(20, 50, 80); hy = lambda w: box(0, m-hw_/2-20, w, m+hw_/2-20)
     g('hyphen', op+10, op+10, hy(mix(250, 256, 280, 260, 280, 296))); g('endash', op, op, hy(500)); g('emdash', op, op, hy(900))

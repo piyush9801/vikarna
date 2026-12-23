@@ -1,15 +1,17 @@
 """The rest of GF Latin Core: signs, currency, special letters and accents, on the same rules."""
 from types import SimpleNamespace
 from pen import *
+import letters
 from letters import core, ADVS
 from more import more
 
 
 def build(W, T=0):
     if W != 1 and 'exclamdown' not in ADVS[T]: build(1, T)
-    G = core(W, T); k = SimpleNamespace(**G.pop('_'))
-    S = core(.22+W*.98 if W <= 1 else 1.2+(W-1)*1.05, T); S.pop('_')          # sturdier drawings for small letters
-    G['_'] = None; G.pop('_')
+    G = core(W, T); k = SimpleNamespace(**G.pop('_')); F, rot = k.F, k.rot_
+    S = core(.22+W*.98 if W <= 1 else 1.2+(W-1)*(.8 if k.HV else 1.05), T, F); S.pop('_')          # sturdier drawings for small letters
+    G['_'] = None; G.pop('_'); L = G
+    if k.HV: letters.BLACK = (1.0, k.HV[1]); L = core(W, T, F); L.pop('_'); letters.BLACK = k.HV          # a lighter drawing for the signs that bars run through
     mix, box, ring, dot, leg, el, inn, loop, ends = k.mix, k.box, k.ring, k.dot, k.leg, k.el, k.inn, k.loop, k.ends
     X, H, A, DE, o, V, h, hs, VC, hC, hc = k.X, k.H, k.A, k.DE, k.o, k.V, k.h, k.hs, k.VC, k.hC, k.hc
     st, rd, dg, op, sC, rC, pr, pd, vN, hN, hn, ln, lc = k.st, k.rd, k.dg, k.op, k.sC, k.rC, k.pr, k.pd, k.vN, k.hN, k.hn, k.ln, k.lc
@@ -28,14 +30,14 @@ def build(W, T=0):
     bw, y0, y1, tk = mix(150, 160, 180), -140, A+30, hs; vb = V*mix(1, .95, .88)
     br = Path(0, y0).l(bw, y0, bw, y0+tk, vb, y0+tk, vb, y1-tk, bw, y1-tk, bw, y1, 0, y1); g('bracketleft', op+20, op-10, br); g('bracketright', op-10, op+20, *flip([br], bw))
     # brace: straight stem, quarter-circle corners and a 45 degree point
-    ym, x, ro = (y0+y1)/2, mix(66, 60, 52), mix(90, 104, 130); ri = mix(70, 46, 34); xb = x+ro; cw = xb+mix(40, 36, 40); th = vb*mix(1.3, 1.24, 1.12); dy = vb+x-th
+    ym, x, ro = (y0+y1)/2, mix(66, 60, 52), mix(90, 104, 130); ri = mix(70, 46, 34); xb = x+ro; cw = max(xb+mix(40, 36, 40), x+vb+ri+16); th = vb*mix(1.3, 1.24, 1.12); dy = (vb+x-th)*F
     q1, q2, q3, q4 = el(xb, y1-ro, ro), el(x+vb+ri, y1-tk-ri, ri), el(xb, y0+ro, ro), el(x+vb+ri, y0+tk+ri, ri)
-    cb = Path(cw, y1).b(q1[1]).l(x, ym+x, 0, ym, x, ym-x).b(q3[2]).l(cw, y0, cw, y0+tk).b(rev(q4[2])).l(x+vb, ym-dy, th, ym, x+vb, ym+dy).b(rev(q2[1])).l(cw, y1-tk)
+    cb = Path(cw, y1).b(q1[1]).l(x, ym+x*F, 0, ym, x, ym-x*F).b(q3[2]).l(cw, y0, cw, y0+tk).b(rev(q4[2])).l(x+vb, ym-dy, th, ym, x+vb, ym+dy).b(rev(q2[1])).l(cw, y1-tk)
     g('braceleft', op, op-8, cb); g('braceright', op-8, op, *flip([cb], cw))
     ar, aw = mix(142, 146, 160), mix(19, 48, 76); g('asterisk', op, op, *shift([q for i in range(3) for q in rot([box(-aw/2, -ar, aw/2, ar)], i*60, 0, 0)], 0, H-ar))
     g('bullet', op+12, op+12, dot(0, 300, pr*mix(2.2, 1.7, 1.25))); g('periodcentered', op+8, op+8, dot(0, 300, pr))
     gh, gt = 140, mix(30, 85, 120); gm = 262
-    ang = Path(0, gm).l(gh, gm-gh, gh+gt, gm-gh, gt, gm, gh+gt, gm+gh, gh, gm+gh); ga = gt+mix(84, 66, 62)
+    ang = Path(0, gm).l(gh, gm-gh, gh+gt, gm-gh, gt, gm, gh+gt, gm+gh, gh, gm+gh); ga = gt+mix(84, 66, 62)+(12 if k.HV else 0)
     g('guilsinglleft', op+8, op+8, ang); g('guillemotleft', op+8, op+8, ang, *shift([ang], ga)); an = flip([ang], gh+gt); g('guilsinglright', op+8, op+8, *an); g('guillemotright', op+8, op+8, *an, *shift(an, ga))
 
     # ampersand: the letters e and t, drawn as one
@@ -63,7 +65,7 @@ def build(W, T=0):
     g('copyright', rd, rd, *badge('C', .48)); g('registered', rd, rd, *badge('R', .48))
     g('ordfeminine', op, op, *mini('a', .58, H-(X+o)*.58)); g('ordmasculine', op, op, *mini('o', .58, H-X*.58))
     Rd = mix(120, 128, 138); g('degree', op, op, *ring(0, H+o-Rd, Rd, mix(19, 50, 78), mix(18, 46, 72)))
-    t0, m0 = mini('T', .44, H*.56), mini('M', .44, H*.56); g('trademark', op, op+6, *t0, *shift(m0, wid(t0)+mix(34, 32, 30)))
+    t0, m0 = mini('T', .44, H*.56), mini('M', .44, H*.56); g('trademark', op, op+6, *t0, *shift(m0, wid(t0)+mix(34, 32, 30)+(12 if k.HV else 0)))
     vq = V*mix(1, .92, .82); rq = mix(196, 200, 204); px = rq+40; gq = mix(110, 92, 64); O = el(rq, H-rq, rq)
     g('paragraph', rd, st, Path(px, H-2*rq).l(px, H).b(O[1]).b(O[2]), box(px-10, -110, px+vq, H), box(px+vq+gq, -110, px+2*vq+gq, H), box(px, H-hs*.9, px+2*vq+gq, H))
 
@@ -89,7 +91,7 @@ def build(W, T=0):
     g('uni25CC', rd, rd, *[dot(260+214*math.cos(math.radians(a)), 250+214*math.sin(math.radians(a)), mix(16, 24, 30)) for a in range(0, 360, 36)])
 
     # ---- rupee, arrows and shapes
-    rw, hr_ = mix(440, 450, 470), mix(20, 50, 76); rr = H/4; y2 = H*.75+hr_/2; cx = rw-rr-mix(50, 46, 46)
+    rw, hr_ = mix(440, 450, 470), mix(20, 50, 76)*(.94 if k.HV else 1); rr = H/4; y2 = H*.75+hr_/2; cx = rw-rr-mix(50, 46, 46)
     O, I = el(cx, H-rr, rr), inn(cx, H-rr, rr-vN, rr-hr_); lb = H-2*rr; f1 = k.c1*mix(1, .75, .72); x0 = mix(20, 16, 10); e = hr_*.4
     rl = (lb+hr_)*mix(.80, .80, .82)          # the leg is steeper than 45 degrees, or its foot would run into the next figure
     g('uni20B9', op+10, op+10, box(0, H-hr_, rw, H), box(0, y2-hr_, rw, y2), Path(x0+hr_, lb).b(O[3]).b(O[0]).l(100, H, 100, H-hr_).b(rev(I[0])).b(rev(I[3])).l(x0, lb+hr_), leg(x0, f1*.94, lb+hr_, x0+rl, f1*.94, 0))
@@ -105,12 +107,12 @@ def build(W, T=0):
     g('AE', dg-2, op, leg(run, U8, H, 0, U8, 0), box((ab+hc)/R8+U8*.5, ab, e0+VC*.5, ab+hc), *shift(E1, e0))
     RC = k.Rc; eo = RC+mix(10, 20, 16); O, I = el(RC, H/2, RC, H/2), inn(RC, H/2, RC-VC, H/2-hC, lc); hl = Path().b(I[1]).b(split(I[2], 0, upright(I[2], eo))).l(eo, H-hC); hl.hole = True
     g('OE', rC, op, loop([O[1], O[2]]).l(eo+VC*.5, 0, eo+VC*.5, H), hl, *shift(E1, eo))
-    g('ae', rd-2, rd-6, k.a1, k.a2, k.a3, *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.aw-V+mix(0, 4, 40))); g('oe', rd, rd-6, *raw('o'), *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.ow-V))
+    g('ae', rd-2, rd-6, k.a1, k.a2, k.a3, *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.aw-V+mix(0, 4, 40)+(16 if k.HV else 0))); g('oe', rd, rd-6, *raw('o'), *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.ow-V))
     way = k.way; ins = mix(52, 50, 46)
     for n in ('Eth', 'Dcroat'): g(n, op-14, rC, *shift(raw('D'), ins), box(0, way, ins+VC+mix(120, 112, 80), way+hc))
     # eth: the round o with a straight line that touches it
-    R, m = k.R, k.m; O = el(Rx, m, Rx, R); t = root(lambda t: at(O[0], t)[1][1]+R2*at(O[0], t)[1][0]); (ax, ay), _ = at(O[0], t); n3 = 3**.5; Dn = mix(20, 72, 128); ox, oy = -Dn*R2/n3, -Dn/n3; tX = lambda x, y: x-(A-y)/R2
-    yc = mix(648, 656, 672); bx = tX(ax+ox/2, ay+oy/2)+(A-yc)/R2; bl = mix(118, 116, 116); bt = mix(17, 44, 60)
+    R, m = k.R, k.m; O = el(Rx, m, Rx, R); t = root(lambda t: at(O[0], t)[1][1]+R2*F*at(O[0], t)[1][0]); (ax, ay), _ = at(O[0], t); n3 = 3**.5; Dn = mix(20, 72, 128); ox, oy = -Dn*R2/n3/F, -Dn/n3; tX = lambda x, y: x-(A-y)/R2/F
+    yc = mix(648, 656, 672); bx = tX(ax+ox/2, ay+oy/2)+(A-yc)/R2/F; bl = mix(118, 116, 116)+(18 if k.HV else 0); bt = mix(17, 44, 60)
     g('eth', rd, rd, *k.bo, Path(ax, ay).l(tX(ax, ay), A, tX(ax+ox, ay+oy), A, ax+ox, ay+oy), *shift(rot([box(-bl, -bt/2, bl, bt/2)], 35.264), bx, yc), w=(0, k.ow))
     g('Thorn', sC, op-8, box(0, 0, VC, H), *k.dee(k.Pw, H/2-k.Pr, H/2+k.Pr, k.vb, hc)); g('thorn', st, rd, box(0, DE, V, A), *k.bL)
     sl = lambda x, y, L, T: rot([box(x-L, y-T/2, x+L, y+T/2)], 45, x, y)
@@ -123,11 +125,11 @@ def build(W, T=0):
     Hw = k.Hw; bx = mix(44, 44, 44); hz = mix(17, 48, 70); yh = H-mix(170, 166, 160)
     g('Hbar', sC-8, sC-8, *raw('H'), box(-bx, yh-hz/2, Hw+bx, yh+hz/2), w=(-bx*.6, Hw+bx*.6)); yk = A-mix(108, 104, 96); bl, bq = mix(64, 56, 48), mix(150, 130, 96)
     g('hbar', st, st-8, *raw('h'), box(-bl, yk-hz/2, V+bq, yk+hz/2), w=(-16, k.nw)); g('dcroat', rd, st, *raw('d'), box(k.bw-V-bq, yk-hz/2, k.bw+bl, yk+hz/2), w=(0, k.bw+16)); g('dcroat.round', rd, st, *raw('d.round'), box(k.ow-V-bq, yk-hz/2, k.ow+bl, yk+hz/2), w=(0, k.ow+16))
-    g('Lslash', sC, op-16, *raw('L'), *sl(VC/2, H/2, mix(150, 150, 186), mix(17, 50, 78)), w=(-mix(40, 36, 20), k.Lw)); lw = bounds(raw('l'))[2]
-    g('lslash', st-10, op-22, *raw('l'), *sl(k.vh/2, mix(384, 380, 384), mix(124, 126, 160), mix(17, 48, 74)), w=(-mix(40, 32, 12), lw)); g('dotlessj', st, st, k.jt, w=(0, V))
+    g('Lslash', sC, op-16, *raw('L'), *sl(VC/2, H/2, mix(150, 150, 186)+(24 if k.HV else 0), mix(17, 50, 78)), w=(-mix(40, 36, 20), k.Lw)); lw = bounds(raw('l'))[2]
+    g('lslash', st-10, op-22, *raw('l'), *sl(k.vh/2, mix(384, 380, 384), mix(124, 126, 160)+(22 if k.HV else 0), mix(17, 48, 74)), w=(-mix(40, 32, 12), lw)); g('dotlessj', st, st, k.jt, w=(0, V))
 
     # ---- accents, drawn with the joining point at 0, 0
-    M = {}; up0 = lambda ps: shift(ps, 0, -bounds(ps)[1]); Ta, La = mix(20, 58, 94), mix(150, 156, 172)
+    M = {}; up0 = lambda ps: shift(ps, 0, -bounds(ps)[1]); Ta, La = mix(20, 58, 94), mix(150, 156, 172)+(18 if k.HV else 0)
     acu = up0(rot([box(-La/2, -Ta/2, La/2, Ta/2)], 45)); M['acutecomb'] = shift(acu, mix(20, 22, 20)); M['gravecomb'] = flip(M['acutecomb'], 0)
     # circumflex and caron follow rule 3: the rising side is thin, the falling side is thick
     cz, e1, e2 = mix(140, 145, 165), mix(20, 60, 90), mix(40, 90, 150)
@@ -142,5 +144,15 @@ def build(W, T=0):
     f = .84; cc = scale([com], f); cc = shift(cc, -(bounds(cc)[0]+bounds(cc)[2])/2); M['commaaccentcomb'] = shift(cc, 0, -mix(56, 46, 30)-bounds(cc)[3]); M['commaturnedabovecomb'] = up0(cc)
     tq, hq = Ta*.94, Ta*.80; ro = mix(70, 88, 106); y_ = -mix(40, 30, 14)-ro; O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = -mix(66, 66, 74)
     M['cedillacomb'] = [Path(xl, y_-ro).b(O[3]).b(O[0]).l(-tq/2, y_+ro, -tq/2, y_+ro-hq).b(rev(I[0])).b(rev(I[3])).l(xl, y_-ro+hq), box(-tq/2, y_+ro-hq*.5, tq/2, 8)]
-    ro = mix(84, 98, 112); y_ = mix(4, 6, 6, 6, 6, 6)-ro; O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = mix(48, 50, 60); nk = mix(0, 28, 50); M['ogonekcomb'] = [Path(nk, y_+ro+mix(6, 0, 0)).b(O[1]).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b(rev(I[1]))]          # a neck as wide as the stroke, so the hook is held and does not hang by a corner
-    more(W, CUT, G, M, k, S, wave, (al, ah, ta, tz, ac)); return G, M, k
+    # the ogonek grows out of the letter: both sides run up into it in one sweep, so there is no corner where the inside begins
+    ro = mix(84, 98, 112); y_ = mix(4, 6, 6, 6, 6, 6)-ro; tq, hq = Ta*mix(.94, .94, .86), Ta*mix(.80, .80, .74); O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = mix(48, 50, 60)
+    out = O[1] if W >= 1 else None; inner = sweep(tq-ro, y_, mix(0, 40, 84), mix(0, 10, 22), (ro-tq)/(ro-hq)**2)
+    if W < 1: re = 66+k.V-20; out = rev(sweep(-re, y_, -k.V, 0, 1/re)); O = [None, None, arc(0, y_, re, ro, 2)]; I = [None, None, arc(0, y_, re-tq, ro-hq, 2)]; inner = sweep(tq-re, y_, 0, 0, (re-tq)/(ro-hq)**2)
+    M['ogonekcomb'] = [Path(mix(0, 28, 70), mix(5, 14, 30)).b(out).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b(inner)]
+    # the same hook for letters with a flat foot (a A i I E): it ends on the baseline, so it can meet the corner of the stem exactly
+    lo_, hi_ = 0., 1.
+    for _ in range(40): t_ = (lo_+hi_)/2; lo_, hi_ = (t_, hi_) if split(inner, 0, t_)[3][1] < 0 else (lo_, t_)
+    low_ = split(inner, 0, t_); cx_ = low_[3][0]
+    M['ogonek.flat'] = [Path(cx_, 0).l(cx_-8, 14).b(out).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b((*low_[:3], (cx_, 0)))]
+    M['ogonek.alone'] = [Path(cx_, 0).b(out).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b((*low_[:3], (cx_, 0)))]          # the sign on its own: a plain cut on top
+    more(W, CUT, G, M, k, S, wave, (al, ah, ta, tz, ac), L); return G, M, k

@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="product" format="2">
-  <advance width="700"/>
+  <advance width="801"/>
   <unicode hex="220F"/>
   <outline>
     <contour>
-      <point x="20" y="652" type="line"/>
-      <point x="680" y="652" type="line"/>
-      <point x="680" y="760" type="line"/>
-      <point x="20" y="760" type="line"/>
+      <point x="34" y="636" type="line"/>
+      <point x="767" y="636" type="line"/>
+      <point x="767" y="760" type="line"/>
+      <point x="34" y="760" type="line"/>
     </contour>
     <contour>
-      <point x="76" y="-110" type="line"/>
-      <point x="226" y="-110" type="line"/>
-      <point x="226" y="760" type="line"/>
-      <point x="76" y="760" type="line"/>
+      <point x="97" y="-110" type="line"/>
+      <point x="288" y="-110" type="line"/>
+      <point x="288" y="760" type="line"/>
+      <point x="97" y="760" type="line"/>
     </contour>
     <contour>
-      <point x="474" y="-110" type="line"/>
-      <point x="624" y="-110" type="line"/>
-      <point x="624" y="760" type="line"/>
-      <point x="474" y="760" type="line"/>
+      <point x="513" y="-110" type="line"/>
+      <point x="705" y="-110" type="line"/>
+      <point x="705" y="760" type="line"/>
+      <point x="513" y="760" type="line"/>
     </contour>
   </outline>
 </glyph>

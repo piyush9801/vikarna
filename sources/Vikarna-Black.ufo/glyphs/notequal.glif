@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="notequal" format="2">
-  <advance width="546"/>
+  <advance width="538"/>
   <unicode hex="2260"/>
   <outline>
     <contour>
-      <point x="43" y="385" type="line"/>
-      <point x="503" y="385" type="line"/>
-      <point x="503" y="475" type="line"/>
-      <point x="43" y="475" type="line"/>
+      <point x="39" y="380" type="line"/>
+      <point x="499" y="380" type="line"/>
+      <point x="499" y="480" type="line"/>
+      <point x="39" y="480" type="line"/>
     </contour>
     <contour>
-      <point x="43" y="205" type="line"/>
-      <point x="503" y="205" type="line"/>
-      <point x="503" y="295" type="line"/>
-      <point x="43" y="295" type="line"/>
+      <point x="39" y="200" type="line"/>
+      <point x="499" y="200" type="line"/>
+      <point x="499" y="300" type="line"/>
+      <point x="39" y="300" type="line"/>
     </contour>
     <contour>
-      <point x="100" y="100" type="line"/>
-      <point x="186" y="100" type="line"/>
-      <point x="446" y="580" type="line"/>
-      <point x="360" y="580" type="line"/>
+      <point x="91" y="100" type="line"/>
+      <point x="187" y="100" type="line"/>
+      <point x="447" y="580" type="line"/>
+      <point x="351" y="580" type="line"/>
     </contour>
   </outline>
 </glyph>

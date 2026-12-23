@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semicolon" format="2">
+  <advance width="240"/>
+  <unicode hex="003B"/>
+  <outline>
+    <contour>
+      <point x="-34" y="-68" type="line"/>
+      <point x="76" y="-68" type="line"/>
+      <point x="169" y="126" type="line"/>
+      <point x="59" y="126" type="line"/>
+    </contour>
+    <contour>
+      <point x="172" y="403" type="line"/>
+      <point x="246" y="476" type="line"/>
+      <point x="172" y="550" type="line"/>
+      <point x="98" y="476" type="line"/>
+    </contour>
+  </outline>
+</glyph>

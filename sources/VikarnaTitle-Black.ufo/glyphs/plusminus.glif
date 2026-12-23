@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="plusminus" format="2">
-  <advance width="526"/>
+  <advance width="522"/>
   <unicode hex="00B1"/>
   <outline>
     <contour>
-      <point x="33" y="371" type="line"/>
-      <point x="493" y="371" type="line"/>
-      <point x="493" y="461" type="line"/>
-      <point x="33" y="461" type="line"/>
+      <point x="31" y="366" type="line"/>
+      <point x="491" y="366" type="line"/>
+      <point x="491" y="466" type="line"/>
+      <point x="31" y="466" type="line"/>
     </contour>
     <contour>
-      <point x="213" y="186" type="line"/>
-      <point x="313" y="186" type="line"/>
-      <point x="313" y="646" type="line"/>
-      <point x="213" y="646" type="line"/>
+      <point x="205" y="186" type="line"/>
+      <point x="317" y="186" type="line"/>
+      <point x="317" y="646" type="line"/>
+      <point x="205" y="646" type="line"/>
     </contour>
     <contour>
-      <point x="33" y="30" type="line"/>
-      <point x="493" y="30" type="line"/>
-      <point x="493" y="120" type="line"/>
-      <point x="33" y="120" type="line"/>
+      <point x="31" y="30" type="line"/>
+      <point x="491" y="30" type="line"/>
+      <point x="491" y="131" type="line"/>
+      <point x="31" y="131" type="line"/>
     </contour>
   </outline>
 </glyph>

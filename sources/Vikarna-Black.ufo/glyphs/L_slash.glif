@@ -1,27 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Lslash" format="2">
-  <advance width="536"/>
+  <advance width="586"/>
   <unicode hex="0141"/>
-  <anchor x="262" y="720" name="top"/>
-  <anchor x="262" y="0" name="bottom"/>
+  <anchor x="300" y="720" name="top"/>
+  <anchor x="300" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="84" y="0" type="line"/>
-      <point x="234" y="0" type="line"/>
-      <point x="234" y="720" type="line"/>
-      <point x="84" y="720" type="line"/>
+      <point x="98" y="0" type="line"/>
+      <point x="289" y="0" type="line"/>
+      <point x="289" y="720" type="line"/>
+      <point x="98" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="159" y="0" type="line"/>
-      <point x="524" y="0" type="line"/>
-      <point x="524" y="108" type="line"/>
-      <point x="159" y="108" type="line"/>
+      <point x="193" y="0" type="line"/>
+      <point x="586" y="0" type="line"/>
+      <point x="586" y="124" type="line"/>
+      <point x="193" y="124" type="line"/>
     </contour>
     <contour>
-      <point x="55" y="201" type="line"/>
-      <point x="318" y="464" type="line"/>
-      <point x="263" y="519" type="line"/>
-      <point x="0" y="256" type="line"/>
+      <point x="77" y="180" type="line"/>
+      <point x="374" y="477" type="line"/>
+      <point x="310" y="540" type="line"/>
+      <point x="13" y="243" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="adieresis.ss02" format="2">
-  <advance width="556"/>
-  <anchor x="221" y="0" name="bottom"/>
-  <anchor x="346" y="0" name="ogonek"/>
-  <anchor x="341" y="721" name="top"/>
+  <advance width="613"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="365" y="0" name="ogonek"/>
+  <anchor x="370" y="725" name="top"/>
   <outline>
     <component base="a.ss02"/>
-    <component base="uni0308" xOffset="466"/>
+    <component base="uni0308" xOffset="516"/>
   </outline>
 </glyph>

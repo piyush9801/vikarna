@@ -1,20 +1,20 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni0308" format="2">
   <unicode hex="0308"/>
-  <anchor x="-155" y="540" name="_top"/>
-  <anchor x="-125" y="721" name="top"/>
+  <anchor x="-177" y="540" name="_top"/>
+  <anchor x="-146" y="725" name="top"/>
   <outline>
     <contour>
-      <point x="-245" y="580" type="line"/>
-      <point x="-174" y="651" type="line"/>
-      <point x="-245" y="721" type="line"/>
-      <point x="-315" y="651" type="line"/>
+      <point x="-266" y="580" type="line"/>
+      <point x="-194" y="653" type="line"/>
+      <point x="-266" y="725" type="line"/>
+      <point x="-339" y="653" type="line"/>
     </contour>
     <contour>
-      <point x="-29" y="580" type="line"/>
-      <point x="42" y="651" type="line"/>
-      <point x="-29" y="721" type="line"/>
-      <point x="-99" y="651" type="line"/>
+      <point x="-50" y="580" type="line"/>
+      <point x="22" y="653" type="line"/>
+      <point x="-50" y="725" type="line"/>
+      <point x="-123" y="653" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="m0304_0308" format="2">
-  <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="748" name="top"/>
+  <anchor x="-222" y="540" name="_top"/>
+  <anchor x="-222" y="758" name="top"/>
   <outline>
     <contour>
-      <point x="-347" y="580" type="line"/>
-      <point x="-53" y="580" type="line"/>
-      <point x="-53" y="637" type="line"/>
-      <point x="-347" y="637" type="line"/>
+      <point x="-369" y="580" type="line"/>
+      <point x="-75" y="580" type="line"/>
+      <point x="-75" y="639" type="line"/>
+      <point x="-369" y="639" type="line"/>
     </contour>
     <contour>
-      <point x="-271" y="657" type="line"/>
-      <point x="-226" y="702" type="line"/>
-      <point x="-271" y="748" type="line"/>
-      <point x="-317" y="702" type="line"/>
+      <point x="-293" y="659" type="line"/>
+      <point x="-244" y="709" type="line"/>
+      <point x="-293" y="758" type="line"/>
+      <point x="-343" y="709" type="line"/>
     </contour>
     <contour>
-      <point x="-129" y="657" type="line"/>
-      <point x="-83" y="702" type="line"/>
-      <point x="-129" y="748" type="line"/>
-      <point x="-174" y="702" type="line"/>
+      <point x="-151" y="659" type="line"/>
+      <point x="-101" y="709" type="line"/>
+      <point x="-151" y="758" type="line"/>
+      <point x="-200" y="709" type="line"/>
     </contour>
   </outline>
 </glyph>

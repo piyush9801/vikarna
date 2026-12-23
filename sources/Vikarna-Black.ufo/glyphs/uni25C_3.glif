@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni25C3" format="2">
-  <advance width="382"/>
+  <advance width="376"/>
   <unicode hex="25C3"/>
   <outline>
     <contour>
-      <point x="328" y="166" type="line"/>
-      <point x="328" y="482" type="line"/>
-      <point x="54" y="324" type="line"/>
+      <point x="325" y="166" type="line"/>
+      <point x="325" y="482" type="line"/>
+      <point x="51" y="324" type="line"/>
     </contour>
     <contour>
-      <point x="187" y="324" type="line"/>
-      <point x="261" y="367" type="line"/>
-      <point x="261" y="281" type="line"/>
+      <point x="184" y="324" type="line"/>
+      <point x="258" y="367" type="line"/>
+      <point x="258" y="281" type="line"/>
     </contour>
   </outline>
 </glyph>

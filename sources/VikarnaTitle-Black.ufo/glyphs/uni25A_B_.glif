@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni25AB" format="2">
-  <advance width="358"/>
+  <advance width="354"/>
   <unicode hex="25AB"/>
   <outline>
     <contour>
-      <point x="45" y="190" type="line"/>
-      <point x="313" y="190" type="line"/>
-      <point x="313" y="458" type="line"/>
-      <point x="45" y="458" type="line"/>
+      <point x="43" y="190" type="line"/>
+      <point x="311" y="190" type="line"/>
+      <point x="311" y="458" type="line"/>
+      <point x="43" y="458" type="line"/>
     </contour>
     <contour>
-      <point x="105" y="398" type="line"/>
-      <point x="253" y="398" type="line"/>
-      <point x="253" y="250" type="line"/>
-      <point x="105" y="250" type="line"/>
+      <point x="103" y="398" type="line"/>
+      <point x="251" y="398" type="line"/>
+      <point x="251" y="250" type="line"/>
+      <point x="103" y="250" type="line"/>
     </contour>
   </outline>
 </glyph>
