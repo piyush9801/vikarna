@@ -2,14 +2,14 @@
 
 Vikarna was designed by Piyush Kumar and Aayush Kumar. Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
 
-It was made on 22 and 23 December 2026. The outlines were written as geometry in code with Claude, an AI model by Anthropic, under their direction. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
+It was made on 22 and 23 December 2026. The outlines were written as geometry in code with AI tools, under their direction. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
 
 ## In short
 
 - **No borrowed outlines were found.** Every shape is calculated by the code in `sources/`. None of it opens another font, an image or a tracing.
 - **Borrowed: proportions.** Small letters are 0.750 of the capitals, the same as Inter. That is a measured match.
 - **Borrowed: ideas.** They are listed below.
-- **Not proved: originality.** Resemblance can be measured. Independence cannot, least of all for outlines made with an AI model.
+- **Not proved: originality.** Resemblance can be measured. Independence cannot, least of all for outlines made with AI tools.
 
 ## What came from where
 
@@ -44,7 +44,7 @@ No single letter passed 0.95. The measure was written for this project. It compa
 
 ## Not known
 
-- What the AI model had seen in training, and whether that shaped any letter
+- What the AI tools had seen in training, and whether that shaped any letter
 - Who made the PERS, CIAO and race pictures
 - How close Vikarna is to fonts that were not on that Mac
 - Whether the name is free as a trademark. The name checker at namecheck.fontdata.com showed no font called Vikarna or Vikarna Title. On 23 December 2026 the US register and TMview showed no mark for fonts under that name. That is a search, not a legal clearance
