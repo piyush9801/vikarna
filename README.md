@@ -58,7 +58,7 @@ The design process began with visual research, defining the proportions, typogra
 
 The letterforms were developed through geometric construction, with careful refinement of Bézier curves, anchor points, spacing and kerning to ensure visual consistency and typographic balance across all weights and styles. Vikarna features original letterforms, without borrowing outlines from existing typefaces.
 
-AI tools were used: the outlines, spacing, kerning, build code and images were made with them, under the designers' direction.
+Piyush Kumar and Aayush Kumar directed the work, using AI tools to make the outlines, spacing, kerning, build code and images.
 
 **References.** Inter set the height of the small letters, the sturdiness of Regular and the grey of a paragraph. Helvetica, Helvetica Neue and Futura were measured for scale. Three pictures of lettering were followed as ideas: their makers are not known to us. [documentation/DESIGN-RECORD.md](documentation/DESIGN-RECORD.md) says what was taken from each, what was not, and what cannot be known.
 
