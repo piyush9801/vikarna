@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1EB3.ss02" format="2">
+  <advance width="556"/>
+  <anchor x="219" y="0" name="bottom"/>
+  <anchor x="358" y="0" name="ogonek"/>
+  <anchor x="355" y="816" name="top"/>
+  <outline>
+    <component base="a.ss02"/>
+    <component base="breve_hook" xOffset="464"/>
+  </outline>
+</glyph>

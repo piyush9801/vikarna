@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="m0308_0301" format="2">
+  <anchor x="-155" y="540" name="_top"/>
+  <anchor x="-109" y="818" name="top"/>
+  <outline>
+    <contour>
+      <point x="-223" y="580" type="line"/>
+      <point x="-172" y="630" type="line"/>
+      <point x="-223" y="682" type="line"/>
+      <point x="-274" y="630" type="line"/>
+    </contour>
+    <contour>
+      <point x="-57" y="580" type="line"/>
+      <point x="-6" y="630" type="line"/>
+      <point x="-57" y="682" type="line"/>
+      <point x="-108" y="630" type="line"/>
+    </contour>
+    <contour>
+      <point x="-136" y="705" type="line"/>
+      <point x="-25" y="782" type="line"/>
+      <point x="-66" y="818" type="line"/>
+      <point x="-176" y="742" type="line"/>
+    </contour>
+  </outline>
+</glyph>

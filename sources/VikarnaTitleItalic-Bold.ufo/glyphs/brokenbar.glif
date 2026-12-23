@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brokenbar" format="2">
+  <advance width="196"/>
+  <unicode hex="00A6"/>
+  <outline>
+    <contour>
+      <point x="-20" y="-160" type="line"/>
+      <point x="73" y="-160" type="line"/>
+      <point x="145" y="279" type="line"/>
+      <point x="53" y="279" type="line"/>
+    </contour>
+    <contour>
+      <point x="71" y="385" type="line"/>
+      <point x="164" y="385" type="line"/>
+      <point x="237" y="825" type="line"/>
+      <point x="144" y="825" type="line"/>
+    </contour>
+  </outline>
+</glyph>

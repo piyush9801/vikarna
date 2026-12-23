@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Eogonek" format="2">
-  <advance width="574"/>
+  <advance width="622"/>
   <unicode hex="0118"/>
-  <anchor x="310" y="720" name="top"/>
-  <anchor x="297" y="0" name="bottom"/>
+  <anchor x="339" y="720" name="top"/>
+  <anchor x="324" y="0" name="bottom"/>
   <outline>
     <component base="E"/>
-    <component base="uni0328" xOffset="636"/>
+    <component base="uni0328.flat" xOffset="700"/>
   </outline>
 </glyph>

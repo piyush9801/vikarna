@@ -1,18 +1,18 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni0245" format="2">
-  <advance width="680"/>
+  <advance width="746"/>
   <unicode hex="0245"/>
-  <anchor x="340" y="720" name="top"/>
-  <anchor x="340" y="0" name="bottom"/>
+  <anchor x="373" y="720" name="top"/>
+  <anchor x="373" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="420" y="720" type="line"/>
-      <point x="260" y="720" type="line"/>
-      <point x="2" y="0" type="line"/>
-      <point x="137" y="0" type="line"/>
-      <point x="323" y="567" type="line"/>
-      <point x="503" y="0" type="line"/>
-      <point x="678" y="0" type="line"/>
+      <point x="475" y="720" type="line"/>
+      <point x="271" y="720" type="line"/>
+      <point x="-2" y="0" type="line"/>
+      <point x="175" y="0" type="line"/>
+      <point x="356" y="526" type="line"/>
+      <point x="532" y="0" type="line"/>
+      <point x="748" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

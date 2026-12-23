@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="m0307_0304" format="2">
-  <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="779" name="top"/>
+  <anchor x="-222" y="540" name="_top"/>
+  <anchor x="-222" y="786" name="top"/>
   <outline>
     <contour>
-      <point x="-200" y="580" type="line"/>
-      <point x="-135" y="645" type="line"/>
-      <point x="-200" y="711" type="line"/>
-      <point x="-265" y="645" type="line"/>
+      <point x="-222" y="580" type="line"/>
+      <point x="-155" y="647" type="line"/>
+      <point x="-222" y="715" type="line"/>
+      <point x="-289" y="647" type="line"/>
     </contour>
     <contour>
-      <point x="-331" y="731" type="line"/>
-      <point x="-69" y="731" type="line"/>
-      <point x="-69" y="779" type="line"/>
-      <point x="-331" y="779" type="line"/>
+      <point x="-353" y="735" type="line"/>
+      <point x="-91" y="735" type="line"/>
+      <point x="-91" y="786" type="line"/>
+      <point x="-353" y="786" type="line"/>
     </contour>
   </outline>
 </glyph>

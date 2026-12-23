@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni02BF" format="2">
-  <advance width="170"/>
+  <advance width="182"/>
   <unicode hex="02BF"/>
   <outline>
     <contour>
-      <point x="192" y="556" type="line"/>
-      <point x="171" y="556"/>
-      <point x="157" y="574"/>
-      <point x="157" y="597" type="curve" smooth="yes"/>
-      <point x="157" y="630"/>
-      <point x="182" y="660"/>
-      <point x="209" y="660" type="curve"/>
-      <point x="219" y="720" type="line"/>
-      <point x="150" y="720"/>
-      <point x="87" y="658"/>
-      <point x="87" y="589" type="curve" smooth="yes"/>
-      <point x="87" y="536"/>
-      <point x="126" y="496"/>
-      <point x="182" y="496" type="curve"/>
+      <point x="206" y="565" type="line"/>
+      <point x="189" y="565"/>
+      <point x="177" y="580"/>
+      <point x="177" y="599" type="curve" smooth="yes"/>
+      <point x="177" y="626"/>
+      <point x="198" y="651"/>
+      <point x="220" y="651" type="curve"/>
+      <point x="232" y="720" type="line"/>
+      <point x="156" y="720"/>
+      <point x="87" y="659"/>
+      <point x="87" y="591" type="curve" smooth="yes"/>
+      <point x="87" y="537"/>
+      <point x="132" y="496"/>
+      <point x="194" y="496" type="curve"/>
     </contour>
   </outline>
 </glyph>

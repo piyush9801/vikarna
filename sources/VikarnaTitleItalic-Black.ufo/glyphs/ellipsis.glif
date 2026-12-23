@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ellipsis" format="2">
-  <advance width="570"/>
+  <advance width="735"/>
   <unicode hex="2026"/>
   <outline>
     <contour>
-      <point x="44" y="-10" type="line"/>
-      <point x="128" y="74" type="line"/>
-      <point x="44" y="158" type="line"/>
-      <point x="-40" y="74" type="line"/>
+      <point x="89" y="-10" type="line"/>
+      <point x="180" y="81" type="line"/>
+      <point x="89" y="172" type="line"/>
+      <point x="-2" y="81" type="line"/>
     </contour>
     <contour>
-      <point x="252" y="-10" type="line"/>
-      <point x="336" y="74" type="line"/>
-      <point x="252" y="158" type="line"/>
-      <point x="168" y="74" type="line"/>
+      <point x="336" y="-10" type="line"/>
+      <point x="427" y="81" type="line"/>
+      <point x="336" y="172" type="line"/>
+      <point x="245" y="81" type="line"/>
     </contour>
     <contour>
-      <point x="460" y="-10" type="line"/>
-      <point x="544" y="74" type="line"/>
-      <point x="460" y="158" type="line"/>
-      <point x="376" y="74" type="line"/>
+      <point x="582" y="-10" type="line"/>
+      <point x="673" y="81" type="line"/>
+      <point x="582" y="172" type="line"/>
+      <point x="491" y="81" type="line"/>
     </contour>
   </outline>
 </glyph>

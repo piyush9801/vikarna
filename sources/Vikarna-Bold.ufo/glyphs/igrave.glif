@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="igrave" format="2">
+  <advance width="244"/>
+  <unicode hex="00EC"/>
+  <anchor x="120" y="0" name="bottom"/>
+  <anchor x="89" y="0" name="ogonek"/>
+  <anchor x="122" y="752" name="top"/>
+  <outline>
+    <component base="dotlessi"/>
+    <component base="gravecomb" xOffset="322"/>
+  </outline>
+</glyph>

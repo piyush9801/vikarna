@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="M" format="2">
-  <advance width="914"/>
+  <advance width="1001"/>
   <unicode hex="004D"/>
-  <anchor x="457" y="720" name="top"/>
-  <anchor x="457" y="0" name="bottom"/>
+  <anchor x="501" y="720" name="top"/>
+  <anchor x="501" y="0" name="bottom"/>
   <outline>
     <contour>
       <point x="62" y="0" type="line"/>
-      <point x="204" y="0" type="line"/>
-      <point x="204" y="720" type="line"/>
+      <point x="243" y="0" type="line"/>
+      <point x="243" y="720" type="line"/>
       <point x="62" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="710" y="0" type="line"/>
-      <point x="852" y="0" type="line"/>
-      <point x="852" y="720" type="line"/>
-      <point x="710" y="720" type="line"/>
+      <point x="758" y="0" type="line"/>
+      <point x="939" y="0" type="line"/>
+      <point x="939" y="720" type="line"/>
+      <point x="758" y="720" type="line"/>
     </contour>
     <contour>
       <point x="62" y="720" type="line"/>
-      <point x="455" y="327" type="line"/>
-      <point x="848" y="720" type="line"/>
-      <point x="710" y="720" type="line"/>
-      <point x="484" y="494" type="line"/>
-      <point x="257" y="720" type="line"/>
+      <point x="498" y="284" type="line"/>
+      <point x="935" y="720" type="line"/>
+      <point x="758" y="720" type="line"/>
+      <point x="524" y="486" type="line"/>
+      <point x="290" y="720" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="guillemotleft" format="2">
-  <advance width="482"/>
+  <advance width="560"/>
   <unicode hex="00AB"/>
   <outline>
     <contour>
-      <point x="20" y="262" type="line"/>
-      <point x="160" y="122" type="line"/>
-      <point x="280" y="122" type="line"/>
-      <point x="140" y="262" type="line"/>
-      <point x="280" y="402" type="line"/>
-      <point x="160" y="402" type="line"/>
+      <point x="39" y="262" type="line"/>
+      <point x="179" y="122" type="line"/>
+      <point x="313" y="122" type="line"/>
+      <point x="173" y="262" type="line"/>
+      <point x="313" y="402" type="line"/>
+      <point x="179" y="402" type="line"/>
     </contour>
     <contour>
-      <point x="202" y="262" type="line"/>
-      <point x="342" y="122" type="line"/>
-      <point x="462" y="122" type="line"/>
-      <point x="322" y="262" type="line"/>
-      <point x="462" y="402" type="line"/>
-      <point x="342" y="402" type="line"/>
+      <point x="247" y="262" type="line"/>
+      <point x="387" y="122" type="line"/>
+      <point x="522" y="122" type="line"/>
+      <point x="382" y="262" type="line"/>
+      <point x="522" y="402" type="line"/>
+      <point x="387" y="402" type="line"/>
     </contour>
   </outline>
 </glyph>

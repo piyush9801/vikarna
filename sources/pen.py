@@ -79,7 +79,7 @@ def ray(c, cx, cy, sx, sy):
 
 
 def slope45(c, s=1):
-    """where a curve itself runs at 45 degrees"""
+    """where a curve itself runs at 45 degrees; s is run over rise, so 1/F in a drawing that will be widened by F"""
     return root(lambda t: at(c, t)[1][0]-s*at(c, t)[1][1])
 
 
@@ -114,10 +114,125 @@ def turn90(dx, dy, ks):
     return ((0, 0), (0, float(a[q])), (float(dx-b[q]), dy), (dx, dy))
 
 
+@functools.lru_cache(None)
+def sweep(ex, ey, x, y, ks, lo=34, hi=50):
+    """leaves upright at (ex, ey) and rises to (x, y) at a slant between lo and hi degrees, the bend fading out evenly;
+    ks: the bend of the round it grows out of"""
+    dx, dy = x-ex, y-ey; best = None
+    for g in np.radians(np.linspace(lo, hi, 9)):
+        a, b = np.meshgrid(dy*(.14+.50*np.arange(46)/45), math.hypot(dx, dy)*(.14+.40*np.arange(46)/45), indexing='ij')
+        K = -bends((0*a, a), (dx-b*np.cos(g), dy-b*np.sin(g)), (dx, dy), 12); d = np.diff(K, axis=0)
+        cost = 12*(d**2).sum(0)+3*(K[0]-ks)**2+np.where(K.min(0) < 0, 1, 0)+40*np.maximum(d, 0).max(0)**2; q = np.unravel_index(np.argmin(cost), cost.shape)
+        if best is None or cost[q] < best[0]: best = (cost[q], float(a[q]), float(dx-b[q]*np.cos(g)), float(dy-b[q]*np.sin(g)))
+    return ((ex, ey), (ex, ey+best[1]), (ex+best[2], ey+best[3]), (x, y))
+
+
 def bend(c, t, d, u):
     """a short curve from the point t of curve c to the point u of curve d, keeping both directions"""
-    (p, a), (q, b) = at(c, t), at(d, u); L = math.dist(p, q)/3; la, lb = math.hypot(*a), math.hypot(*b)
-    return (p, (p[0]+a[0]/la*L, p[1]+a[1]/la*L), (q[0]-b[0]/lb*L, q[1]-b[1]/lb*L), q)
+    (p, a), (q, b) = at(c, t), at(d, u); L = math.dist(p, q); la, lb = math.hypot(*a), math.hypot(*b); a, b = (a[0]/la, a[1]/la), (b[0]/lb, b[1]/lb)
+    side = lambda e, z: float(bends(*[(e[i][0]-e[0][0], e[i][1]-e[0][1]) for i in (1, 2, 3)], 1)[z])          # of all curves that fit, the one that takes over the bend at both ends and changes least on the way
+    ka, kb = side(split(c, 0, t), 1) if t > .02 else side(c, 0), side(split(d, u, 1), 0) if u < .98 else side(d, 1); m, n = np.meshgrid(L*(.22+.36*np.arange(49)/48), L*(.22+.36*np.arange(49)/48), indexing='ij'); D = (q[0]-p[0], q[1]-p[1])
+    K = bends((a[0]*m, a[1]*m), (D[0]-b[0]*n, D[1]-b[1]*n), D, 10); cost = 10*(np.diff(K, axis=0)**2).sum(0)+3*(K[0]-ka)**2+(K[-1]-kb)**2; i = np.unravel_index(np.argmin(cost), cost.shape); m, n = float(m[i]), float(n[i])
+    return (p, (p[0]+a[0]*m, p[1]+a[1]*m), (q[0]-b[0]*n, q[1]-b[1]*n), q)
+
+
+def eased(q):
+    """a straight side that runs into a curve: the curve must leave it gently and tighten steadily. Where it starts harder than it goes on, as the
+    leaning insides of n, h, m, B, P did, its first handle grows and its second gives way; both ends, both directions and the bend at the far end stay"""
+    P = q.p; n = len(P); st = [P[i-1][-1] for i in range(n)]; out = list(P)
+    if n < 3: return q
+    close = math.dist(P[-1][-1], P[0][-1]) > .01                    # the straight that closes the path
+    def straight(i):
+        """the straight before (-1) or after (+1) a segment, as two points"""
+        if i == 0: return (P[-1][-1], P[0][-1]) if close else None
+        return (P[i-1][-1], P[i][-1]) if P[i][0] == 'L' else None
+    for i in range(1, n):
+        if P[i][0] != 'C': continue
+        c = (P[i-1][-1], *P[i][1:]); prv = straight(i-1) if i > 1 else straight(0) if close else straight(n-1); nxt = straight((i+1) % n) if i < n-1 or close else straight(1)
+        side = [s is not None and math.dist(*s) > 8 and abs(cross_(s[0], s[1], *e)) < .02 for s, e in ((prv, (c[0], c[1])), (nxt, (c[2], c[3])))]
+        if side[0] == side[1] or math.dist(c[0], c[3]) < 25: continue
+        d = c if side[0] else rev(c); r = ease(d)
+        if r is not d: r = r if side[0] else rev(r); out[i] = ('C', *r[1:])
+    w = Path(); w.p = out; w.hole = q.hole; w.x, w.y = getattr(q, 'x', 0), getattr(q, 'y', 0); return w
+
+
+def even(q, tol=1.15, cap=1.24, most=4):
+    """where two curves run into each other smoothly, the bend should not jump: the long half of an inside meeting its tight half, as in 3, 2, s and ?.
+    Each side's handle at such a point grows or shrinks, by at most cap, until both bend alike there; points and directions stay, a spine that turns
+    from one bend to the other (s) is left alone and only its neighbour gives way, and no curve moves further than most units"""
+    P = q.p; n = len(P); close = math.dist(P[-1][-1], P[0][-1]) > .01; C = {i: [np.array(P[i-1][-1], float), *[np.array(z, float) for z in P[i][1:]]] for i in range(1, n) if P[i][0] == 'C'}; J = []
+    for i in C:
+        j = i+1 if i < n-1 else None if close else 1
+        if j not in C: continue
+        a, b = C[i], C[j]; u, v = a[3]-a[2], b[1]-b[0]; lu, lv = math.hypot(*u), math.hypot(*v)
+        if lu < 1 or lv < 1 or abs(u[0]*v[1]-u[1]*v[0]) > .05*lu*lv or u@v < 0 or min(math.dist(a[0], a[3]), math.dist(b[0], b[3])) < 25: continue
+        J.append((i, j, u/lu, lu, lv))
+    if not J: return q
+    S = {(i, e): 1. for i, j, *_ in J for i, e in ((i, 1), (j, 0))}
+    def bend_(c, e):
+        p, h, o = (c[3], c[2], c[1]) if e else (c[0], c[1], c[2]); L = math.dist(p, h); return 2/3*((h-p)[0]*(o-p)[1]-(h-p)[1]*(o-p)[0])/L**3*(-1 if e else 1)
+    hit = [w for w in J if (lambda x, y: x*y > 0 and max(x/y, y/x) > 1.3 and min(abs(x), abs(y)) > 1/1500)(bend_(C[w[0]], 1), bend_(C[w[1]], 0))]
+    if not hit: return q
+    spine = {i for i in C if bend_(C[i], 0)*bend_(C[i], 1) < 0}; C0 = {i: [z.copy() for z in c] for i, c in C.items()}
+    for _ in range(40):
+        for i, j, u, lu, lv in hit:
+            x, y = abs(bend_(C[i], 1)), abs(bend_(C[j], 0))
+            if max(x/y, y/x) < tol: continue
+            f = (x/y)**.12
+            if i not in spine: S[i, 1] = min(cap, max(1/cap, S[i, 1]*f))
+            if j not in spine: S[j, 0] = min(cap, max(1/cap, S[j, 0]/f))
+            C[i][2] = C[i][3]-u*lu*S[i, 1]; C[j][1] = C[j][0]+u*lv*S[j, 0]
+    t = np.linspace(0, 1, 13)[:, None]; u = 1-t; line = lambda c: u**3*c[0]+3*u*u*t*c[1]+3*u*t*t*c[2]+t**3*c[3]
+    for i, c in C.items():                                          # how far it went, square to the old curve
+        a, b = line(C0[i]), line(c); g = np.gradient(a, axis=0); far = np.abs((b-a)[:, 0]*g[:, 1]-(b-a)[:, 1]*g[:, 0])/np.hypot(*g.T); f = min(1, most/max(1e-9, far.max()))
+        if f < 1: c[1:3] = [C0[i][z]+(c[z]-C0[i][z])*f for z in (1, 2)]
+    w = Path(); w.p = [('C', *[tuple(map(float, z)) for z in C[i][1:]]) if i in C else c for i, c in enumerate(P)]; w.hole = q.hole; w.x, w.y = getattr(q, 'x', 0), getattr(q, 'y', 0); return w
+
+
+def settle(q, reach=2, short=170):
+    """points end on whole units, and on a short curve that alone can leave a flat spot or a jump beside a join, as above the bar of the Black e.
+    There the two handles at the join look for the whole units nearby on which the bend runs on most evenly through both curves"""
+    P = [(c[0], *[tuple(map(float, z)) for z in c[1:]]) for c in q.p]; n = len(P); shut = math.dist(P[-1][-1], P[0][-1]) < .01; R = lambda z: (float(round(z[0])), float(round(z[1]))); done = False
+    G = np.arange(-reach, reach+1); gx, gy = [z.ravel() for z in np.meshgrid(G, G)]; t = np.linspace(0, 1, 9)[:, None]; u = 1-t
+    def run(p0, p1, p2, p3):
+        """the logarithm of the bend at nine places; p1 or p2 may be many points at once"""
+        d = [3*(u*u*(p1[z]-p0[z])+2*u*t*(p2[z]-p1[z])+t*t*(p3[z]-p2[z])) for z in (0, 1)]; e = [6*(u*(p2[z]-2*p1[z]+p0[z])+t*(p3[z]-2*p2[z]+p1[z])) for z in (0, 1)]
+        k = (d[0]*e[1]-d[1]*e[0])/np.hypot(*d)**3; return k, np.log(np.maximum(np.abs(k), 1e-5))
+    for i in range(1, n):
+        j = i+1 if i < n-1 else 1 if shut else None
+        if j is None or P[i][0] != 'C' or P[j][0] != 'C': continue
+        a, b = (P[i-1][-1], *P[i][1:]), (P[i][-1], *P[j][1:])
+        if not 25 < min(math.dist(a[0], a[3]), math.dist(b[0], b[3])) < short or abs(cross_(a[2], a[3], b[0], b[1])) > .05: continue
+        a, b = [R(z) for z in a], [R(z) for z in b]; (ka, la), (kb, lb) = run(*a), run(*b)
+        if ka.min()*ka.max() <= 0 or kb.min()*kb.max() <= 0 or ka[-1, 0]*kb[0, 0] <= 0 or abs(la[-1, 0]-lb[0, 0]) < math.log(1.2) and abs(cross_(a[2], a[3], b[0], b[1])) < .015: continue
+        h, g = (a[2][0]+gx, a[2][1]+gy), (b[1][0]+gx, b[1][1]+gy); (ka, la), (kb, lb) = run(a[0], a[1], h, a[3]), run(b[0], g, b[2], b[3]); s = np.sign(ka[-1].mean())
+        own = lambda k, l, o: np.where((k*s > 0).all(0), np.abs(np.diff(l, axis=0)).sum(0), 99)+.10*np.hypot(o[0]-c0[0], o[1]-c0[1])
+        c0 = P[i][2]; A = own(ka, la, h); c0 = P[j][1]; B = own(kb, lb, g); w = [np.arctan2(a[3][1]-h[1], a[3][0]-h[0])[:, None], np.arctan2(g[1]-b[0][1], g[0]-b[0][0])[None, :]]
+        turn = np.degrees(np.abs((w[0]-w[1]+math.pi) % (2*math.pi)-math.pi)); cost = A[:, None]+B[None, :]+3.5*np.abs(la[-1][:, None]-lb[0][None, :])+.5*turn; x, y = np.unravel_index(np.argmin(cost), cost.shape)
+        P[i] = ('C', P[i][1], (int(h[0][x]), int(h[1][x])), P[i][3]); P[j] = ('C', (int(g[0][y]), int(g[1][y])), *P[j][2:]); done = True
+    if not done: return q
+    w = Path(); w.p = P; w.hole = q.hole; w.x, w.y = getattr(q, 'x', 0), getattr(q, 'y', 0); return w
+
+
+def cross_(a, b, c, d):
+    """the sine of the angle between a to b and c to d"""
+    u, v = (b[0]-a[0], b[1]-a[1]), (d[0]-c[0], d[1]-c[1]); L = math.hypot(*u)*math.hypot(*v); return (u[0]*v[1]-u[1]*v[0])/L if L > 1e-9 and u[0]*v[0]+u[1]*v[1] > 0 else 1.
+
+
+def ease(c):
+    """the curve c with a gentle start; c itself when it has one already"""
+    p0, p1, p2, p3 = c; a, b = math.dist(p0, p1), math.dist(p2, p3)
+    if a < 1 or b < 1: return c
+    u, v = ((p1[0]-p0[0])/a, (p1[1]-p0[1])/a), ((p2[0]-p3[0])/b, (p2[1]-p3[1])/b); X = lambda s, t: s[0]*t[1]-s[1]*t[0]; D = (p3[0]-p0[0], p3[1]-p0[1]); z = X(u, v)
+    if abs(z) < .2: return c
+    A, B = X(D, v)/z, X(D, u)/z; k1 = hook(c, 1)                # how far each handle could go before the two meet
+    if A <= a or B <= b*.5 or k1 < 1e-5: return c
+    def K(a_, b_): return np.abs(bends((u[0]*a_, u[1]*a_), (D[0]+v[0]*b_, D[1]+v[1]*b_), D, 20))
+    k = K(a, b)
+    if k[0] <= 1.08*k[6]: return c                # a true half circle, widened or leaned a little, stays as it is
+    al = np.linspace(a, .93*A, 160); q1 = (D[0]-u[0]*al, D[1]-u[1]*al); bl = np.sqrt(2/3*np.abs(v[0]*q1[1]-v[1]*q1[0])/k1); ok = (bl > .18*B) & (bl < .95*B); k = K(al, bl); good = ok & (k[0] <= k[6])
+    if not good.any(): return c
+    j = int(np.argmax(good)); return (p0, (p0[0]+u[0]*float(al[j]), p0[1]+u[1]*float(al[j])), (p3[0]+v[0]*float(bl[j]), p3[1]+v[1]*float(bl[j])), p3)
 
 
 def level(c, y): return root(lambda t: at(c, t)[0][1]-y)

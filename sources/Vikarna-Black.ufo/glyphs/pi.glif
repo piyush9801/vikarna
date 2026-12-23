@@ -1,27 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="pi" format="2">
-  <advance width="600"/>
+  <advance width="679"/>
   <unicode hex="03C0"/>
-  <anchor x="300" y="540" name="top"/>
-  <anchor x="300" y="0" name="bottom"/>
+  <anchor x="340" y="540" name="top"/>
+  <anchor x="340" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="25" y="470" type="line"/>
-      <point x="575" y="470" type="line"/>
-      <point x="575" y="540" type="line"/>
-      <point x="25" y="540" type="line"/>
+      <point x="34" y="460" type="line"/>
+      <point x="645" y="460" type="line"/>
+      <point x="645" y="540" type="line"/>
+      <point x="34" y="540" type="line"/>
     </contour>
     <contour>
-      <point x="85" y="0" type="line"/>
-      <point x="223" y="0" type="line"/>
-      <point x="223" y="540" type="line"/>
-      <point x="85" y="540" type="line"/>
+      <point x="101" y="0" type="line"/>
+      <point x="277" y="0" type="line"/>
+      <point x="277" y="540" type="line"/>
+      <point x="101" y="540" type="line"/>
     </contour>
     <contour>
-      <point x="377" y="0" type="line"/>
-      <point x="515" y="0" type="line"/>
-      <point x="515" y="540" type="line"/>
-      <point x="377" y="540" type="line"/>
+      <point x="402" y="0" type="line"/>
+      <point x="578" y="0" type="line"/>
+      <point x="578" y="540" type="line"/>
+      <point x="402" y="540" type="line"/>
     </contour>
   </outline>
 </glyph>

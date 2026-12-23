@@ -7,6 +7,8 @@ axisOrder:
   - wght
 familyName: "Vikarna"
 buildOTF: false
+# the drawn curves are changed to the curves of a font file twice as closely as usual: half a unit, not one.
+extraFontmakeArgs: "--conversion-error 0.0005"
 # names of the axis positions. No size name is hidden: Google asks for that
 stat:
   - name: Optical Size

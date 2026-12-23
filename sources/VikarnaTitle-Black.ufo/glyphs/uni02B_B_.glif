@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni02BB" format="2">
-  <advance width="222"/>
+  <advance width="309"/>
   <unicode hex="02BB"/>
-  <anchor x="111" y="540" name="top"/>
-  <anchor x="111" y="0" name="bottom"/>
+  <anchor x="154" y="540" name="top"/>
+  <anchor x="154" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="147" y="740" type="line"/>
-      <point x="13" y="740" type="line"/>
-      <point x="75" y="534" type="line"/>
-      <point x="209" y="534" type="line"/>
+      <point x="205" y="740" type="line"/>
+      <point x="34" y="740" type="line"/>
+      <point x="103" y="534" type="line"/>
+      <point x="274" y="534" type="line"/>
     </contour>
   </outline>
 </glyph>

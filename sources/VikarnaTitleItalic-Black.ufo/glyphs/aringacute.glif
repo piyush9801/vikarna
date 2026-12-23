@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="aringacute" format="2">
-  <advance width="642"/>
+  <advance width="688"/>
   <unicode hex="01FB"/>
-  <anchor x="263" y="0" name="bottom"/>
-  <anchor x="437" y="0" name="ogonek"/>
-  <anchor x="399" y="818" name="top"/>
+  <anchor x="291" y="0" name="bottom"/>
+  <anchor x="462" y="0" name="ogonek"/>
+  <anchor x="427" y="818" name="top"/>
   <outline>
     <component base="a"/>
-    <component base="m030A_0301" xOffset="508"/>
+    <component base="m030A_0301" xOffset="558"/>
   </outline>
 </glyph>

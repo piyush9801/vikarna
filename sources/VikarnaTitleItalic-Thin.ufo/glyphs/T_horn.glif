@@ -14,8 +14,8 @@
     <contour>
       <point x="64" y="152" type="line"/>
       <point x="286" y="152" type="line" smooth="yes"/>
-      <point x="415" y="152"/>
-      <point x="532" y="267"/>
+      <point x="428" y="152"/>
+      <point x="532" y="275"/>
       <point x="532" y="394" type="curve" smooth="yes"/>
       <point x="532" y="493"/>
       <point x="459" y="568"/>
@@ -28,8 +28,8 @@
       <point x="441" y="548"/>
       <point x="510" y="476"/>
       <point x="510" y="384" type="curve" smooth="yes"/>
-      <point x="510" y="271"/>
-      <point x="410" y="172"/>
+      <point x="510" y="276"/>
+      <point x="419" y="172"/>
       <point x="297" y="172" type="curve" smooth="yes"/>
       <point x="88" y="172" type="line"/>
     </contour>

@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ohorn" format="2">
-  <advance width="646"/>
+  <advance width="697"/>
   <unicode hex="01A1"/>
-  <anchor x="311" y="540" name="top"/>
-  <anchor x="311" y="0" name="bottom"/>
-  <anchor x="331" y="0" name="ogonek"/>
+  <anchor x="335" y="540" name="top"/>
+  <anchor x="335" y="0" name="bottom"/>
+  <anchor x="357" y="0" name="ogonek"/>
   <outline>
     <component base="o"/>
-    <component base="uni031B" xOffset="717"/>
+    <component base="uni031B" xOffset="786"/>
   </outline>
 </glyph>

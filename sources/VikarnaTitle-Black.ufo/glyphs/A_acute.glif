@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Aacute" format="2">
-  <advance width="646"/>
+  <advance width="717"/>
   <unicode hex="00C1"/>
-  <anchor x="323" y="0" name="bottom"/>
-  <anchor x="499" y="0" name="ogonek"/>
-  <anchor x="323" y="948" name="top"/>
+  <anchor x="359" y="0" name="bottom"/>
+  <anchor x="532" y="0" name="ogonek"/>
+  <anchor x="359" y="964" name="top"/>
   <outline>
     <component base="A"/>
-    <component base="acutecomb" xOffset="523" yOffset="180"/>
+    <component base="acutecomb" xOffset="581" yOffset="180"/>
   </outline>
 </glyph>

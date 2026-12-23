@@ -3,7 +3,10 @@ import sys, os; T=int(os.environ.get('CUT',0)); sys.path.insert(0,'sources'); sy
 import pathops
 from pen import *
 from extras import build
-B={W:build(W,T) for W in (0,.5,1,1.5,2)}; N=list(B[1][0]); bad=0
+import letters
+B={W:build(W,T) for W in (0,.5,1,1.5,2)}
+for bl,n_ in ((letters.WIDE,''),(letters.SIGNS,'signs'),(letters.MARKS,'marks')): letters.BLACK=bl; B|={(W,n_):build(W,T) for W in (1.25,1.5,2)}          # the wide Black, and the signs that keep their width in it
+letters.BLACK=None; LIGHT=[W for W in B if not isinstance(W,tuple)]; N=list(B[1][0]); bad=0
 def pth(qs):
     p=pathops.Path()
     for q in qs: draw(q,p.getPen())
@@ -24,7 +27,7 @@ def ops(ps,n,W):
 for n in N:
     S={W:ops(B[W][0][n]['p'],n,W) for W in B}
     if len({tuple(v) for v in S.values()})>1: print('STRUCTURE',n,S); bad+=1
-    if len({B[W][0][n]['w'] for W in B})>1: print('WIDTH',n); bad+=1
+    if len({B[W][0][n]['w'] for W in LIGHT})>1: print('WIDTH',n); bad+=1
     for W in B:
         ps=B[W][0][n]['p']
         if not ps: continue

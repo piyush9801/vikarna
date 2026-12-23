@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="agrave.ss02" format="2">
-  <advance width="556"/>
-  <anchor x="221" y="0" name="bottom"/>
-  <anchor x="346" y="0" name="ogonek"/>
-  <anchor x="349" y="768" name="top"/>
+  <advance width="613"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="365" y="0" name="ogonek"/>
+  <anchor x="380" y="784" name="top"/>
   <outline>
     <component base="a.ss02"/>
-    <component base="gravecomb" xOffset="466"/>
+    <component base="gravecomb" xOffset="516"/>
   </outline>
 </glyph>

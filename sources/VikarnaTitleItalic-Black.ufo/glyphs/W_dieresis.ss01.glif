@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Wdieresis.ss01" format="2">
-  <advance width="884"/>
-  <anchor x="397" y="0" name="bottom"/>
-  <anchor x="547" y="898" name="top"/>
+  <advance width="968"/>
+  <anchor x="439" y="0" name="bottom"/>
+  <anchor x="590" y="909" name="top"/>
   <outline>
     <component base="W.ss01"/>
-    <component base="uni0308" xOffset="672" yOffset="180"/>
+    <component base="uni0308" xOffset="736" yOffset="180"/>
   </outline>
 </glyph>

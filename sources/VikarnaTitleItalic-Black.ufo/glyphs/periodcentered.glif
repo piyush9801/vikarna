@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="periodcentered" format="2">
-  <advance width="206"/>
+  <advance width="251"/>
   <unicode hex="00B7"/>
   <outline>
     <contour>
-      <point x="108" y="216" type="line"/>
-      <point x="192" y="300" type="line"/>
-      <point x="108" y="384" type="line"/>
-      <point x="24" y="300" type="line"/>
+      <point x="130" y="209" type="line"/>
+      <point x="221" y="300" type="line"/>
+      <point x="130" y="391" type="line"/>
+      <point x="39" y="300" type="line"/>
     </contour>
   </outline>
 </glyph>

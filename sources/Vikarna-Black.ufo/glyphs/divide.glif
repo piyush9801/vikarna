@@ -1,25 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="divide" format="2">
-  <advance width="546"/>
+  <advance width="538"/>
   <unicode hex="00F7"/>
   <outline>
     <contour>
-      <point x="43" y="295" type="line"/>
-      <point x="503" y="295" type="line"/>
-      <point x="503" y="385" type="line"/>
-      <point x="43" y="385" type="line"/>
+      <point x="39" y="290" type="line"/>
+      <point x="499" y="290" type="line"/>
+      <point x="499" y="390" type="line"/>
+      <point x="39" y="390" type="line"/>
     </contour>
     <contour>
-      <point x="273" y="405" type="line"/>
-      <point x="359" y="491" type="line"/>
-      <point x="273" y="577" type="line"/>
-      <point x="187" y="491" type="line"/>
+      <point x="269" y="410" type="line"/>
+      <point x="352" y="493" type="line"/>
+      <point x="269" y="576" type="line"/>
+      <point x="186" y="493" type="line"/>
     </contour>
     <contour>
-      <point x="273" y="103" type="line"/>
-      <point x="359" y="189" type="line"/>
-      <point x="273" y="275" type="line"/>
-      <point x="187" y="189" type="line"/>
+      <point x="269" y="104" type="line"/>
+      <point x="352" y="187" type="line"/>
+      <point x="269" y="270" type="line"/>
+      <point x="186" y="187" type="line"/>
     </contour>
   </outline>
 </glyph>

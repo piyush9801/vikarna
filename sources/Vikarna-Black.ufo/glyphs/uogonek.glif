@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uogonek" format="2">
-  <advance width="580"/>
+  <advance width="630"/>
   <unicode hex="0173"/>
-  <anchor x="290" y="540" name="top"/>
-  <anchor x="510" y="446" name="horn"/>
-  <anchor x="290" y="0" name="bottom"/>
+  <anchor x="315" y="540" name="top"/>
+  <anchor x="559" y="446" name="horn"/>
+  <anchor x="315" y="0" name="bottom"/>
   <outline>
     <component base="u"/>
-    <component base="uni0328" xOffset="514"/>
+    <component base="uni0328" xOffset="564"/>
   </outline>
 </glyph>

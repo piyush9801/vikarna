@@ -17,7 +17,7 @@ Vikarna is a geometric sans for reading and for headlines. The name is Hindi for
 - **Vikarna** has nine weights, upright and italic, and an optical size axis (`opsz`, 14 to 48). Small text gets sturdier strokes and more air, large text a finer and closer drawing.
 - **Vikarna Title** is the large drawing on its own, in the same nine weights, for programs that cannot choose an optical size. It has a weight axis only.
 
-A line keeps its length when the weight changes, in both families.
+From Thin to Bold, a line keeps its length when the weight changes, in both families. The two heaviest weights need more room: ExtraBold runs about 4 to 5 percent longer, Black about 7 to 10.
 
 ## What is in it
 
@@ -40,7 +40,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ./build.sh
 ```
 
-The editable sources are the twelve UFO masters and two designspace files in `sources/`. They open in any editor that reads UFO. `build.sh` compiles both families from them into `fonts/`: `variable`, `ttf` and `webfonts`.
+The editable sources are the sixteen UFO masters and two designspace files in `sources/`. They open in any editor that reads UFO. `build.sh` compiles both families from them into `fonts/`: `variable`, `ttf` and `webfonts`.
 
 The masters were first drawn by the geometry in `sources/letters.py`, `extras.py`, `more.py` and `pen.py`. `draw.sh` draws them again from that code. It overwrites the UFO files, and it needs the word list at `/usr/share/dict/words` that comes with macOS to space the letters.
 
@@ -64,7 +64,13 @@ Piyush Kumar and Aayush Kumar directed the work, using AI tools to make the outl
 
 ## Changelog
 
-**Not yet released. Version 1.000**
+**Version 1.001, 24 December 2026**
+- Black is clearly heavier than Bold, and ExtraBold sits between them. Both now run a little longer than the lighter weights
+- Smoother curves inside the letters, in every weight
+- The hook under ą ę į ų ǫ is redrawn as one curve
+- Cleaner joins in ℓ, ₾ and other signs
+
+**Version 1.000, 23 December 2026**
 - First version of both families
 
 ## Licence

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1E86.ss01" format="2">
-  <advance width="884"/>
-  <anchor x="442" y="0" name="bottom"/>
-  <anchor x="442" y="928" name="top"/>
+  <advance width="968"/>
+  <anchor x="484" y="0" name="bottom"/>
+  <anchor x="484" y="942" name="top"/>
   <outline>
     <component base="W.ss01"/>
-    <component base="uni0307" xOffset="642" yOffset="180"/>
+    <component base="uni0307" xOffset="706" yOffset="180"/>
   </outline>
 </glyph>

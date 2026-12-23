@@ -2,7 +2,7 @@
 
 Vikarna was designed by Piyush Kumar and Aayush Kumar. Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
 
-It was made on 22 and 23 December 2026. The outlines were written as geometry in code with AI tools, under their direction. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
+It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The outlines were written as geometry in code with AI tools, under their direction. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
 
 ## In short
 
@@ -29,14 +29,14 @@ The pictures are not in this repository, and no code reads them.
 
 ## Compared with other fonts
 
-Twenty-four letters were laid over the same letters in 2,111 fonts on one Mac. A value of 1.00 means the same shape.
+Twenty-four letters of version 1.001 were laid over the same letters in 1,581 fonts on one Mac. A value of 1.00 means the same shape.
 
 | Pair | Shared ink |
 |---|---|
 | Helvetica Neue and Helvetica | 0.87 |
 | Arial and Helvetica | 0.82 |
-| Vikarna Black and its nearest neighbour, Malgun Gothic Bold | 0.71 |
-| Vikarna Black and Inter Bold | 0.69 |
+| Vikarna Black and its nearest neighbour, Bitstream Vera Sans Bold | 0.74 |
+| Vikarna Black and Inter Bold | 0.70 |
 | Futura Medium and Jost | 0.69 |
 | Vikarna Regular and its nearest neighbour, Google Sans Flex | 0.66 |
 

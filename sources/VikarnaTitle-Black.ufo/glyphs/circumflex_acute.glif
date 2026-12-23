@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflex_acute" format="2">
-  <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="804" name="top"/>
+  <anchor x="-222" y="540" name="_top"/>
+  <anchor x="-222" y="816" name="top"/>
   <outline>
     <contour>
-      <point x="-364" y="580" type="line"/>
-      <point x="-294" y="580" type="line"/>
-      <point x="-212" y="654" type="line"/>
-      <point x="-130" y="580" type="line"/>
-      <point x="-13" y="580" type="line"/>
-      <point x="-188" y="738" type="line"/>
+      <point x="-388" y="580" type="line"/>
+      <point x="-314" y="580" type="line"/>
+      <point x="-233" y="653" type="line"/>
+      <point x="-152" y="580" type="line"/>
+      <point x="-35" y="580" type="line"/>
+      <point x="-211" y="738" type="line"/>
     </contour>
     <contour>
-      <point x="-11" y="654" type="line"/>
-      <point x="86" y="751" type="line"/>
-      <point x="33" y="804" type="line"/>
-      <point x="-64" y="707" type="line"/>
+      <point x="-42" y="654" type="line"/>
+      <point x="64" y="761" type="line"/>
+      <point x="9" y="816" type="line"/>
+      <point x="-98" y="710" type="line"/>
     </contour>
   </outline>
 </glyph>

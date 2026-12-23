@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni2016" format="2">
-  <advance width="350"/>
+  <advance width="475"/>
   <unicode hex="2016"/>
   <outline>
     <contour>
-      <point x="-51" y="-160" type="line"/>
-      <point x="61" y="-160" type="line"/>
-      <point x="226" y="825" type="line"/>
-      <point x="113" y="825" type="line"/>
+      <point x="-24" y="-160" type="line"/>
+      <point x="120" y="-160" type="line"/>
+      <point x="284" y="825" type="line"/>
+      <point x="140" y="825" type="line"/>
     </contour>
     <contour>
-      <point x="145" y="-160" type="line"/>
-      <point x="258" y="-160" type="line"/>
-      <point x="422" y="825" type="line"/>
-      <point x="310" y="825" type="line"/>
+      <point x="213" y="-160" type="line"/>
+      <point x="357" y="-160" type="line"/>
+      <point x="521" y="825" type="line"/>
+      <point x="377" y="825" type="line"/>
     </contour>
   </outline>
 </glyph>

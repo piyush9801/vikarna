@@ -31,11 +31,11 @@
     </contour>
     <contour>
       <point x="102" y="297" type="line"/>
-      <point x="101" y="306"/>
-      <point x="101" y="314"/>
-      <point x="101" y="323" type="curve" smooth="yes"/>
-      <point x="101" y="421"/>
-      <point x="167" y="490"/>
+      <point x="100" y="323"/>
+      <point x="100" y="353"/>
+      <point x="110" y="384" type="curve" smooth="yes"/>
+      <point x="131" y="449"/>
+      <point x="188" y="490"/>
       <point x="261" y="490" type="curve" smooth="yes"/>
       <point x="367" y="490"/>
       <point x="471" y="403"/>

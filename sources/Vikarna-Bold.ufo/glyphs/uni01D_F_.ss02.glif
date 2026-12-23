@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni01DF.ss02" format="2">
+  <advance width="632"/>
+  <anchor x="301" y="0" name="bottom"/>
+  <anchor x="467" y="0" name="ogonek"/>
+  <anchor x="307" y="755" name="top"/>
+  <outline>
+    <component base="a.ss02"/>
+    <component base="m0308_0304" xOffset="507"/>
+  </outline>
+</glyph>

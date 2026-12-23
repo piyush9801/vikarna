@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="bullet" format="2">
-  <advance width="338"/>
+  <advance width="294"/>
   <unicode hex="2022"/>
   <outline>
     <contour>
-      <point x="174" y="192" type="line"/>
-      <point x="282" y="300" type="line"/>
-      <point x="174" y="408" type="line"/>
-      <point x="66" y="300" type="line"/>
+      <point x="152" y="196" type="line"/>
+      <point x="256" y="300" type="line"/>
+      <point x="152" y="404" type="line"/>
+      <point x="48" y="300" type="line"/>
     </contour>
   </outline>
 </glyph>

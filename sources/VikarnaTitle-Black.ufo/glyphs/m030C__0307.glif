@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="m030C_0307" format="2">
-  <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="812" name="top"/>
+  <anchor x="-222" y="540" name="_top"/>
+  <anchor x="-222" y="818" name="top"/>
   <outline>
     <contour>
-      <point x="-3" y="681" type="line"/>
-      <point x="-87" y="681" type="line"/>
-      <point x="-186" y="634" type="line"/>
-      <point x="-285" y="681" type="line"/>
-      <point x="-426" y="681" type="line"/>
-      <point x="-214" y="580" type="line"/>
+      <point x="-22" y="680" type="line"/>
+      <point x="-111" y="680" type="line"/>
+      <point x="-209" y="634" type="line"/>
+      <point x="-307" y="680" type="line"/>
+      <point x="-448" y="680" type="line"/>
+      <point x="-235" y="580" type="line"/>
     </contour>
     <contour>
-      <point x="-200" y="701" type="line"/>
-      <point x="-145" y="756" type="line"/>
-      <point x="-200" y="812" type="line"/>
-      <point x="-255" y="756" type="line"/>
+      <point x="-222" y="700" type="line"/>
+      <point x="-162" y="759" type="line"/>
+      <point x="-222" y="818" type="line"/>
+      <point x="-282" y="759" type="line"/>
     </contour>
   </outline>
 </glyph>

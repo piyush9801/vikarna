@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="udieresis" format="2">
-  <advance width="548"/>
+  <advance width="595"/>
   <unicode hex="00FC"/>
-  <anchor x="519" y="446" name="horn"/>
-  <anchor x="229" y="0" name="bottom"/>
-  <anchor x="253" y="0" name="ogonek"/>
-  <anchor x="349" y="718" name="top"/>
+  <anchor x="566" y="446" name="horn"/>
+  <anchor x="252" y="0" name="bottom"/>
+  <anchor x="279" y="0" name="ogonek"/>
+  <anchor x="374" y="729" name="top"/>
   <outline>
     <component base="u"/>
-    <component base="uni0308" xOffset="474"/>
+    <component base="uni0308" xOffset="519"/>
   </outline>
 </glyph>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ygrave.ss03" format="2">
-  <advance width="550"/>
-  <anchor x="553" y="0" name="dot"/>
-  <anchor x="267" y="-200" name="bottom"/>
-  <anchor x="267" y="768" name="top"/>
+  <advance width="599"/>
+  <anchor x="607" y="0" name="dot"/>
+  <anchor x="290" y="-200" name="bottom"/>
+  <anchor x="290" y="784" name="top"/>
   <outline>
     <component base="y.ss03"/>
-    <component base="gravecomb" xOffset="467"/>
+    <component base="gravecomb" xOffset="512"/>
   </outline>
 </glyph>

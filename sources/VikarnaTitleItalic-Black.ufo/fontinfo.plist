@@ -37,7 +37,7 @@
     <key>openTypeNameManufacturer</key>
     <string>Piyush Kumar</string>
     <key>openTypeNameVersion</key>
-    <string>Version 1.000</string>
+    <string>Version 1.001</string>
     <key>openTypeOS2Selection</key>
     <array>
       <integer>7</integer>
@@ -57,9 +57,9 @@
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WinAscent</key>
-    <integer>1030</integer>
+    <integer>1031</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>230</integer>
+    <integer>244</integer>
     <key>postscriptUnderlinePosition</key>
     <integer>-120</integer>
     <key>postscriptUnderlineThickness</key>
@@ -75,7 +75,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>0</integer>
+    <integer>1</integer>
     <key>xHeight</key>
     <integer>540</integer>
   </dict>
