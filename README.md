@@ -52,7 +52,11 @@ The masters were first drawn by the geometry in `sources/letters.py`, `extras.py
 
 ## How it was made
 
-**Vikarna was designed by Piyush Kumar and Aayush Kumar.** Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
+**Vikarna was designed by Piyush Kumar and Aayush Kumar** through a geometric approach to type design.
+
+The design process began with visual research, defining the proportions, typographic grid and structural principles of the letterforms. Each character was developed and refined to achieve consistency in stroke weight, optical balance, curves, counters and negative space.
+
+The letterforms were developed through geometric construction, with careful refinement of Bézier curves, anchor points, spacing and kerning to ensure visual consistency and typographic balance across all weights and styles. Vikarna features original letterforms, without borrowing outlines from existing typefaces.
 
 Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist with documentation, build scripts and technical checks.
 
