@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflex_grave" format="2">
+  <anchor x="-155" y="540" name="_top"/>
+  <anchor x="-121" y="743" name="top"/>
+  <outline>
+    <contour>
+      <point x="-283" y="580" type="line"/>
+      <point x="-265" y="580" type="line"/>
+      <point x="-136" y="680" type="line"/>
+      <point x="-40" y="580" type="line"/>
+      <point x="-4" y="580" type="line"/>
+      <point x="-123" y="704" type="line"/>
+    </contour>
+    <contour>
+      <point x="-256" y="643" type="line"/>
+      <point x="-339" y="743" type="line"/>
+      <point x="-354" y="729" type="line"/>
+      <point x="-271" y="630" type="line"/>
+    </contour>
+  </outline>
+</glyph>

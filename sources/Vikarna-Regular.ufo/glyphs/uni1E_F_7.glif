@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1EF7" format="2">
+  <advance width="540"/>
+  <unicode hex="1EF7"/>
+  <anchor x="391" y="0" name="dot"/>
+  <anchor x="271" y="-180" name="bottom"/>
+  <anchor x="271" y="750" name="top"/>
+  <outline>
+    <component base="y"/>
+    <component base="hookabovecomb" xOffset="471"/>
+  </outline>
+</glyph>

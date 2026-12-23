@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+*.pyc
+instance_ufos
+master_ufo
+build.ninja
+.ninja_log
+build.stamp
+.DS_Store

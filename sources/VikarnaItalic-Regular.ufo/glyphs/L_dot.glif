@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ldot" format="2">
+  <advance width="528"/>
+  <unicode hex="013F"/>
+  <outline>
+    <contour>
+      <point x="38" y="0" type="line"/>
+      <point x="132" y="0" type="line"/>
+      <point x="252" y="720" type="line"/>
+      <point x="158" y="720" type="line"/>
+    </contour>
+    <contour>
+      <point x="85" y="0" type="line"/>
+      <point x="454" y="0" type="line"/>
+      <point x="467" y="79" type="line"/>
+      <point x="98" y="79" type="line"/>
+    </contour>
+    <contour>
+      <point x="372" y="294" type="line"/>
+      <point x="438" y="360" type="line"/>
+      <point x="372" y="426" type="line"/>
+      <point x="306" y="360" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yacute.ss03" format="2">
+  <advance width="550"/>
+  <anchor x="521" y="0" name="dot"/>
+  <anchor x="267" y="-192" name="bottom"/>
+  <anchor x="267" y="700" name="top"/>
+  <outline>
+    <component base="y.ss03"/>
+    <component base="acutecomb" xOffset="467"/>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1EF9.ss03" format="2">
+  <advance width="550"/>
+  <anchor x="476" y="0" name="dot"/>
+  <anchor x="190" y="-192" name="bottom"/>
+  <anchor x="331" y="656" name="top"/>
+  <outline>
+    <component base="y.ss03"/>
+    <component base="tildecomb" xOffset="467"/>
+  </outline>
+</glyph>

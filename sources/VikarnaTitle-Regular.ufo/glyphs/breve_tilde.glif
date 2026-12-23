@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="breve_tilde" format="2">
+  <anchor x="-200" y="540" name="_top"/>
+  <anchor x="-200" y="765" name="top"/>
+  <outline>
+    <contour>
+      <point x="-336" y="674" type="line"/>
+      <point x="-336" y="622"/>
+      <point x="-275" y="580"/>
+      <point x="-200" y="580" type="curve" smooth="yes"/>
+      <point x="-125" y="580"/>
+      <point x="-64" y="622"/>
+      <point x="-64" y="674" type="curve"/>
+      <point x="-115" y="674" type="line"/>
+      <point x="-115" y="641"/>
+      <point x="-153" y="614"/>
+      <point x="-200" y="614" type="curve" smooth="yes"/>
+      <point x="-247" y="614"/>
+      <point x="-285" y="641"/>
+      <point x="-285" y="674" type="curve"/>
+    </contour>
+    <contour>
+      <point x="-307" y="717" type="line"/>
+      <point x="-295" y="726"/>
+      <point x="-278" y="731"/>
+      <point x="-262" y="731" type="curve" smooth="yes"/>
+      <point x="-245" y="731"/>
+      <point x="-229" y="726"/>
+      <point x="-217" y="717" type="curve" smooth="yes"/>
+      <point x="-197" y="702"/>
+      <point x="-168" y="694"/>
+      <point x="-138" y="694" type="curve" smooth="yes"/>
+      <point x="-109" y="694"/>
+      <point x="-81" y="702"/>
+      <point x="-60" y="717" type="curve"/>
+      <point x="-93" y="741" type="line"/>
+      <point x="-105" y="733"/>
+      <point x="-122" y="728"/>
+      <point x="-138" y="728" type="curve" smooth="yes"/>
+      <point x="-155" y="728"/>
+      <point x="-172" y="733"/>
+      <point x="-183" y="741" type="curve" smooth="yes"/>
+      <point x="-205" y="757"/>
+      <point x="-232" y="765"/>
+      <point x="-262" y="765" type="curve" smooth="yes"/>
+      <point x="-291" y="765"/>
+      <point x="-319" y="757"/>
+      <point x="-340" y="741" type="curve"/>
+    </contour>
+  </outline>
+</glyph>
