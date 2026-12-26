@@ -474,6 +474,10 @@
     <array>
       <string>at</string>
     </array>
+    <key>public.kern1.at.case</key>
+    <array>
+      <string>at.case</string>
+    </array>
     <key>public.kern1.b</key>
     <array>
       <string>b</string>
@@ -564,6 +568,11 @@
       <string>endash</string>
       <string>emdash</string>
     </array>
+    <key>public.kern1.endash.case</key>
+    <array>
+      <string>endash.case</string>
+      <string>emdash.case</string>
+    </array>
     <key>public.kern1.eng</key>
     <array>
       <string>eng</string>
@@ -600,17 +609,33 @@
     <array>
       <string>guillemotleft</string>
     </array>
+    <key>public.kern1.guillemotleft.case</key>
+    <array>
+      <string>guillemotleft.case</string>
+    </array>
     <key>public.kern1.guillemotright</key>
     <array>
       <string>guillemotright</string>
+    </array>
+    <key>public.kern1.guillemotright.case</key>
+    <array>
+      <string>guillemotright.case</string>
     </array>
     <key>public.kern1.guilsinglleft</key>
     <array>
       <string>guilsinglleft</string>
     </array>
+    <key>public.kern1.guilsinglleft.case</key>
+    <array>
+      <string>guilsinglleft.case</string>
+    </array>
     <key>public.kern1.guilsinglright</key>
     <array>
       <string>guilsinglright</string>
+    </array>
+    <key>public.kern1.guilsinglright.case</key>
+    <array>
+      <string>guilsinglright.case</string>
     </array>
     <key>public.kern1.h</key>
     <array>
@@ -631,6 +656,10 @@
     <key>public.kern1.hyphen</key>
     <array>
       <string>hyphen</string>
+    </array>
+    <key>public.kern1.hyphen.case</key>
+    <array>
+      <string>hyphen.case</string>
     </array>
     <key>public.kern1.i</key>
     <array>
@@ -731,6 +760,298 @@
       <string>oslash</string>
       <string>oslashacute</string>
     </array>
+    <key>public.kern1.others</key>
+    <array>
+      <string>.notdef</string>
+      <string>figuredash</string>
+      <string>zero</string>
+      <string>one</string>
+      <string>two</string>
+      <string>three</string>
+      <string>four</string>
+      <string>five</string>
+      <string>six</string>
+      <string>nine</string>
+      <string>seven</string>
+      <string>eight</string>
+      <string>plus</string>
+      <string>exclamdown</string>
+      <string>questiondown</string>
+      <string>underscore</string>
+      <string>backslash</string>
+      <string>bar</string>
+      <string>brokenbar</string>
+      <string>bracketleft</string>
+      <string>bracketright</string>
+      <string>braceleft</string>
+      <string>braceright</string>
+      <string>bullet</string>
+      <string>periodcentered</string>
+      <string>numbersign</string>
+      <string>percent</string>
+      <string>section</string>
+      <string>copyright</string>
+      <string>registered</string>
+      <string>ordfeminine</string>
+      <string>ordmasculine</string>
+      <string>degree</string>
+      <string>trademark</string>
+      <string>paragraph</string>
+      <string>minus</string>
+      <string>equal</string>
+      <string>multiply</string>
+      <string>divide</string>
+      <string>less</string>
+      <string>greater</string>
+      <string>asciicircum</string>
+      <string>asciitilde</string>
+      <string>dollar</string>
+      <string>cent</string>
+      <string>Euro</string>
+      <string>yen</string>
+      <string>sterling</string>
+      <string>uni25CC</string>
+      <string>uni20B9</string>
+      <string>uni2192</string>
+      <string>uni2191</string>
+      <string>uni2190</string>
+      <string>uni2193</string>
+      <string>uni2197</string>
+      <string>uni2196</string>
+      <string>uni2199</string>
+      <string>uni2198</string>
+      <string>uni25A0</string>
+      <string>uni25CF</string>
+      <string>uni25C6</string>
+      <string>Dcroat</string>
+      <string>longs</string>
+      <string>Ldot</string>
+      <string>ldot</string>
+      <string>IJ</string>
+      <string>ij</string>
+      <string>uni02BB</string>
+      <string>uni02BC</string>
+      <string>uni00B5</string>
+      <string>pi</string>
+      <string>uni03A9</string>
+      <string>uni2126</string>
+      <string>uni2070</string>
+      <string>uni2080</string>
+      <string>zero.dnom</string>
+      <string>uni00B9</string>
+      <string>uni2081</string>
+      <string>one.dnom</string>
+      <string>uni00B2</string>
+      <string>uni2082</string>
+      <string>two.dnom</string>
+      <string>uni00B3</string>
+      <string>uni2083</string>
+      <string>three.dnom</string>
+      <string>uni2074</string>
+      <string>uni2084</string>
+      <string>four.dnom</string>
+      <string>uni2075</string>
+      <string>uni2085</string>
+      <string>five.dnom</string>
+      <string>uni2076</string>
+      <string>uni2086</string>
+      <string>six.dnom</string>
+      <string>uni2077</string>
+      <string>uni2087</string>
+      <string>seven.dnom</string>
+      <string>uni2078</string>
+      <string>uni2088</string>
+      <string>eight.dnom</string>
+      <string>uni2079</string>
+      <string>uni2089</string>
+      <string>nine.dnom</string>
+      <string>fraction</string>
+      <string>onequarter</string>
+      <string>onehalf</string>
+      <string>threequarters</string>
+      <string>onethird</string>
+      <string>twothirds</string>
+      <string>zero.zero</string>
+      <string>plusminus</string>
+      <string>logicalnot</string>
+      <string>approxequal</string>
+      <string>notequal</string>
+      <string>lessequal</string>
+      <string>greaterequal</string>
+      <string>infinity</string>
+      <string>partialdiff</string>
+      <string>uni2206</string>
+      <string>product</string>
+      <string>summation</string>
+      <string>radical</string>
+      <string>integral</string>
+      <string>emptyset</string>
+      <string>dagger</string>
+      <string>daggerdbl</string>
+      <string>perthousand</string>
+      <string>minute</string>
+      <string>second</string>
+      <string>uni2016</string>
+      <string>uni27E8</string>
+      <string>uni27E9</string>
+      <string>uni2116</string>
+      <string>uni2113</string>
+      <string>estimated</string>
+      <string>uni24B9</string>
+      <string>colonmonetary</string>
+      <string>uni20A6</string>
+      <string>uni20A8</string>
+      <string>uni20A9</string>
+      <string>uni20AA</string>
+      <string>dong</string>
+      <string>uni20AD</string>
+      <string>uni20AE</string>
+      <string>uni20B1</string>
+      <string>uni20BD</string>
+      <string>uni20B2</string>
+      <string>uni20B5</string>
+      <string>uni20B4</string>
+      <string>uni20B8</string>
+      <string>uni20BA</string>
+      <string>uni20BC</string>
+      <string>uni20BE</string>
+      <string>uni20BF</string>
+      <string>uni0E3F</string>
+      <string>uni2194</string>
+      <string>uni2195</string>
+      <string>uni25B2</string>
+      <string>uni25B3</string>
+      <string>uni25B4</string>
+      <string>uni25B5</string>
+      <string>uni25B6</string>
+      <string>uni25B7</string>
+      <string>uni25B8</string>
+      <string>uni25B9</string>
+      <string>uni25BC</string>
+      <string>uni25BD</string>
+      <string>uni25BE</string>
+      <string>uni25BF</string>
+      <string>uni25C0</string>
+      <string>uni25C1</string>
+      <string>uni25C2</string>
+      <string>uni25C3</string>
+      <string>uni25A1</string>
+      <string>uni25AA</string>
+      <string>uni25AB</string>
+      <string>uni25CB</string>
+      <string>uni25E6</string>
+      <string>uni25C7</string>
+      <string>uni25CA</string>
+      <string>uni0268.dotless</string>
+      <string>uni0294</string>
+      <string>florin</string>
+      <string>uniA78B</string>
+      <string>uniA78C</string>
+      <string>quotereversed</string>
+      <string>uni02BD</string>
+      <string>uni201F</string>
+      <string>uni02BE</string>
+      <string>uni02BF</string>
+      <string>uni207F</string>
+      <string>uni02B0</string>
+      <string>uni02B7</string>
+      <string>uni207A</string>
+      <string>uni208A</string>
+      <string>uni207B</string>
+      <string>uni208B</string>
+      <string>uni207C</string>
+      <string>uni208C</string>
+      <string>uni207D</string>
+      <string>uni208D</string>
+      <string>uni207E</string>
+      <string>uni208E</string>
+      <string>uni2150</string>
+      <string>uni2151</string>
+      <string>uni2155</string>
+      <string>uni2156</string>
+      <string>uni2157</string>
+      <string>uni2158</string>
+      <string>uni2159</string>
+      <string>uni215A</string>
+      <string>oneeighth</string>
+      <string>threeeighths</string>
+      <string>fiveeighths</string>
+      <string>seveneighths</string>
+      <string>uni2103</string>
+      <string>uni2109</string>
+      <string>uni2120</string>
+      <string>uni2117</string>
+      <string>uni2713</string>
+      <string>uni2717</string>
+      <string>uni2605</string>
+      <string>uni2606</string>
+      <string>grave</string>
+      <string>dieresis</string>
+      <string>macron</string>
+      <string>acute</string>
+      <string>cedilla</string>
+      <string>dcaron</string>
+      <string>dcaron.round</string>
+      <string>Lcaron</string>
+      <string>lcaron</string>
+      <string>tcaron</string>
+      <string>Ohorn</string>
+      <string>ohorn</string>
+      <string>Uhorn</string>
+      <string>uhorn</string>
+      <string>circumflex</string>
+      <string>caron</string>
+      <string>breve</string>
+      <string>dotaccent</string>
+      <string>ring</string>
+      <string>ogonek</string>
+      <string>tilde</string>
+      <string>hungarumlaut</string>
+      <string>uni1EDA</string>
+      <string>uni1EDB</string>
+      <string>uni1EDC</string>
+      <string>uni1EDD</string>
+      <string>uni1EDE</string>
+      <string>uni1EDF</string>
+      <string>uni1EE0</string>
+      <string>uni1EE1</string>
+      <string>uni1EE2</string>
+      <string>uni1EE3</string>
+      <string>uni1EE8</string>
+      <string>uni1EE9</string>
+      <string>uni1EEA</string>
+      <string>uni1EEB</string>
+      <string>uni1EEC</string>
+      <string>uni1EED</string>
+      <string>uni1EEE</string>
+      <string>uni1EEF</string>
+      <string>uni1EF0</string>
+      <string>uni1EF1</string>
+      <string>uniFB00</string>
+      <string>uniFB01</string>
+      <string>uniFB02</string>
+      <string>uniFB03</string>
+      <string>uniFB04</string>
+      <string>zero.tf</string>
+      <string>one.tf</string>
+      <string>two.tf</string>
+      <string>three.tf</string>
+      <string>four.tf</string>
+      <string>five.tf</string>
+      <string>six.tf</string>
+      <string>seven.tf</string>
+      <string>eight.tf</string>
+      <string>nine.tf</string>
+      <string>zero.zero.tf</string>
+      <string>bracketleft.case</string>
+      <string>bracketright.case</string>
+      <string>braceleft.case</string>
+      <string>braceright.case</string>
+      <string>periodcentered.case</string>
+      <string>bullet.case</string>
+      <string>exclamdown.case</string>
+      <string>questiondown.case</string>
+    </array>
     <key>public.kern1.p</key>
     <array>
       <string>p</string>
@@ -741,9 +1062,17 @@
     <array>
       <string>parenleft</string>
     </array>
+    <key>public.kern1.parenleft.case</key>
+    <array>
+      <string>parenleft.case</string>
+    </array>
     <key>public.kern1.parenright</key>
     <array>
       <string>parenright</string>
+    </array>
+    <key>public.kern1.parenright.case</key>
+    <array>
+      <string>parenright.case</string>
     </array>
     <key>public.kern1.period</key>
     <array>
@@ -1513,6 +1842,10 @@
     <array>
       <string>at</string>
     </array>
+    <key>public.kern2.at.case</key>
+    <array>
+      <string>at.case</string>
+    </array>
     <key>public.kern2.b</key>
     <array>
       <string>b</string>
@@ -1578,6 +1911,11 @@
       <string>endash</string>
       <string>emdash</string>
     </array>
+    <key>public.kern2.endash.case</key>
+    <array>
+      <string>endash.case</string>
+      <string>emdash.case</string>
+    </array>
     <key>public.kern2.eng</key>
     <array>
       <string>eng</string>
@@ -1614,17 +1952,33 @@
     <array>
       <string>guillemotleft</string>
     </array>
+    <key>public.kern2.guillemotleft.case</key>
+    <array>
+      <string>guillemotleft.case</string>
+    </array>
     <key>public.kern2.guillemotright</key>
     <array>
       <string>guillemotright</string>
+    </array>
+    <key>public.kern2.guillemotright.case</key>
+    <array>
+      <string>guillemotright.case</string>
     </array>
     <key>public.kern2.guilsinglleft</key>
     <array>
       <string>guilsinglleft</string>
     </array>
+    <key>public.kern2.guilsinglleft.case</key>
+    <array>
+      <string>guilsinglleft.case</string>
+    </array>
     <key>public.kern2.guilsinglright</key>
     <array>
       <string>guilsinglright</string>
+    </array>
+    <key>public.kern2.guilsinglright.case</key>
+    <array>
+      <string>guilsinglright.case</string>
     </array>
     <key>public.kern2.h</key>
     <array>
@@ -1645,6 +1999,10 @@
     <key>public.kern2.hyphen</key>
     <array>
       <string>hyphen</string>
+    </array>
+    <key>public.kern2.hyphen.case</key>
+    <array>
+      <string>hyphen.case</string>
     </array>
     <key>public.kern2.i</key>
     <array>
@@ -1772,6 +2130,274 @@
       <string>oslash</string>
       <string>oslashacute</string>
     </array>
+    <key>public.kern2.others</key>
+    <array>
+      <string>.notdef</string>
+      <string>figuredash</string>
+      <string>zero</string>
+      <string>one</string>
+      <string>two</string>
+      <string>three</string>
+      <string>four</string>
+      <string>five</string>
+      <string>six</string>
+      <string>nine</string>
+      <string>seven</string>
+      <string>eight</string>
+      <string>plus</string>
+      <string>exclamdown</string>
+      <string>questiondown</string>
+      <string>underscore</string>
+      <string>backslash</string>
+      <string>bar</string>
+      <string>brokenbar</string>
+      <string>bracketleft</string>
+      <string>bracketright</string>
+      <string>braceleft</string>
+      <string>braceright</string>
+      <string>bullet</string>
+      <string>periodcentered</string>
+      <string>numbersign</string>
+      <string>percent</string>
+      <string>section</string>
+      <string>copyright</string>
+      <string>registered</string>
+      <string>ordfeminine</string>
+      <string>ordmasculine</string>
+      <string>degree</string>
+      <string>trademark</string>
+      <string>paragraph</string>
+      <string>minus</string>
+      <string>equal</string>
+      <string>multiply</string>
+      <string>divide</string>
+      <string>less</string>
+      <string>greater</string>
+      <string>asciicircum</string>
+      <string>asciitilde</string>
+      <string>dollar</string>
+      <string>cent</string>
+      <string>Euro</string>
+      <string>yen</string>
+      <string>sterling</string>
+      <string>uni25CC</string>
+      <string>uni20B9</string>
+      <string>uni2192</string>
+      <string>uni2191</string>
+      <string>uni2190</string>
+      <string>uni2193</string>
+      <string>uni2197</string>
+      <string>uni2196</string>
+      <string>uni2199</string>
+      <string>uni2198</string>
+      <string>uni25A0</string>
+      <string>uni25CF</string>
+      <string>uni25C6</string>
+      <string>Dcroat</string>
+      <string>longs</string>
+      <string>Ldot</string>
+      <string>ldot</string>
+      <string>IJ</string>
+      <string>ij</string>
+      <string>uni02BB</string>
+      <string>uni02BC</string>
+      <string>uni00B5</string>
+      <string>pi</string>
+      <string>uni03A9</string>
+      <string>uni2126</string>
+      <string>uni2070</string>
+      <string>uni2080</string>
+      <string>zero.dnom</string>
+      <string>uni00B9</string>
+      <string>uni2081</string>
+      <string>one.dnom</string>
+      <string>uni00B2</string>
+      <string>uni2082</string>
+      <string>two.dnom</string>
+      <string>uni00B3</string>
+      <string>uni2083</string>
+      <string>three.dnom</string>
+      <string>uni2074</string>
+      <string>uni2084</string>
+      <string>four.dnom</string>
+      <string>uni2075</string>
+      <string>uni2085</string>
+      <string>five.dnom</string>
+      <string>uni2076</string>
+      <string>uni2086</string>
+      <string>six.dnom</string>
+      <string>uni2077</string>
+      <string>uni2087</string>
+      <string>seven.dnom</string>
+      <string>uni2078</string>
+      <string>uni2088</string>
+      <string>eight.dnom</string>
+      <string>uni2079</string>
+      <string>uni2089</string>
+      <string>nine.dnom</string>
+      <string>fraction</string>
+      <string>onequarter</string>
+      <string>onehalf</string>
+      <string>threequarters</string>
+      <string>onethird</string>
+      <string>twothirds</string>
+      <string>zero.zero</string>
+      <string>plusminus</string>
+      <string>logicalnot</string>
+      <string>approxequal</string>
+      <string>notequal</string>
+      <string>lessequal</string>
+      <string>greaterequal</string>
+      <string>infinity</string>
+      <string>partialdiff</string>
+      <string>uni2206</string>
+      <string>product</string>
+      <string>summation</string>
+      <string>radical</string>
+      <string>integral</string>
+      <string>emptyset</string>
+      <string>dagger</string>
+      <string>daggerdbl</string>
+      <string>perthousand</string>
+      <string>minute</string>
+      <string>second</string>
+      <string>uni2016</string>
+      <string>uni27E8</string>
+      <string>uni27E9</string>
+      <string>uni2116</string>
+      <string>uni2113</string>
+      <string>estimated</string>
+      <string>uni24B9</string>
+      <string>colonmonetary</string>
+      <string>uni20A6</string>
+      <string>uni20A8</string>
+      <string>uni20A9</string>
+      <string>uni20AA</string>
+      <string>dong</string>
+      <string>uni20AD</string>
+      <string>uni20AE</string>
+      <string>uni20B1</string>
+      <string>uni20BD</string>
+      <string>uni20B2</string>
+      <string>uni20B5</string>
+      <string>uni20B4</string>
+      <string>uni20B8</string>
+      <string>uni20BA</string>
+      <string>uni20BC</string>
+      <string>uni20BE</string>
+      <string>uni20BF</string>
+      <string>uni0E3F</string>
+      <string>uni2194</string>
+      <string>uni2195</string>
+      <string>uni25B2</string>
+      <string>uni25B3</string>
+      <string>uni25B4</string>
+      <string>uni25B5</string>
+      <string>uni25B6</string>
+      <string>uni25B7</string>
+      <string>uni25B8</string>
+      <string>uni25B9</string>
+      <string>uni25BC</string>
+      <string>uni25BD</string>
+      <string>uni25BE</string>
+      <string>uni25BF</string>
+      <string>uni25C0</string>
+      <string>uni25C1</string>
+      <string>uni25C2</string>
+      <string>uni25C3</string>
+      <string>uni25A1</string>
+      <string>uni25AA</string>
+      <string>uni25AB</string>
+      <string>uni25CB</string>
+      <string>uni25E6</string>
+      <string>uni25C7</string>
+      <string>uni25CA</string>
+      <string>uni0268.dotless</string>
+      <string>uni0294</string>
+      <string>florin</string>
+      <string>uniA78B</string>
+      <string>uniA78C</string>
+      <string>quotereversed</string>
+      <string>uni02BD</string>
+      <string>uni201F</string>
+      <string>uni02BE</string>
+      <string>uni02BF</string>
+      <string>uni207F</string>
+      <string>uni02B0</string>
+      <string>uni02B7</string>
+      <string>uni207A</string>
+      <string>uni208A</string>
+      <string>uni207B</string>
+      <string>uni208B</string>
+      <string>uni207C</string>
+      <string>uni208C</string>
+      <string>uni207D</string>
+      <string>uni208D</string>
+      <string>uni207E</string>
+      <string>uni208E</string>
+      <string>uni2150</string>
+      <string>uni2151</string>
+      <string>uni2155</string>
+      <string>uni2156</string>
+      <string>uni2157</string>
+      <string>uni2158</string>
+      <string>uni2159</string>
+      <string>uni215A</string>
+      <string>oneeighth</string>
+      <string>threeeighths</string>
+      <string>fiveeighths</string>
+      <string>seveneighths</string>
+      <string>uni2103</string>
+      <string>uni2109</string>
+      <string>uni2120</string>
+      <string>uni2117</string>
+      <string>uni2713</string>
+      <string>uni2717</string>
+      <string>uni2605</string>
+      <string>uni2606</string>
+      <string>grave</string>
+      <string>dieresis</string>
+      <string>macron</string>
+      <string>acute</string>
+      <string>cedilla</string>
+      <string>dcaron</string>
+      <string>dcaron.round</string>
+      <string>Lcaron</string>
+      <string>lcaron</string>
+      <string>tcaron</string>
+      <string>circumflex</string>
+      <string>caron</string>
+      <string>breve</string>
+      <string>dotaccent</string>
+      <string>ring</string>
+      <string>ogonek</string>
+      <string>tilde</string>
+      <string>hungarumlaut</string>
+      <string>uniFB00</string>
+      <string>uniFB01</string>
+      <string>uniFB02</string>
+      <string>uniFB03</string>
+      <string>uniFB04</string>
+      <string>zero.tf</string>
+      <string>one.tf</string>
+      <string>two.tf</string>
+      <string>three.tf</string>
+      <string>four.tf</string>
+      <string>five.tf</string>
+      <string>six.tf</string>
+      <string>seven.tf</string>
+      <string>eight.tf</string>
+      <string>nine.tf</string>
+      <string>zero.zero.tf</string>
+      <string>bracketleft.case</string>
+      <string>bracketright.case</string>
+      <string>braceleft.case</string>
+      <string>braceright.case</string>
+      <string>periodcentered.case</string>
+      <string>bullet.case</string>
+      <string>exclamdown.case</string>
+      <string>questiondown.case</string>
+    </array>
     <key>public.kern2.p</key>
     <array>
       <string>p</string>
@@ -1782,9 +2408,17 @@
     <array>
       <string>parenleft</string>
     </array>
+    <key>public.kern2.parenleft.case</key>
+    <array>
+      <string>parenleft.case</string>
+    </array>
     <key>public.kern2.parenright</key>
     <array>
       <string>parenright</string>
+    </array>
+    <key>public.kern2.parenright.case</key>
+    <array>
+      <string>parenright.case</string>
     </array>
     <key>public.kern2.period</key>
     <array>

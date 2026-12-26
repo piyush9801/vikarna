@@ -92,7 +92,7 @@ def build(W, T=0):
 
     # ---- rupee, arrows and shapes
     rw, hr_ = mix(440, 450, 470), mix(20, 50, 76)*(.94 if k.HV else 1); rr = H/4; y2 = H*.75+hr_/2; cx = rw-rr-mix(50, 46, 46)
-    O, I = el(cx, H-rr, rr), inn(cx, H-rr, rr-vN, rr-hr_); lb = H-2*rr; f1 = k.c1*mix(1, .75, .72); x0 = mix(20, 16, 10); e = hr_*.4
+    O, I = el(cx, H-rr, rr), roomy(inn(cx, H-rr, rr-vN, rr-hr_), 0, 3, to=.72); lb = H-2*rr; f1 = k.c1*mix(1, .75, .72); x0 = mix(20, 16, 10); e = hr_*.4
     rl = (lb+hr_)*mix(.80, .80, .82)          # the leg is steeper than 45 degrees, or its foot would run into the next figure
     g('uni20B9', op+10, op+10, box(0, H-hr_, rw, H), box(0, y2-hr_, rw, y2), Path(x0+hr_, lb).b(O[3]).b(O[0]).l(100, H, 100, H-hr_).b(rev(I[0])).b(rev(I[3])).l(x0, lb+hr_), leg(x0, f1*.94, lb+hr_, x0+rl, f1*.94, 0))
     al, ah, ta = mix(560, 570, 592), mix(196, 196, 206), T*mix(1, 1.02, 1); ac = 324; tz = ta*R2
@@ -113,13 +113,17 @@ def build(W, T=0):
     # eth: the round o with a straight line that touches it
     R, m = k.R, k.m; O = el(Rx, m, Rx, R); t = root(lambda t: at(O[0], t)[1][1]+R2*F*at(O[0], t)[1][0]); (ax, ay), _ = at(O[0], t); n3 = 3**.5; Dn = mix(20, 72, 128); ox, oy = -Dn*R2/n3/F, -Dn/n3; tX = lambda x, y: x-(A-y)/R2/F
     yc = mix(648, 656, 672); bx = tX(ax+ox/2, ay+oy/2)+(A-yc)/R2/F; bl = mix(118, 116, 116)+(18 if k.HV else 0); bt = mix(17, 44, 60)
-    g('eth', rd, rd, *k.bo, Path(ax, ay).l(tX(ax, ay), A, tX(ax+ox, ay+oy), A, ax+ox, ay+oy), *shift(rot([box(-bl, -bt/2, bl, bt/2)], 35.264), bx, yc), w=(0, k.ow))
+    g('eth', rd, rd, loop([split(O[0], 0, t), split(O[0], t, 1), *O[1:]]), k.bo[1], Path(ax, ay).l(tX(ax, ay), A, tX(ax+ox, ay+oy), A, ax+ox, ay+oy), *shift(rot([box(-bl, -bt/2, bl, bt/2)], 35.264), bx, yc), w=(0, k.ow))
     g('Thorn', sC, op-8, box(0, 0, VC, H), *k.dee(k.Pw, H/2-k.Pr, H/2+k.Pr, k.vb, hc)); g('thorn', st, rd, box(0, DE, V, A), *k.bL)
     sl = lambda x, y, L, T: rot([box(x-L, y-T/2, x+L, y+T/2)], 45, x, y)
     g('Oslash', rC, rC, *raw('O'), *sl(k.Rc, H/2, (H/2+36)*R2, mix(18, 42, 66)), w=(0, k.Ow)); g('oslash', rd, rd, *raw('o'), *sl(Rx, m, (m+40)*R2, mix(17, 40, 60)), w=(0, k.ow))
     def eszett(v, ht, top, w1, w2, up):
         tot = top+2*o+ht; ru, rl = tot*up/2, tot*(1-up)/2; yu, yl = top+o-ru, -o+rl; mb = yu-ru; cl, c1, c2 = min(ru, w1/2), w1-ru, w2-rl; c1 = max(c1, cl); mx = v+mix(96, 74, 40); m2 = v+mix(60, 56, 50)
-        O, I, P, Q = el(c1, yu, w1-c1, ru), inn(c1, yu, w1-c1-v, ru-ht), el(cl, yu, cl, ru), inn(cl, yu, cl-v, ru-ht, ln*mix(1, .5, 0)); L, M = el(c2, yl, rl), inn(c2, yl, rl-v, rl-ht)
+        O, I, P, Q = el(c1, yu, w1-c1, ru), roomy(inn(c1, yu, w1-c1-v, ru-ht), 3, to=.68), el(cl, yu, cl, ru), inn(cl, yu, cl-v, ru-ht, ln*mix(1, .5, 0));
+        for t_ in range(68, 0, -4):          # the two top corners open as far as they can without meeting
+            I2, Q2 = roomy(I, 0, to=t_/100), roomy(Q, 1, to=t_/100)
+            if I2[0][3][0]-Q2[1][0][0] >= min(12, I[0][3][0]-Q[1][0][0]): I, Q = I2, Q2; break
+        L, M = el(c2, yl, rl), roomy(inn(c2, yl, rl-v, rl-ht), 0, 3, to=.62)
         return [Path(mx, mb).b(O[3]).b(O[0]).b(P[1]).l(0, 0, v, 0).b(rev(Q[1])).b(rev(I[0])).b(rev(I[3])).l(mx, mb+ht), Path(m2, -o).b(L[3]).b(L[0]).l(mx+24, mb+ht, mx+24, mb).b(rev(M[0])).b(rev(M[3])).l(m2, -o+ht)]
     g('germandbls', st, rd-4, *eszett(V, hs, A, mix(410, 420, 446), mix(448, 460, 490), .47)); g('uni1E9E', sC, rC-4, *eszett(VC, hc, H, mix(494, 500, 520), mix(536, 544, 570), .465))
     Hw = k.Hw; bx = mix(44, 44, 44); hz = mix(17, 48, 70); yh = H-mix(170, 166, 160)
@@ -142,13 +146,13 @@ def build(W, T=0):
     Rz = mix(92, 104, 118); M['ringcomb'] = ring(0, Rz, Rz, Ta*mix(1, .82, .74), Ta*mix(1, .76, .70), s=ln*.6)
     M['hungarumlautcomb'] = [*shift(acu, -mix(54, 62, 76)), *shift(acu, mix(76, 92, 114))]
     f = .84; cc = scale([com], f); cc = shift(cc, -(bounds(cc)[0]+bounds(cc)[2])/2); M['commaaccentcomb'] = shift(cc, 0, -mix(56, 46, 30)-bounds(cc)[3]); M['commaturnedabovecomb'] = up0(cc)
-    tq, hq = Ta*.94, Ta*.80; ro = mix(70, 88, 106); y_ = -mix(40, 30, 14)-ro; O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = -mix(66, 66, 74)
+    tq, hq = Ta*mix(.94, .94, .86), Ta*mix(.80, .80, .74); ro = mix(70, 88, 104); y_ = -mix(40, 30, 28)-ro; O, I = el(0, y_, ro), roomy(el(0, y_, ro-tq, ro-hq), 0, 3, to=.95); xl = -mix(66, 66, 74)
     M['cedillacomb'] = [Path(xl, y_-ro).b(O[3]).b(O[0]).l(-tq/2, y_+ro, -tq/2, y_+ro-hq).b(rev(I[0])).b(rev(I[3])).l(xl, y_-ro+hq), box(-tq/2, y_+ro-hq*.5, tq/2, 8)]
     # the ogonek grows out of the letter: both sides run up into it in one sweep, so there is no corner where the inside begins
     ro = mix(84, 98, 112); y_ = mix(4, 6, 6, 6, 6, 6)-ro; tq, hq = Ta*mix(.94, .94, .86), Ta*mix(.80, .80, .74); O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = mix(48, 50, 60)
-    out = O[1] if W >= 1 else None; inner = sweep(tq-ro, y_, mix(0, 40, 84), mix(0, 10, 22), (ro-tq)/(ro-hq)**2)
-    if W < 1: re = 66+k.V-20; out = rev(sweep(-re, y_, -k.V, 0, 1/re)); O = [None, None, arc(0, y_, re, ro, 2)]; I = [None, None, arc(0, y_, re-tq, ro-hq, 2)]; inner = sweep(tq-re, y_, 0, 0, (re-tq)/(ro-hq)**2)
-    M['ogonekcomb'] = [Path(mix(0, 28, 70), mix(5, 14, 30)).b(out).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b(inner)]
+    out = O[1] if W >= 1 else None; inner = sweep(tq-ro, y_, mix(0, 40, 84), mix(0, 10, 22), (ro-tq)/(ro-hq)**2); xs = mix(26, 44, 92); ye, sl_ = hookend(xs, k.Rx*(letters.WIDE[1] if k.HV else 1), k.R); sl_ = math.degrees(math.atan(sl_)); soft = sweep(tq-ro, y_, xs, ye+1, (ro-tq)/(ro-hq)**2, sl_-1, sl_+1) if W >= 1 else None          # soft: under a round letter it arrives along the curve of the letter itself
+    if W < 1: re = 66+k.V-20; out = rev(sweep(-re, y_, -k.V, 0, 1/re)); O = [None, None, arc(0, y_, re, ro, 2)]; I = [None, None, arc(0, y_, re-tq, ro-hq, 2)]; inner = sweep(tq-re, y_, 0, 0, (re-tq)/(ro-hq)**2); soft = sweep(tq-re, y_, xs, ye+1, (re-tq)/(ro-hq)**2, sl_-1, sl_+1)
+    M['ogonekcomb'] = [Path(mix(0, 28, 70), mix(5, 14, 30)).b(out).b(O[2]).l(xl, y_-ro, xl, y_-ro+hq).b(rev(I[2])).b(soft)]
     # the same hook for letters with a flat foot (a A i I E): it ends on the baseline, so it can meet the corner of the stem exactly
     lo_, hi_ = 0., 1.
     for _ in range(40): t_ = (lo_+hi_)/2; lo_, hi_ = (t_, hi_) if split(inner, 0, t_)[3][1] < 0 else (lo_, t_)

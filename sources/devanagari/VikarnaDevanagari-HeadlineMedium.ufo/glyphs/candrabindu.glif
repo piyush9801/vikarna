@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="candrabindu" format="2">
+  <unicode hex="0901"/>
+  <outline>
+    <contour>
+      <point x="-212" y="1564" type="qcurve"/>
+      <point x="-346" y="1564" type="line"/>
+      <point x="-333" y="1516"/>
+      <point x="-287" y="1433"/>
+      <point x="-222" y="1367"/>
+      <point x="-142" y="1321"/>
+      <point x="-50" y="1297"/>
+      <point x="0" y="1297" type="qcurve"/>
+      <point x="50" y="1297"/>
+      <point x="142" y="1321"/>
+      <point x="222" y="1367"/>
+      <point x="287" y="1433"/>
+      <point x="333" y="1516"/>
+      <point x="346" y="1564" type="qcurve"/>
+      <point x="212" y="1564" type="line"/>
+      <point x="202" y="1529"/>
+      <point x="161" y="1469"/>
+      <point x="105" y="1424"/>
+      <point x="37" y="1400"/>
+      <point x="0" y="1400" type="qcurve"/>
+      <point x="-37" y="1400"/>
+      <point x="-105" y="1424"/>
+      <point x="-161" y="1469"/>
+      <point x="-202" y="1529"/>
+    </contour>
+    <contour>
+      <point x="-112" y="1703" type="line"/>
+      <point x="0" y="1591" type="line"/>
+      <point x="112" y="1703" type="line"/>
+      <point x="0" y="1815" type="line"/>
+    </contour>
+  </outline>
+</glyph>

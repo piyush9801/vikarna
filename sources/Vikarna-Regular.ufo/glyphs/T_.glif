@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="T" format="2">
-  <advance width="558"/>
+  <advance width="578"/>
   <unicode hex="0054"/>
-  <anchor x="279" y="720" name="top"/>
-  <anchor x="279" y="0" name="bottom"/>
+  <anchor x="289" y="720" name="top"/>
+  <anchor x="289" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="232" y="0" type="line"/>
-      <point x="326" y="0" type="line"/>
-      <point x="326" y="720" type="line"/>
-      <point x="232" y="720" type="line"/>
+      <point x="242" y="0" type="line"/>
+      <point x="336" y="0" type="line"/>
+      <point x="336" y="720" type="line"/>
+      <point x="242" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="15" y="641" type="line"/>
-      <point x="543" y="641" type="line"/>
-      <point x="543" y="720" type="line"/>
-      <point x="15" y="720" type="line"/>
+      <point x="25" y="641" type="line"/>
+      <point x="553" y="641" type="line"/>
+      <point x="553" y="720" type="line"/>
+      <point x="25" y="720" type="line"/>
     </contour>
   </outline>
 </glyph>

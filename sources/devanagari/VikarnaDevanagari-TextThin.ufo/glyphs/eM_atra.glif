@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="eMatra" format="2">
+  <unicode hex="0947"/>
+  <outline>
+    <contour>
+      <point x="-397" y="1869" type="qcurve"/>
+      <point x="-437" y="1829" type="line"/>
+      <point x="-365" y="1787"/>
+      <point x="-233" y="1680"/>
+      <point x="-124" y="1551"/>
+      <point x="-47" y="1403"/>
+      <point x="-29" y="1319" type="qcurve"/>
+      <point x="27" y="1319" type="line"/>
+      <point x="10" y="1410"/>
+      <point x="-69" y="1570"/>
+      <point x="-181" y="1708"/>
+      <point x="-319" y="1823"/>
+    </contour>
+  </outline>
+</glyph>

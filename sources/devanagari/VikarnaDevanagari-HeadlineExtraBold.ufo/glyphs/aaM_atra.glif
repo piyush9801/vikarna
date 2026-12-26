@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="aaMatra" format="2">
+  <advance width="536"/>
+  <unicode hex="093E"/>
+  <outline>
+    <contour>
+      <point x="140" y="1247" type="line"/>
+      <point x="140" y="0" type="line"/>
+      <point x="394" y="0" type="line"/>
+      <point x="394" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1260" type="line"/>
+      <point x="-10" y="1079" type="line"/>
+      <point x="546" y="1079" type="line"/>
+      <point x="546" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

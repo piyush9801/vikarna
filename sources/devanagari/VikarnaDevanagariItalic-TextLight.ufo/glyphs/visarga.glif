@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="visarga" format="2">
+  <advance width="414"/>
+  <unicode hex="0903"/>
+  <outline>
+    <contour>
+      <point x="37" y="309" type="line"/>
+      <point x="156" y="191" type="line"/>
+      <point x="275" y="309" type="line"/>
+      <point x="156" y="428" type="line"/>
+    </contour>
+    <contour>
+      <point x="138" y="914" type="line"/>
+      <point x="257" y="795" type="line"/>
+      <point x="375" y="914" type="line"/>
+      <point x="257" y="1033" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -2,12 +2,13 @@
 
 Vikarna was designed by Piyush Kumar and Aayush Kumar. Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
 
-It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
+It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The Devanagari was drawn from 23 to 26 December, and the Latin was kerned again. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
 
 ## In short
 
-- **No borrowed outlines were found.** Every shape is calculated by the code in `sources/`. None of it opens another font, an image or a tracing.
-- **Borrowed: proportions.** Small letters are 0.750 of the capitals, the same as Inter. That is a measured match.
+- **Latin: no borrowed outlines were found.** Every shape is calculated by the code in `sources/`. None of it opens another font, an image or a tracing.
+- **Devanagari.** Piyush Kumar describes Poppins as a visual reference for the design.
+- **Borrowed in the Latin: proportions.** Small letters are 0.750 of the capitals, the same as Inter. That is a measured match.
 - **Borrowed: ideas.** They are listed below.
 - **Limits of comparison.** Measuring similarities between letters cannot establish how they were designed.
 
@@ -21,6 +22,8 @@ It was made on 22 and 23 December 2026. On 24 December the Black was made strong
 | A picture of the word CIAO | The leaning space inside round letters. It was in the first drawings, was dropped, and came back after this picture | Its direction, which is the opposite, its hairlines and its cut A | Maker and licence unknown |
 | A picture of the word race | Large, plain circles | Its hairlines, one-storey a and spacing | Maker and licence unknown |
 | Calcula | Possibly the diamond dot. The recorded reason is the mark of the Devanagari reed pen, but this page had been seen earlier | Its square, interlocking letters | Commercial |
+| Poppins Devanagari, by Indian Type Foundry and Ninad Kale | Visual reference for proportions and the placement of signs | The outlines, the strokes and their thick and thin, the dots, the numerals, the forms of ल and ळ | OFL, Copyright 2020 The Poppins Project Authors |
+| Poppins, Mukta and Anek Devanagari | References for comparing the spacing between letters | Outlines, spacing tables, kerning | OFL |
 | The Romain du Roi grid, 1690s | The habit of placing letters on a grid | Its letters | Public domain |
 
 The pictures are not in this repository, and no code reads them.
@@ -29,7 +32,7 @@ The pictures are not in this repository, and no code reads them.
 
 ## Compared with other fonts
 
-Twenty-four letters of version 1.001 were laid over the same letters in 1,581 fonts on one Mac. A value of 1.00 means the same shape.
+Twenty-four Latin letters of version 1.001 were laid over the same letters in 1,581 fonts on one Mac. A value of 1.00 means the same shape.
 
 | Pair | Shared ink |
 |---|---|
@@ -41,6 +44,8 @@ Twenty-four letters of version 1.001 were laid over the same letters in 1,581 fo
 | Vikarna Regular and its nearest neighbour, Google Sans Flex | 0.66 |
 
 No single letter passed 0.95. The measure was written for this project. It compares shapes, not origin, and knows only the fonts on that Mac.
+
+The Devanagari has not been laid over other fonts in this way.
 
 ## Not known
 

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="questiondown" format="2">
-  <advance width="468"/>
+  <advance width="472"/>
   <unicode hex="00BF"/>
   <outline>
     <contour>
@@ -32,6 +32,7 @@
       <point x="171" y="290" type="line"/>
       <point x="140" y="103" type="line"/>
       <point x="326" y="103" type="line"/>
+      <point x="346" y="220" type="line"/>
     </contour>
     <contour>
       <point x="294" y="550" type="line"/>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Yacute" format="2">
-  <advance width="677"/>
+  <advance width="739"/>
   <unicode hex="00DD"/>
-  <anchor x="294" y="0" name="bottom"/>
-  <anchor x="455" y="964" name="top"/>
+  <anchor x="325" y="0" name="bottom"/>
+  <anchor x="486" y="964" name="top"/>
   <outline>
     <component base="Y"/>
-    <component base="acutecomb" xOffset="591" yOffset="180"/>
+    <component base="acutecomb" xOffset="622" yOffset="180"/>
   </outline>
 </glyph>

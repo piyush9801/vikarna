@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ddanda" format="2">
+  <advance width="1068"/>
+  <unicode hex="0965"/>
+  <outline>
+    <contour>
+      <point x="448" y="1260" type="line"/>
+      <point x="238" y="0" type="line"/>
+      <point x="394" y="0" type="line"/>
+      <point x="604" y="1260" type="line"/>
+    </contour>
+    <contour>
+      <point x="794" y="1260" type="line"/>
+      <point x="584" y="0" type="line"/>
+      <point x="740" y="0" type="line"/>
+      <point x="950" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

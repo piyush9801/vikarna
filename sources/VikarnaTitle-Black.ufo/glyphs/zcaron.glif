@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zcaron" format="2">
-  <advance width="537"/>
+  <advance width="542"/>
   <unicode hex="017E"/>
-  <anchor x="274" y="0" name="bottom"/>
-  <anchor x="274" y="806" name="top"/>
+  <anchor x="279" y="0" name="bottom"/>
+  <anchor x="279" y="806" name="top"/>
   <outline>
     <component base="z"/>
-    <component base="uni030C" xOffset="496"/>
+    <component base="uni030C" xOffset="501"/>
   </outline>
 </glyph>

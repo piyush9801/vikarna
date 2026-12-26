@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ga.h" format="2">
+  <advance width="676"/>
+  <outline>
+    <contour>
+      <point x="711" y="1247" type="line"/>
+      <point x="579" y="1247" type="line"/>
+      <point x="479" y="649" type="line"/>
+      <point x="474" y="619"/>
+      <point x="447" y="567"/>
+      <point x="406" y="526"/>
+      <point x="353" y="503"/>
+      <point x="322" y="503" type="qcurve"/>
+      <point x="285" y="503"/>
+      <point x="226" y="535"/>
+      <point x="186" y="589"/>
+      <point x="177" y="623" type="qcurve"/>
+      <point x="42" y="569" type="line"/>
+      <point x="53" y="529"/>
+      <point x="97" y="464"/>
+      <point x="159" y="418"/>
+      <point x="237" y="394"/>
+      <point x="281" y="394" type="qcurve"/>
+      <point x="328" y="394"/>
+      <point x="418" y="421"/>
+      <point x="498" y="471"/>
+      <point x="563" y="540"/>
+      <point x="607" y="624"/>
+      <point x="615" y="672" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="110" y="1260" type="line"/>
+      <point x="93" y="1157" type="line"/>
+      <point x="789" y="1157" type="line"/>
+      <point x="806" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

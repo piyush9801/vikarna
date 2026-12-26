@@ -5,7 +5,7 @@
   <anchor x="395" y="720" name="top"/>
   <anchor x="697" y="620" name="horn"/>
   <anchor x="395" y="0" name="bottom"/>
-  <anchor x="425" y="0" name="ogonek"/>
+  <anchor x="431" y="1" name="ogonek"/>
   <outline>
     <contour>
       <point x="767" y="360" type="curve" smooth="yes"/>

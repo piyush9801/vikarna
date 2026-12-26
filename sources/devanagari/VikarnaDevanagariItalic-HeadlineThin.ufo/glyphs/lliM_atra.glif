@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lliMatra" format="2">
+  <unicode hex="0963"/>
+  <outline>
+    <contour>
+      <point x="-300" y="-357" type="line"/>
+      <point x="-271" y="-357" type="line"/>
+      <point x="-250" y="-231" type="line"/>
+      <point x="-246" y="-207"/>
+      <point x="-251" y="-157"/>
+      <point x="-270" y="-114"/>
+      <point x="-302" y="-81"/>
+      <point x="-345" y="-62"/>
+      <point x="-372" y="-62" type="qcurve"/>
+      <point x="-385" y="-62"/>
+      <point x="-417" y="-69"/>
+      <point x="-452" y="-84"/>
+      <point x="-487" y="-109"/>
+      <point x="-519" y="-147"/>
+      <point x="-544" y="-199"/>
+      <point x="-558" y="-267"/>
+      <point x="-558" y="-310" type="qcurve"/>
+      <point x="-558" y="-361"/>
+      <point x="-533" y="-450"/>
+      <point x="-483" y="-528"/>
+      <point x="-446" y="-563" type="qcurve"/>
+      <point x="-418" y="-539" type="line"/>
+      <point x="-472" y="-489"/>
+      <point x="-526" y="-368"/>
+      <point x="-526" y="-295" type="qcurve"/>
+      <point x="-526" y="-239"/>
+      <point x="-503" y="-164"/>
+      <point x="-468" y="-119"/>
+      <point x="-429" y="-96"/>
+      <point x="-396" y="-89"/>
+      <point x="-388" y="-89" type="qcurve"/>
+      <point x="-358" y="-89"/>
+      <point x="-314" y="-116"/>
+      <point x="-287" y="-161"/>
+      <point x="-277" y="-216"/>
+      <point x="-281" y="-242" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="-292" y="-310" type="line"/>
+      <point x="-262" y="-310" type="line"/>
+      <point x="-248" y="-225" type="line"/>
+      <point x="-244" y="-201"/>
+      <point x="-221" y="-152"/>
+      <point x="-186" y="-113"/>
+      <point x="-139" y="-89"/>
+      <point x="-112" y="-89" type="qcurve"/>
+      <point x="-78" y="-89"/>
+      <point x="-31" y="-125"/>
+      <point x="-7" y="-182"/>
+      <point x="-7" y="-213" type="qcurve"/>
+      <point x="-7" y="-233"/>
+      <point x="-13" y="-255"/>
+      <point x="-18" y="-267" type="qcurve"/>
+      <point x="-21" y="-274"/>
+      <point x="-27" y="-287"/>
+      <point x="-31" y="-295" type="qcurve"/>
+      <point x="-34" y="-301"/>
+      <point x="-41" y="-314"/>
+      <point x="-45" y="-321" type="qcurve"/>
+      <point x="-49" y="-328"/>
+      <point x="-56" y="-342"/>
+      <point x="-59" y="-348" type="qcurve"/>
+      <point x="-63" y="-356"/>
+      <point x="-70" y="-371"/>
+      <point x="-73" y="-378" type="qcurve"/>
+      <point x="-79" y="-392"/>
+      <point x="-86" y="-416"/>
+      <point x="-86" y="-431" type="qcurve"/>
+      <point x="-86" y="-447"/>
+      <point x="-77" y="-478"/>
+      <point x="-60" y="-503"/>
+      <point x="-35" y="-519"/>
+      <point x="-18" y="-519" type="qcurve"/>
+      <point x="69" y="-519" type="line"/>
+      <point x="73" y="-492" type="line"/>
+      <point x="2" y="-492" type="line"/>
+      <point x="-23" y="-492"/>
+      <point x="-55" y="-452"/>
+      <point x="-55" y="-422" type="qcurve"/>
+      <point x="-55" y="-408"/>
+      <point x="-49" y="-390"/>
+      <point x="-45" y="-379" type="qcurve"/>
+      <point x="-42" y="-371"/>
+      <point x="-35" y="-357"/>
+      <point x="-32" y="-351" type="qcurve"/>
+      <point x="-28" y="-343"/>
+      <point x="-21" y="-330"/>
+      <point x="-17" y="-323" type="qcurve"/>
+      <point x="-13" y="-316"/>
+      <point x="-7" y="-303"/>
+      <point x="-3" y="-296" type="qcurve"/>
+      <point x="1" y="-289"/>
+      <point x="8" y="-274"/>
+      <point x="11" y="-266" type="qcurve"/>
+      <point x="16" y="-253"/>
+      <point x="25" y="-226"/>
+      <point x="25" y="-202" type="qcurve"/>
+      <point x="25" y="-180"/>
+      <point x="14" y="-138"/>
+      <point x="-7" y="-103"/>
+      <point x="-37" y="-77"/>
+      <point x="-76" y="-62"/>
+      <point x="-100" y="-62" type="qcurve"/>
+      <point x="-128" y="-62"/>
+      <point x="-178" y="-81"/>
+      <point x="-220" y="-114"/>
+      <point x="-253" y="-157"/>
+      <point x="-275" y="-207"/>
+      <point x="-279" y="-232" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="69" y="-519" type="line"/>
+      <point x="73" y="-492" type="line"/>
+      <point x="-13" y="-492" type="line"/>
+      <point x="-37" y="-492"/>
+      <point x="-82" y="-509"/>
+      <point x="-120" y="-538"/>
+      <point x="-149" y="-577"/>
+      <point x="-164" y="-622"/>
+      <point x="-164" y="-645" type="qcurve"/>
+      <point x="-164" y="-664"/>
+      <point x="-154" y="-696"/>
+      <point x="-136" y="-724"/>
+      <point x="-109" y="-744"/>
+      <point x="-76" y="-754"/>
+      <point x="-56" y="-754" type="qcurve"/>
+      <point x="-32" y="-754"/>
+      <point x="14" y="-737"/>
+      <point x="35" y="-721" type="qcurve"/>
+      <point x="21" y="-703" type="line"/>
+      <point x="6" y="-715"/>
+      <point x="-26" y="-727"/>
+      <point x="-45" y="-727" type="qcurve"/>
+      <point x="-71" y="-727"/>
+      <point x="-111" y="-702"/>
+      <point x="-133" y="-659"/>
+      <point x="-133" y="-634" type="qcurve"/>
+      <point x="-133" y="-605"/>
+      <point x="-104" y="-553"/>
+      <point x="-55" y="-519"/>
+      <point x="-24" y="-519" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

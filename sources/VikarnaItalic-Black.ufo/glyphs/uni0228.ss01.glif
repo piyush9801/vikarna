@@ -2,8 +2,8 @@
 <glyph name="uni0228.ss01" format="2">
   <advance width="830"/>
   <anchor x="491" y="720" name="top"/>
-  <anchor x="427" y="0" name="ogonek"/>
-  <anchor x="333" y="-226" name="bottom"/>
+  <anchor x="429" y="7" name="ogonek"/>
+  <anchor x="332" y="-236" name="bottom"/>
   <outline>
     <component base="E.ss01"/>
     <component base="uni0327" xOffset="638"/>

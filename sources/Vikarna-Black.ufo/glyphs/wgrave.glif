@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="wgrave" format="2">
-  <advance width="901"/>
+  <advance width="931"/>
   <unicode hex="1E81"/>
-  <anchor x="451" y="0" name="bottom"/>
-  <anchor x="451" y="784" name="top"/>
+  <anchor x="466" y="0" name="bottom"/>
+  <anchor x="466" y="784" name="top"/>
   <outline>
     <component base="w"/>
-    <component base="gravecomb" xOffset="673"/>
+    <component base="gravecomb" xOffset="688"/>
   </outline>
 </glyph>

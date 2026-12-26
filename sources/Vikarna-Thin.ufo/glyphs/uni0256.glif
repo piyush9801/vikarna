@@ -8,6 +8,10 @@
     <contour>
       <point x="554" y="765" type="line"/>
       <point x="526" y="765" type="line"/>
+      <point x="526" y="300" type="line"/>
+      <point x="530" y="300" type="line"/>
+      <point x="530" y="212" type="line"/>
+      <point x="526" y="212" type="line"/>
       <point x="526" y="-60" type="line" smooth="yes"/>
       <point x="526" y="-126"/>
       <point x="580" y="-180"/>

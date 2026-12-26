@@ -5,6 +5,7 @@
   <outline>
     <contour>
       <point x="323" y="328" type="line"/>
+      <point x="385" y="702" type="line"/>
       <point x="388" y="720" type="line"/>
       <point x="348" y="720" type="line" smooth="yes"/>
       <point x="215" y="720"/>
@@ -23,6 +24,7 @@
     <contour>
       <point x="380" y="-110" type="line"/>
       <point x="400" y="-110" type="line"/>
+      <point x="535" y="702" type="line"/>
       <point x="538" y="720" type="line"/>
       <point x="518" y="720" type="line"/>
     </contour>

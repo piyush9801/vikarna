@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iMatra.14.s" format="2">
+  <advance width="536"/>
+  <outline>
+    <contour>
+      <point x="140" y="1247" type="line"/>
+      <point x="140" y="0" type="line"/>
+      <point x="394" y="0" type="line"/>
+      <point x="394" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="362" y="1213" type="qcurve"/>
+      <point x="362" y="1369" type="line"/>
+      <point x="362" y="1414"/>
+      <point x="394" y="1486"/>
+      <point x="446" y="1541"/>
+      <point x="515" y="1581"/>
+      <point x="594" y="1606"/>
+      <point x="674" y="1619"/>
+      <point x="711" y="1619" type="qcurve"/>
+      <point x="789" y="1619"/>
+      <point x="934" y="1597"/>
+      <point x="1067" y="1547"/>
+      <point x="1184" y="1462"/>
+      <point x="1232" y="1398" type="qcurve"/>
+      <point x="1363" y="1529" type="line"/>
+      <point x="1319" y="1578"/>
+      <point x="1207" y="1652"/>
+      <point x="1078" y="1705"/>
+      <point x="943" y="1736"/>
+      <point x="807" y="1751"/>
+      <point x="743" y="1751" type="qcurve"/>
+      <point x="693" y="1751"/>
+      <point x="582" y="1735"/>
+      <point x="471" y="1702"/>
+      <point x="367" y="1651"/>
+      <point x="278" y="1584"/>
+      <point x="212" y="1499"/>
+      <point x="172" y="1397"/>
+      <point x="172" y="1337" type="qcurve"/>
+      <point x="172" y="1181" type="line"/>
+      <point x="172" y="1168"/>
+      <point x="188" y="1148"/>
+      <point x="213" y="1136"/>
+      <point x="241" y="1131"/>
+      <point x="251" y="1131" type="qcurve"/>
+      <point x="267" y="1131"/>
+      <point x="306" y="1142"/>
+      <point x="340" y="1164"/>
+      <point x="362" y="1195"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1260" type="line"/>
+      <point x="-10" y="1079" type="line"/>
+      <point x="546" y="1079" type="line"/>
+      <point x="546" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -4,7 +4,7 @@
   <unicode hex="01AF"/>
   <anchor x="387" y="720" name="top"/>
   <anchor x="387" y="0" name="bottom"/>
-  <anchor x="410" y="0" name="ogonek"/>
+  <anchor x="433" y="5" name="ogonek"/>
   <outline>
     <component base="U"/>
     <component base="uni031B.u" xOffset="921" yOffset="186"/>

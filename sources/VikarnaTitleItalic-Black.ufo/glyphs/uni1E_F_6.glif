@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EF6" format="2">
-  <advance width="637"/>
+  <advance width="723"/>
   <unicode hex="1EF6"/>
-  <anchor x="274" y="0" name="bottom"/>
-  <anchor x="433" y="956" name="top"/>
+  <anchor x="317" y="0" name="bottom"/>
+  <anchor x="476" y="956" name="top"/>
   <outline>
     <component base="Y"/>
-    <component base="hookabovecomb" xOffset="571" yOffset="180"/>
+    <component base="hookabovecomb" xOffset="614" yOffset="180"/>
   </outline>
 </glyph>

@@ -61,7 +61,17 @@ def lean(x0, y0, x1, y1, s):
     return out
 
 
+def hookend(xs, rx, ry):
+    """where the inside of an ogonek runs into a round letter, xs beside its joining point: height and slope of the round e there"""
+    t = math.asin((21+xs)/rx); return -12+ry*(1-math.cos(t)), ry/rx*math.tan(t)
 def rev(c): return tuple(reversed(c))
+def roomy(I, *qs, to=.62):
+    """the inside corner of a heavy bowl: where the quarter is much higher than wide it would pinch, so it starts to turn earlier.
+    The outermost point stays where it is, only the level end moves inwards"""
+    I = list(I)
+    for q in qs:
+        a, b = (I[q][0], I[q][3]) if q % 2 == 0 else (I[q][3], I[q][0]); w, h = abs(a[0]-b[0]), abs(a[1]-b[1]); f = max(1, to*h/max(w, 1)); I[q] = tuple((a[0]+(x-a[0])*f, y) for x, y in I[q])
+    return I
 
 
 def root(f):
@@ -270,6 +280,38 @@ class Path:
     def right(s): return s if (s.area() > 0) != s.hole else s.back()   # outside runs left, holes run right
 
 
+def meet(c, d):
+    """where two curves cross: the place on each"""
+    g = np.linspace(0, 1, 61); P = lambda c: ((1-g)**3)[:, None]*np.array(c[0])+(3*g*(1-g)**2)[:, None]*np.array(c[1])+(3*g*g*(1-g))[:, None]*np.array(c[2])+(g**3)[:, None]*np.array(c[3])
+    D = ((P(c)[:, None]-P(d)[None])**2).sum(2); i, j = np.unravel_index(np.argmin(D), D.shape); t, u = float(g[i]), float(g[j])
+    for _ in range(30):
+        (p, a), (q, b) = at(c, t), at(d, u); e = a[0]*-b[1]+a[1]*b[0]
+        if abs(e) < 1e-9: break
+        r = (q[0]-p[0], q[1]-p[1]); t += (r[0]*-b[1]+r[1]*b[0])/e; u += (a[0]*r[1]-a[1]*r[0])/e
+    assert math.dist(at(c, t)[0], at(d, u)[0]) < .01 and -.001 <= t <= 1.001 and -.001 <= u <= 1.001, ('no crossing', t, u); return t, u
+def graft(stem, O, q):
+    """a stem that melts into a round, both as one outline: it leaves the round exactly where the round stands upright, and its
+    other side ends where it runs into quarter q. In two pieces, a slant and the whole units would leave a step of one unit between them"""
+    s = stem if stem.area() > 0 else stem.back(); P = [c[-1] for c in s.p]; S = [(P[i-1], *c[1:]) for i, c in enumerate(s.p) if i]
+    if math.dist(P[-1], P[0]) > .01: S.append((P[-1], P[0]))
+    J = next(z for z in (O[0][0], O[2][0]) if any(math.dist(z, p) < .01 for p in P)); n = len(S); side = 0 if J == O[0][0] else 2          # the joint on the round
+    k = next(i for i in range(n) if math.dist(S[i][0], J) < .01); S = S[k:]+S[:k]; line = lambda c: c if len(c) == 4 else (c[0], *[(c[0][0]+(c[1][0]-c[0][0])*t, c[0][1]+(c[1][1]-c[0][1])*t) for t in (1/3, 2/3)], c[1]); r = Path(*J)
+    if q == side or q == side+1:          # out along the stem, back at the round, and round it to the joint
+        while abs(S[-1][0][1]-J[1]) < .01 and abs(S[-1][-1][1]-J[1]) < .01: S.pop()          # the hidden foot
+        t, u = meet(line(S[-1]), O[q]); last = split(line(S[-1]), 0, t); S = S[:-1]
+        for c in S: r.b(c) if len(c) == 4 else r.l(*c[1])
+        r.b(last) if curved(last) else r.l(*last[3])
+        r.b(split(O[q], u, 1)); i = (q+1) % 4
+        while i != side: r.b(O[i]); i = (i+1) % 4
+    else:                                 # round it first, then the stem back to the joint
+        while abs(S[0][0][1]-J[1]) < .01 and abs(S[0][-1][1]-J[1]) < .01: S.pop(0)
+        t, u = meet(line(S[0]), O[q]); i = side
+        while i != q: r.b(O[i]); i = (i+1) % 4
+        r.b(split(O[q], 0, u)); first = split(line(S[0]), t, 1); r.b(first) if curved(first) else r.l(*first[3])
+        for c in S[1:]: r.b(c) if len(c) == 4 else r.l(*c[1])
+    if math.dist(r.p[-1][-1], J) < .01 and r.p[-1][0] == 'L': r.p.pop(); r.x, r.y = r.p[-1][-1]
+    return r
+def curved(c): (x0, y0), a, b, (x1, y1) = c; L = math.dist(c[0], c[3]) or 1; return max(abs((x1-x0)*(p[1]-y0)-(y1-y0)*(p[0]-x0))/L for p in (a, b)) > .05
 def poly(*xy): return Path(*xy)
 def shift(ps, dx=0, dy=0): return [q.map(lambda x, y: (x+dx, y+dy)) for q in ps]
 def spin(ps, w, h): return [q.map(lambda x, y: (w-x, h-y)) for q in ps]

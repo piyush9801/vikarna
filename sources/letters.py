@@ -147,10 +147,11 @@ def core(W, T=0, F=None):
     bL, bR = [[loop(el(x_+Rb, m, Rb, R)), loop(inside(V, m-R+h, bw-V, m+R-h), True)] for x_ in (bi, 0)]
     # where the inside of the bowl touches the stem, the stem steps back a little inside the ink: once both lean, two lines that only touch would cut a nick
     nk = min(4, V*.16)
-    def staff(y0, y1): return poly(0, y0, V, y0, V, m-44, V-nk, m-44, V-nk, m+44, V, m+44, V, y1, 0, y1)
-    g('b', st, rd, staff(s0, A), *bL); g('q', rd, st, *flip([staff(DE, s1)], bw), *bR)
-    g('p', st, rd, staff(DE, s1), *bL); g('d', rd, st, *flip([staff(s0, A)], bw), *bR)
-    g('b.round', st, rd, box(0, m, V, A), *bo); g('q.round', rd, st, box(ow-V, DE, ow, m), *bo); g('p.round', st, rd, box(0, DE, V, m), *bo); g('d.round', rd, st, box(ow-V, m, ow, A), *bo)
+    dn = ln*(R-h)                                                         # the inside leans, so it touches a stem on the left above the middle, one on the right below it
+    def staff(y0, y1, z=1): y = m+z*dn; return poly(0, y0, V, y0, V, y-44, V-nk, y-44, V-nk, y+44, V, y+44, V, y1, 0, y1)
+    g('b', st, rd, staff(s0, A), *bL); g('q', rd, st, *flip([staff(DE, s1, -1)], bw), *bR)
+    g('p', st, rd, staff(DE, s1), *bL); g('d', rd, st, *flip([staff(s0, A, -1)], bw), *bR)
+    Oo = el(Rx, m, Rx, R); g('b.round', st, rd, graft(box(0, m, V, A), Oo, 1), bo[1]); g('q.round', rd, st, graft(box(ow-V, DE, ow, m), Oo, 3), bo[1]); g('p.round', st, rd, graft(box(0, DE, V, m), Oo, 2), bo[1]); g('d.round', rd, st, graft(box(ow-V, m, ow, A), Oo, 0), bo[1])
     O, I = el(Rx, m, Rx, R), inn(Rx, m, Rx-V, R-h, ln*op_); g('c', rd, op-14, ring_cut(Rx, m, O, I, 0, 3))
     def ee(R, m, v, ht, hb, s=ln, rx=None):
         """the round e, small and as tall as a capital"""
@@ -215,7 +216,7 @@ def core(W, T=0, F=None):
     a2 = Path(xs+V*.5, 2*rb).b(quarter('hv', (xo, 2*rb), (0, rb), K)).b(quarter('vh', (0, rb), (xo, 0), K)).l(xs+V*.5, 0)
     a3 = Path(xs, 2*rb-hb_).b(quarter('hv', (V+mix(140, 86, 44), 2*rb-hb_), (V, yl), K)).b(quarter('vh', (V, yl), (V+mix(160, 170, 130), hb_), K)).l(xs, hb_); a3.hole = True
     g(SWAP.get('a', 'a'), rd-2, st-4, a1, a2, a3)
-    if ITAL: g('a', rd, st, *flip([staff(0, X)], bw), *bR)                 # d without its ascender
+    if ITAL: g('a', rd, st, *flip([staff(0, X, -1)], bw), *bR)                 # d without its ascender
     ro = m+o/2; rq_ = ro*fx; O = el(rq_, ro, rq_, ro)
     if not ITAL: g('a.ss02', rd, st, loop([O[0], O[1], O[2]]).l(2*rq_, 0), loop(inn(rq_, ro, rq_-V, ro-h), True))
 

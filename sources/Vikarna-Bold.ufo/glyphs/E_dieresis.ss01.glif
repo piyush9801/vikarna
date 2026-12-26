@@ -2,7 +2,7 @@
 <glyph name="Edieresis.ss01" format="2">
   <advance width="778"/>
   <anchor x="395" y="0" name="bottom"/>
-  <anchor x="445" y="0" name="ogonek"/>
+  <anchor x="446" y="6" name="ogonek"/>
   <anchor x="395" y="894" name="top"/>
   <outline>
     <component base="E.ss01"/>

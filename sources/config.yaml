@@ -9,6 +9,17 @@ familyName: "Vikarna"
 buildOTF: false
 # the drawn curves are changed to the curves of a font file twice as closely as usual: half a unit, not one.
 extraFontmakeArgs: "--conversion-error 0.0005"
+# the Hindi letters have their own sources, in devanagari/. This step compiles them and puts them into the text fonts
+recipeProvider: googlefonts
+recipe:
+  "../fonts/variable/Vikarna[opsz,wght].ttf":
+    - postprocess: exec
+      exe: python
+      args: "../tools/devanagari/build.py '../fonts/variable/Vikarna[opsz,wght].ttf'"
+  "../fonts/variable/Vikarna-Italic[opsz,wght].ttf":
+    - postprocess: exec
+      exe: python
+      args: "../tools/devanagari/build.py '../fonts/variable/Vikarna-Italic[opsz,wght].ttf'"
 # names of the axis positions. No size name is hidden: Google asks for that
 stat:
   - name: Optical Size

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa.s.h" format="2">
+  <advance width="996"/>
+  <outline>
+    <contour>
+      <point x="282" y="1247" type="line"/>
+      <point x="130" y="1247" type="line"/>
+      <point x="130" y="613" type="line"/>
+      <point x="130" y="565"/>
+      <point x="160" y="480"/>
+      <point x="213" y="410"/>
+      <point x="286" y="359"/>
+      <point x="372" y="331"/>
+      <point x="420" y="331" type="qcurve"/>
+      <point x="468" y="331"/>
+      <point x="576" y="340"/>
+      <point x="688" y="359"/>
+      <point x="797" y="389"/>
+      <point x="896" y="432"/>
+      <point x="936" y="460" type="qcurve"/>
+      <point x="936" y="635" type="line"/>
+      <point x="904" y="595"/>
+      <point x="847" y="538"/>
+      <point x="793" y="499"/>
+      <point x="739" y="474"/>
+      <point x="679" y="460"/>
+      <point x="608" y="455"/>
+      <point x="524" y="454"/>
+      <point x="471" y="454" type="qcurve"/>
+      <point x="438" y="454"/>
+      <point x="380" y="479"/>
+      <point x="333" y="522"/>
+      <point x="300" y="578"/>
+      <point x="282" y="640"/>
+      <point x="282" y="671" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="-20" y="1260" type="line"/>
+      <point x="-20" y="1140" type="line"/>
+      <point x="390" y="1140" type="line"/>
+      <point x="390" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

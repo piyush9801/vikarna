@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iiMatra" format="2">
+  <advance width="450"/>
+  <unicode hex="0940"/>
+  <outline>
+    <contour>
+      <point x="323" y="1247" type="line"/>
+      <point x="115" y="0" type="line"/>
+      <point x="155" y="0" type="line"/>
+      <point x="363" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="355" y="1202" type="qcurve"/>
+      <point x="403" y="1495" type="line"/>
+      <point x="410" y="1537"/>
+      <point x="399" y="1612"/>
+      <point x="365" y="1677"/>
+      <point x="312" y="1725"/>
+      <point x="242" y="1751"/>
+      <point x="200" y="1751" type="qcurve"/>
+      <point x="165" y="1751"/>
+      <point x="98" y="1733"/>
+      <point x="38" y="1698"/>
+      <point x="-14" y="1650"/>
+      <point x="-55" y="1593"/>
+      <point x="-83" y="1528"/>
+      <point x="-89" y="1493" type="qcurve"/>
+      <point x="-97" y="1444" type="line"/>
+      <point x="-59" y="1444" type="line"/>
+      <point x="-49" y="1502" type="line"/>
+      <point x="-42" y="1544"/>
+      <point x="0" y="1622"/>
+      <point x="63" y="1682"/>
+      <point x="142" y="1717"/>
+      <point x="186" y="1717" type="qcurve"/>
+      <point x="233" y="1717"/>
+      <point x="305" y="1679"/>
+      <point x="353" y="1614"/>
+      <point x="371" y="1532"/>
+      <point x="364" y="1487" type="qcurve"/>
+      <point x="315" y="1194" type="line"/>
+      <point x="314" y="1189"/>
+      <point x="316" y="1185"/>
+      <point x="320" y="1181"/>
+      <point x="325" y="1180"/>
+      <point x="328" y="1180" type="qcurve"/>
+      <point x="332" y="1180"/>
+      <point x="341" y="1183"/>
+      <point x="348" y="1189"/>
+      <point x="354" y="1196"/>
+    </contour>
+    <contour>
+      <point x="110" y="1260" type="line"/>
+      <point x="104" y="1227" type="line"/>
+      <point x="574" y="1227" type="line"/>
+      <point x="580" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

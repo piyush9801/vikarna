@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="candra" format="2">
+  <unicode hex="0945"/>
+  <outline>
+    <contour>
+      <point x="-31" y="1664" type="qcurve"/>
+      <point x="-171" y="1664" type="line"/>
+      <point x="-166" y="1600"/>
+      <point x="-117" y="1496"/>
+      <point x="-36" y="1420"/>
+      <point x="74" y="1379"/>
+      <point x="140" y="1379" type="qcurve"/>
+      <point x="193" y="1379"/>
+      <point x="293" y="1406"/>
+      <point x="384" y="1455"/>
+      <point x="462" y="1525"/>
+      <point x="525" y="1613"/>
+      <point x="546" y="1664" type="qcurve"/>
+      <point x="406" y="1664" type="line"/>
+      <point x="389" y="1627"/>
+      <point x="337" y="1566"/>
+      <point x="271" y="1522"/>
+      <point x="198" y="1497"/>
+      <point x="159" y="1497" type="qcurve"/>
+      <point x="121" y="1497"/>
+      <point x="56" y="1522"/>
+      <point x="6" y="1566"/>
+      <point x="-26" y="1627"/>
+    </contour>
+  </outline>
+</glyph>

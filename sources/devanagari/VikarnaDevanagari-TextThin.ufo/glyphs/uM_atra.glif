@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uMatra" format="2">
+  <unicode hex="0941"/>
+  <outline>
+    <contour>
+      <point x="-209" y="-48" type="qcurve"/>
+      <point x="-172" y="-77" type="line"/>
+      <point x="-154" y="-53"/>
+      <point x="-109" y="-20"/>
+      <point x="-55" y="-3"/>
+      <point x="-25" y="-3" type="qcurve"/>
+      <point x="17" y="-3"/>
+      <point x="91" y="-36"/>
+      <point x="148" y="-93"/>
+      <point x="180" y="-168"/>
+      <point x="180" y="-210" type="qcurve"/>
+      <point x="180" y="-248"/>
+      <point x="153" y="-315"/>
+      <point x="103" y="-365"/>
+      <point x="37" y="-393"/>
+      <point x="-2" y="-393" type="qcurve"/>
+      <point x="-60" y="-393"/>
+      <point x="-178" y="-356"/>
+      <point x="-285" y="-294"/>
+      <point x="-328" y="-255" type="qcurve"/>
+      <point x="-368" y="-296" type="line"/>
+      <point x="-321" y="-338"/>
+      <point x="-205" y="-405"/>
+      <point x="-77" y="-444"/>
+      <point x="-14" y="-444" type="qcurve"/>
+      <point x="27" y="-444"/>
+      <point x="101" y="-419"/>
+      <point x="163" y="-374"/>
+      <point x="209" y="-312"/>
+      <point x="234" y="-239"/>
+      <point x="234" y="-198" type="qcurve"/>
+      <point x="234" y="-157"/>
+      <point x="209" y="-83"/>
+      <point x="163" y="-22"/>
+      <point x="101" y="23"/>
+      <point x="27" y="48"/>
+      <point x="-13" y="48" type="qcurve"/>
+      <point x="-51" y="48"/>
+      <point x="-124" y="25"/>
+      <point x="-186" y="-18"/>
+    </contour>
+  </outline>
+</glyph>

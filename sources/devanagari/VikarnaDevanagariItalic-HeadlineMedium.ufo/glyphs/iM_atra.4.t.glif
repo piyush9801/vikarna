@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iMatra.4.t" format="2">
+  <advance width="484"/>
+  <outline>
+    <contour>
+      <point x="282" y="1247" type="line"/>
+      <point x="74" y="0" type="line"/>
+      <point x="230" y="0" type="line"/>
+      <point x="438" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="424" y="1213" type="qcurve"/>
+      <point x="450" y="1371" type="line"/>
+      <point x="458" y="1418"/>
+      <point x="500" y="1493"/>
+      <point x="560" y="1552"/>
+      <point x="635" y="1596"/>
+      <point x="717" y="1625"/>
+      <point x="801" y="1640"/>
+      <point x="841" y="1640" type="qcurve"/>
+      <point x="900" y="1640"/>
+      <point x="1012" y="1625"/>
+      <point x="1116" y="1593"/>
+      <point x="1208" y="1541"/>
+      <point x="1282" y="1467"/>
+      <point x="1309" y="1417" type="qcurve"/>
+      <point x="1430" y="1522" type="line"/>
+      <point x="1400" y="1572"/>
+      <point x="1311" y="1648"/>
+      <point x="1202" y="1702"/>
+      <point x="1080" y="1736"/>
+      <point x="955" y="1751"/>
+      <point x="894" y="1751" type="qcurve"/>
+      <point x="843" y="1751"/>
+      <point x="735" y="1734"/>
+      <point x="627" y="1699"/>
+      <point x="526" y="1647"/>
+      <point x="437" y="1579"/>
+      <point x="365" y="1495"/>
+      <point x="316" y="1396"/>
+      <point x="306" y="1338" type="qcurve"/>
+      <point x="280" y="1181" type="line"/>
+      <point x="278" y="1169"/>
+      <point x="285" y="1155"/>
+      <point x="299" y="1146"/>
+      <point x="317" y="1141"/>
+      <point x="326" y="1141" type="qcurve"/>
+      <point x="340" y="1141"/>
+      <point x="372" y="1152"/>
+      <point x="401" y="1172"/>
+      <point x="422" y="1199"/>
+    </contour>
+    <contour>
+      <point x="110" y="1260" type="line"/>
+      <point x="90" y="1140" type="line"/>
+      <point x="594" y="1140" type="line"/>
+      <point x="614" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

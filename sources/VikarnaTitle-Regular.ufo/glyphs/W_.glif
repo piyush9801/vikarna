@@ -1,24 +1,24 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="W" format="2">
-  <advance width="964"/>
+  <advance width="1004"/>
   <unicode hex="0057"/>
-  <anchor x="482" y="720" name="top"/>
-  <anchor x="482" y="0" name="bottom"/>
+  <anchor x="502" y="720" name="top"/>
+  <anchor x="502" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="224" y="0" type="line"/>
-      <point x="304" y="0" type="line"/>
-      <point x="482" y="600" type="line"/>
-      <point x="660" y="0" type="line"/>
-      <point x="740" y="0" type="line"/>
-      <point x="957" y="720" type="line"/>
-      <point x="892" y="720" type="line"/>
-      <point x="718" y="131" type="line"/>
-      <point x="547" y="720" type="line"/>
-      <point x="457" y="720" type="line"/>
-      <point x="283" y="131" type="line"/>
-      <point x="112" y="720" type="line"/>
-      <point x="7" y="720" type="line"/>
+      <point x="244" y="0" type="line"/>
+      <point x="324" y="0" type="line"/>
+      <point x="502" y="600" type="line"/>
+      <point x="680" y="0" type="line"/>
+      <point x="760" y="0" type="line"/>
+      <point x="977" y="720" type="line"/>
+      <point x="912" y="720" type="line"/>
+      <point x="738" y="131" type="line"/>
+      <point x="567" y="720" type="line"/>
+      <point x="477" y="720" type="line"/>
+      <point x="303" y="131" type="line"/>
+      <point x="132" y="720" type="line"/>
+      <point x="27" y="720" type="line"/>
     </contour>
   </outline>
 </glyph>

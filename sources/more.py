@@ -28,15 +28,22 @@ def more(W, T, G, M, k, S, wave, ar, L):
     g(u(0x14B), st, st-10, box(0, 0, V, X), k.arch(0, nw, sx=k.sa), *low(nw-V, V))
     g(u(0x14A), sC, sC-10, box(0, 0, VC, H), k.arch(0, Hw, VC, hC, H+o, sx=k.sa), *low(Hw-VC, VC, M_-80))
     g(u(0x272), op-20, st-10, *low(0, V), box(0, 0, V, X), k.arch(0, nw, sx=k.sa)); g(u(0x19D), op-20, sC, *low(0, k.mv, M_), *raw('N'))
-    g(u(0x253), st, rd, *high(0, V), box(0, k.s0, V, m+40), *k.bL); g(u(0x257), rd, op-16, *high(k.bw-V, V), box(k.bw-V, k.s0, k.bw, m+40), *k.bR)
-    g(u(0x253)+'.round', st, rd, *high(0, V), *k.bo); g(u(0x257)+'.round', rd, op-16, *high(k.ow-V, V), *k.bo)
+    nk = k.nk; dn = k.dn          # where the bowl's inside touches the stem, the stem steps back inside the ink, as in b and d
+    def step(p, x, y, s):
+        q = Path(); P = [c[-1] for c in p.p]
+        for i, c in enumerate(p.p):
+            q.p.append(c); a, b = P[i], P[(i+1) % len(P)]
+            if abs(a[0]-x) < .01 and abs(b[0]-x) < .01 and p.p[(i+1) % len(P)][0] != 'C' and min(a[1], b[1]) < y-44 and max(a[1], b[1]) > y+44: z = 44 if b[1] > a[1] else -44; q.p += [('L', (x, y-z)), ('L', (x+s*nk, y-z)), ('L', (x+s*nk, y+z)), ('L', (x, y+z))]
+        q.x, q.y = q.p[-1][-1]; assert len(q.p) == len(p.p)+4, 'step'; return q
+    g(u(0x253), st, rd, step(high(0, V, m-60)[0], V, m+dn, -1), box(0, k.s0, V, m-50), *k.bL); g(u(0x257), rd, op-16, step(high(k.bw-V, V, m-130)[0], k.bw-V, m-dn, 1), box(k.bw-V, k.s0, k.bw, m-120), *k.bR)
+    g(u(0x253)+'.round', st, rd, graft(high(0, V)[0], k.Oo, 1), k.bo[1]); g(u(0x257)+'.round', rd, op-16, graft(high(k.ow-V, V)[0], k.Oo, 0), k.bo[1])
     g('longs', op, op-34, *shift(flop([k.foot(0, A, vh, hh, *k.hk)], A), 0))
     kw = mix(410, 456, 522, 420, 472, 532); g(u(0x199), st, dg+14, *high(0, vh), box(0, 0, vh, m+40), *k.kay(vh, X, kw, k.u1, k.d1))
     g(u(0x138), st, dg+14, box(0, 0, vh, X), *k.kay(vh, X, kw, k.u1, k.d1))
     rq = mix(112, 120, 136)
     def curl(x, y, v, t, s=1, run=30, rq=rq, up=None):
         """a quarter circle that leaves a stroke level at the top and arrives upright: right for s = 1, left for -1"""
-        q = 0 if s > 0 else 1; a, b = arc(x, y-rq, rq, rq, q), arc(x, y-rq, rq-v, rq-t, q)
+        q = 0 if s > 0 else 1; a, b = arc(x, y-rq, rq, rq, q), roomy([arc(x, y-rq, rq-v, rq-t, q)]*(q+1), q, to=.68)[q]
         return Path().b(a).l(x-(run if up is None else up), y, x-run, y-t).b(rev(b)) if s > 0 else Path(x+run, y-t).l(x+run, y).b(a).b(rev(b))
     cv, ct = mix(20, 66, 104, 26, 74, 106), hc*mix(1, 1, .92)
     for n, b in ((0x181, 'B'), (0x18A, 'D')): g(u(n), op-20, {'B': rC-8, 'D': rC}[b], *raw(b), curl(-16, H, cv, ct, -1))
@@ -82,7 +89,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     for n, b in ((0x2264, 'less'), (0x2265, 'greater')): g(u(n), op+8, op+8, *shift(raw(b), 0, 70), box(0, pc-mix(236, 240, 262)-t/2, pL, pc-mix(236, 240, 262)+t/2))
     ri = mix(150, 152, 164); iv, ih = mix(20, 62, 96), mix(20, 58, 88); g(u(0x221E), op, op, *ring(ri, pc, ri, iv, ih), *ring(3*ri-iv, pc, ri, iv, ih))
     r = mix(212, 222, 240); O, I = el(2*r-r*1.02, r-o, r*1.02, H+2*o-r), el(2*r-r*1.02, r-o, r*1.02-vN, H+2*o-r-hN*.9); a, b = ends(O, I, 1, 2*r-r*1.02, H-r*.98)
-    g(u(0x2202), rd, rd, *ring(r, r-o, r, vN, hN), Path().b(O[0]).b(split(O[1], 0, a)).b(rev(split(I[1], 0, b))).b(rev(I[0])))
+    g(u(0x2202), rd, rd, *ring(r, r-o, r, vN, hN)[1:], graft(Path().b(O[0]).b(split(O[1], 0, a)).b(rev(split(I[1], 0, b))).b(rev(I[0])), el(r, r-o, r), 0))
     dw, de = mix(600, 620, 680), mix(22, 84, 146); y = H-de*H/(dw/2); hl = Path(hC*(dw/2)/H+de, hC).l(dw-hC*(dw/2)/H-de, hC, dw/2, y); hl.hole = True; g(u(0x2206), dg+4, dg+4, Path(0, 0).l(dw, 0, dw/2, H), hl)
     y0, y1 = -110, H+40; pw = mix(590, 610, 660); px = mix(80, 74, 56); g(u(0x220F), op, op, box(0, y1-hC, pw, y1), box(px, y0, px+VC, y1), box(pw-px-VC, y0, pw-px, y1))
     sw, ym = mix(480, 500, 540), (y0+y1)/2; sm, sf = sw*mix(.52, .48, .40), VC*1.25; g(u(0x2211), op, op, Path(0, y0).l(sw, y0, sw, y0+hC, sf, y0+hC, sm+sf, ym, sf, y1-hC, sw, y1-hC, sw, y1, 0, y1, 0, y1-hC, sm, ym, 0, y0+hC))
@@ -98,7 +105,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     aw, af = mix(150, 156, 176), mix(20, 74, 116); ab = Path(0, 300).l(aw, -140, aw+af, -140, af, 300, aw+af, A+30, aw, A+30); g(u(0x27E8), op, op-10, ab); g(u(0x27E9), op-10, op, *flip([ab], aw+af))
     nn = raw('N'); oo = mini('o', .60); x = Nw+mix(64, 58, 40); g(u(0x2116), sC, rd-10, *nn, *shift(oo, x, H-(X+o)*.60), box(x, H-(X+o)*.60-mix(70, 74, 78)-hz, x+wid(oo), H-(X+o)*.60-mix(70, 74, 78)))
     # the litre sign is one ribbon: up at 45 degrees, over the top, down as the stem and out along the foot
-    lv, lu, lt, lw = mix(20, 62, 96, 26, 72, 102), mix(18, 52, 78, 24, 60, 84), mix(18, 50, 72, 24, 58, 78), mix(172, 200, 256, 180, 212, 266); lr = mix(250, 250, 270); cy = A+o-lw*.72; ys = cy-mix(70, 62, 40)
+    lv, lu, lt, lw = mix(20, 62, 88, 26, 72, 94), mix(18, 52, 70, 24, 60, 76), mix(18, 50, 70, 24, 58, 76), mix(172, 200, 274, 180, 212, 284); lr = mix(250, 250, 270); cy = A+o-lw*.72; ys = cy-mix(70, 62, 40)
     O_, I_ = (lambda q: arc(lw/2, cy, lw/2, lw*.72, q)), (lambda q: arc((lv+lw-lu)/2, cy, (lw-lu-lv)/2, lw*.72-lt, q)); turn = lambda r: seg(lw-lr, ys, r, 0, -45); end = turn(lr-lu)[3][0]+mix(92, 94, 108)
     # stem and ribbon are one outline that crosses itself: two pieces laid end to end leave a step of a unit between the drawn weights
     a_, b_, stem = turn(lr-lu)[3], turn(lr)[3], k.foot(0, cy, lv, lt, *k.hk)
@@ -151,7 +158,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     br = mix(118, 126, 146); g(u(0x197), op-26, op-26, box(0, 0, VC, H), bar(VC/2-br*1.1, VC/2+br*1.1, M_)); ib = bar(V/2-br, V/2+br, X/2)
     g(u(0x268), op-26, op-26, box(0, 0, V, X), ib, dot(V/2, k.di, pr)); g(u(0x268)+'.dotless', op-26, op-26, box(0, 0, V, X), ib)
     ob = mix(64, 62, 52); g(u(0x244), op-26, op-26, *raw('U'), bar(-ob, k.Hw+ob, M_)); g(u(0x289), op-26, op-26, *raw('u'), bar(-ob, k.uw+ob, X/2+20))
-    g(u(0x189), op-14, rC, *raw('Eth')); tail_ = lambda x: shift([k.foot(x, A-DE, V, hh, *k.hj)], 0, DE); g(u(0x256), rd, op-16, *tail_(k.bw-V), *k.bR); g(u(0x256)+'.round', rd, op-16, *tail_(k.ow-V), *k.bo)
+    g(u(0x189), op-14, rC, *raw('Eth')); tail_ = lambda x: shift([k.foot(x, A-DE, V, hh, *k.hj)], 0, DE); g(u(0x256), rd, op-16, step(tail_(k.bw-V)[0], k.bw-V, m-dn, 1), *k.bR); g(u(0x256)+'.round', rd, op-16, step(tail_(k.ow-V)[0], k.ow-V, m-dn, 1), *k.bo)
     g(u(0x196), sC, op-10, k.foot(0, H, VC, hC, *[q*mix(1.06, 1.08, 1.12) for q in k.hk])); g(u(0x269), st, op-10, k.foot(0, X, vh, hh, *k.hk))
     def gamma(w, top, f, e, r, y, v, ht):
         """two strokes that cross and close in half a circle"""
@@ -162,7 +169,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     def vhook(w, v, ht, top, q, s):
         """u without its stem; the right side turns in at the top on a quarter circle"""
         r = w/2; O, I = el(r, r-o, r), inn(r, r-o, r-v, r-ht, s); y = top+o-q
-        return Path(0, top).b(O[2]).b(O[3]).l(w, y, w-v, y).b(rev(I[3])).b(rev(I[2])).l(v, top), curl(w-q, top+o, v, ht, run=mix(26, 20, 4), rq=q)
+        return Path(0, top).b(O[2]).b(O[3]).l(w, y, w-v, y).b(rev(I[3])).b(rev(I[2])).l(v, top), curl(w-q, top+o, v, ht, run=mix(26, 20, 26), rq=q)
     g(u(0x28B), st-10, st-10, *vhook(k.uw, V, h, X, mix(120, 128, 160)+(30 if k.HV else 0), ln*.6)); g(u(0x1B2), sC-4, sC-4, *vhook(k.Hw, VC, hC, H, mix(150, 160, 196)+(30 if k.HV else 0), lc*.6))
     g(u(0x294), op-6, op-2, k.ques[0], box(-vN/2, 0, vN/2, k.yq-k.rq+hN)); g(u(0x191), op-20, op-14, *low(0, VC, M_), *raw('F'))
     iq = mix(118, 124, 144); hook = (iq, mix(170, 184, 224), iq-mix(20, 62, 104)); mid = (A+DE)/2
@@ -187,7 +194,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
 
     # ---- Vietnamese and Yoruba marks, joined at 0, 0
     up0 = lambda ps: shift(ps, 0, -bounds(ps)[1]); Ta = mix(20, 58, 94)
-    hr, hv_, ht = mix(60, 70, 88), mix(19, 45, 62), mix(19, 40, 50); O, I = el(0, 0, hr), el(0, 0, hr-hv_, hr-ht); a, b = ends(O, I, 1, 0, 0, 1)
+    hr, hv_, ht = mix(60, 70, 88), mix(19, 45, 56), mix(19, 40, 45); O, I = el(0, 0, hr), el(0, 0, hr-hv_, hr-ht); a, b = ends(O, I, 1, 0, 0, 1)
     M['uni0309'] = up0([Path(-hv_/2, -hr).b(O[3]).b(O[0]).b(split(O[1], 0, a)).b(rev(split(I[1], 0, b))).b(rev(I[0])).b(rev(I[3])).l(-hv_/2, -hr+ht), box(-hv_/2, -hr-mix(34, 30, 20), hv_/2, -hr+ht)])
     M['uni0323'] = [dot(0, -mix(64, 60, 46)-pd*.94, pr*.94)]; vl = mix(150, 140, 130); M['uni0329'] = [box(-Ta/2*.94, -mix(50, 44, 34)-vl, Ta/2*.94, -mix(50, 44, 34))]
     hr = mix(98, 104, 118); tx, ty = Ta*mix(.94, .94, .66), Ta*mix(.80, .80, .60); a, b = arc(0, hr, hr, hr, 3), arc(0, hr, hr-tx, hr-ty, 3); M['uni031B'], M['horn.u'] = [[Path(-e+t, 0).b(a).b(rev(b)).l(-e-t, ty)] for e, t in ((mix(54, 86, 92), mix(9, 0, 0)), (mix(10, 40, 70), 0))]          # on the o the end leans with the ring, or in Thin it would show through on the inside

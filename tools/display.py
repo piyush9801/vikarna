@@ -1,12 +1,13 @@
 """python tools/display.py : the last step of the build.
-1. The fixed text fonts: steps of one unit in the middle of an edge are taken out, and letters whose parts lie over each other are marked as such.
+1. The fixed text fonts: their outlines are cut again from the variable font, joined on the exact drawing (crisp.py), and get their screen hints after that.
 2. The headline cut as its own family, Vikarna Title: eighteen fixed fonts and two variable ones, for apps that cannot choose an optical size by themselves.
 3. Web fonts of everything that changed."""
-import os, glob, math, pathops, yaml; from array import array; from multiprocessing import Pool
+import os, sys, glob, math, subprocess, tempfile, pathops, yaml; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/devanagari']; import crisp; from build import doubled; from array import array; from multiprocessing import Pool
 from fontTools import subset
-from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont; from fontTools.ttLib.removeOverlaps import removeOverlaps
+from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.ttLib.tables import _g_l_y_f as G
-SRC = {'': 'fonts/variable/Vikarna[opsz,wght].ttf', 'Italic': 'fonts/variable/Vikarna-Italic[opsz,wght].ttf'}; OUT = os.environ.get('DISPLAY_DIR', 'fonts/display'); WEB = 'fonts/webfonts'; FAM = os.environ.get('DISPLAY_NAME', 'Vikarna Title'); PSN = FAM.replace(' ', '')          # the only place the family name is written
+SRC = {'': 'fonts/.parts/Vikarna[opsz,wght].ttf', 'Italic': 'fonts/.parts/Vikarna-Italic[opsz,wght].ttf'}          # the Latin on its own, kept by tools/devanagari/build.py
+OUT = os.environ.get('DISPLAY_DIR', 'fonts/display'); WEB = 'fonts/webfonts'; FAM = os.environ.get('DISPLAY_NAME', 'Vikarna Title'); PSN = FAM.replace(' ', '')          # the only place the family name is written
 W = dict(Thin=100, ExtraLight=200, Light=300, Regular=400, Medium=500, SemiBold=600, Bold=700, ExtraBold=800, Black=900)
 
 def bake(f):          # the round b d p q become the letters themselves, not a swap made by a feature: copied text stays whole and apps that ignore the feature still draw them
@@ -24,60 +25,11 @@ def bake(f):          # the round b d p q become the letters themselves, not a s
             if l: l.FeatureIndex = [new[i] for i in l.FeatureIndex if i in new]; l.FeatureCount = len(l.FeatureIndex)
     assert len(sw) == 9, sw
 
-def single(c, P, F):          # drops a point only where that cannot move the curve: two corner points in one place, or a curve that has shrunk to nothing
-    i = 0
-    while len(c) > 2 and i < len(c):
-        p, n = c[i-1], c[(i+1) % len(c)]; on = lambda j: F[j] & 1
-        if P[c[i]] == P[p] and on(p) and (on(c[i]) or P[n] == P[p] and on(n)): c.pop(i); i = max(i-1, 0)
-        else: i += 1
-    return c
-
-def level(f):          # merging parts on whole units can leave a step of one unit in the middle of an edge: its two points become one place. No point is taken out, screen hints count them
-    g = f['glyf']; done = 0
+def clean(f):          # no part lies over another any more: the mark that says so goes
     for n in f.getGlyphOrder():
-        q = g[n]
-        if q.isComposite() or q.numberOfContours < 1: continue
-        P, F, a, hit = q.coordinates, q.flags, 0, False
-        for e in q.endPtsOfContours:
-            m = e-a+1; at = lambda j: a+(j-a) % m
-            for i in range(a, e+1):
-                j, h, k = at(i+1), at(i-1), at(i+2)
-                if m < 5 or not (F[i] & 1 and F[j] & 1) or not 0 < math.dist(P[i], P[j]) <= 2.3: continue
-                d, u, v = (P[j][0]-P[i][0], P[j][1]-P[i][1]), (P[i][0]-P[h][0], P[i][1]-P[h][1]), (P[k][0]-P[j][0], P[k][1]-P[j][1]); lu, lv = math.hypot(*u), math.hypot(*v)
-                if min(lu, lv) < 2 or abs(u[0]*v[1]-u[1]*v[0]) > .12*lu*lv or u[0]*v[0]+u[1]*v[1] < 0 or abs(u[0]*d[1]-u[1]*d[0]) < .4*lu: continue
-                if lv >= lu: P[j] = P[i]          # the longer edge gives way
-                else: P[i] = P[j]
-                hit = True; done += 1
-            a = e+1
-        if hit: q.recalcBounds(g)
-    return done
-
-def rooted(q, g):          # a round outline of handles only is allowed, but old programs stumble on it: it gets one real point, between two handles where that is a whole unit
-    P, F, ends, a, new = list(q.coordinates), list(q.flags), [], 0, ([], [])
-    for e in q.endPtsOfContours:
-        c = list(range(a, e+1)); a = e+1; p, f = [P[i] for i in c], [F[i] for i in c]
-        if p and not any(z & 1 for z in f):
-            m = len(p); mid = lambda i: (p[i-1][0]+p[i][0], p[i-1][1]+p[i][1]); i = next((i for i in range(m) if mid(i)[0] % 2 == mid(i)[1] % 2 == 0), 0); x, y = mid(i)
-            p, f = [(round(x/2), round(y/2))]+p[i:]+p[:i], [1]+f[i:]+f[:i]
-        new[0].extend(p); new[1].extend(f); ends.append(len(new[0])-1)
-    if len(new[0]) > len(P): q.coordinates = G.GlyphCoordinates(new[0]); q.flags = array('B', new[1]); q.endPtsOfContours = ends; q.recalcBounds(g)
-
-def join(f, names=None):          # joins overlapping parts, drops contours that have shrunk to a point, and takes the "parts overlap" mark off
-    removeOverlaps(f, names); level(f); g = f['glyf']
-    for n in f.getGlyphOrder():
-        q = g[n]
-        if q.isComposite():
-            for c in q.components: c.flags &= ~G.OVERLAP_COMPOUND
-        elif q.numberOfContours > 0:
-            a = 0; keep = []; P = list(q.coordinates); area = lambda c: abs(sum(P[c[i-1]][0]*P[c[i]][1]-P[c[i]][0]*P[c[i-1]][1] for i in range(len(c))))
-            for e in q.endPtsOfContours: c = single(single(list(range(a, e+1)), P, q.flags), P, q.flags); a = e+1; keep += [c]*(len(c) > 2 and area(c) > 60)          # no point twice, no contour without an inside
-            ix = [i for c in keep for i in c]
-            if len(ix) < len(P):
-                q.coordinates = G.GlyphCoordinates([P[i] for i in ix]); q.flags = array('B', [q.flags[i] for i in ix]); ends = []; t = -1
-                for c in keep: t += len(c); ends.append(t)
-                q.endPtsOfContours = ends; q.numberOfContours = len(ends); q.recalcBounds(g)
-            rooted(q, g)
-            if len(q.flags): q.flags[0] &= ~G.flagOverlapSimple
+        q = f['glyf'][n]
+        if q.isComposite(): q.components[0].flags &= ~G.OVERLAP_COMPOUND
+        elif q.numberOfContours > 0: q.flags[0] &= ~G.flagOverlapSimple
 
 def reach(f):          # leaves out glyphs that no character and no feature can call
     o = subset.Options(); o.layout_features = ['*']; o.name_IDs = ['*']; o.name_languages = ['*']; o.name_legacy = True; o.glyph_names = o.notdef_outline = o.notdef_glyph = o.recommended_glyphs = o.hinting = True; o.passthrough_tables = True; o.recalc_timestamp = False; o.prune_unicode_ranges = o.prune_codepage_ranges = False
@@ -94,11 +46,22 @@ def overlapping(f):          # the glyphs whose parts lie over each other
 
 def mark(f, hit):          # and says so in the file, as the format asks. Outlines and screen hints are not touched
     for n in f.getGlyphOrder():
+        if 'Deva' in n: continue          # Hindi letters say so already
         q = f['glyf'][n]
         if q.isComposite(): q.components[0].flags = q.components[0].flags & ~G.OVERLAP_COMPOUND | (G.OVERLAP_COMPOUND if n in hit else 0)
         elif q.numberOfContours > 0: q.flags[0] = q.flags[0] & ~G.flagOverlapSimple | (G.flagOverlapSimple if n in hit else 0)
 
-def text(p): f = TTFont(p); level(f); mark(f, overlapping(f)); f.save(p); web(f, os.path.basename(p)[:-4])
+def text(p):
+    s = os.path.basename(p)[len('Vikarna-'):-4]; it = 'Italic' if s.endswith('Italic') else ''; f = TTFont(p); vf = TTFont(SRC[it]); crisp.recut(f, vf, {'opsz': 14, 'wght': W[s.replace('Italic', '') or 'Regular']})
+    for t in ('fpgm', 'prep', 'cvt '):
+        if t in f: del f[t]          # the old screen hints belong to the old points
+    for n in f.getGlyphOrder():
+        q = f['glyf'][n]
+        if hasattr(q, 'program'): q.program.fromBytecode(b'')
+        if q.isComposite(): q.components[0].flags &= ~G.OVERLAP_COMPOUND
+        elif q.numberOfContours > 0: q.flags[0] &= ~G.flagOverlapSimple
+    with tempfile.TemporaryDirectory() as d:
+        a = f'{d}/a.ttf'; b = f'{d}/b.ttf'; doubled(f).save(a); subprocess.run(['gftools-autohint', '-o', b, a], check=True, stdout=subprocess.DEVNULL); f = TTFont(b); f.save(p); web(f, os.path.basename(p)[:-4])
 
 def named(f, s, it, fixed):
     n = f['name']; ver = n.getDebugName(5); rib = not fixed or s in ('Regular', 'Bold'); sty = (s+(' '+it if it else '')).replace('Regular Italic', 'Italic')
@@ -113,7 +76,7 @@ def named(f, s, it, fixed):
 
 def one(a):
     s, it = a
-    f = instantiateVariableFont(TTFont(SRC[it]), {'opsz': 48, 'wght': W[s]}, inplace=True); bake(f); join(f); reach(f)
+    f = instantiateVariableFont(TTFont(SRC[it]), {'opsz': 48, 'wght': W[s]}, inplace=True); crisp.recut(f, TTFont(SRC[it]), {'opsz': 48, 'wght': W[s]}); bake(f); clean(f); reach(f)
     if 'STAT' in f: del f['STAT']
     ps = named(f, s, it, True); o = f['OS/2']; o.usWeightClass = W[s]; bold = s == 'Bold'; o.fsSelection = (o.fsSelection & ~0b1100001) | (0x20 if bold else 0) | (1 if it else 0) | (0x40 if not bold and not it else 0); f['head'].macStyle = (1 if bold else 0) | (2 if it else 0)
     o.recalcAvgCharWidth(f); f.save(f'{OUT}/{ps}.ttf'); web(f, ps)
@@ -135,6 +98,6 @@ def variable():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    with Pool(6) as p: p.map(one, [(s, it) for s in W for it in ('', 'Italic')]); p.map(text, sorted(glob.glob('fonts/ttf/Vikarna-*.ttf')))
+    with Pool(int(os.environ.get('JOBS', 6))) as p: p.map(one, [(s, it) for s in W for it in ('', 'Italic')]); p.map(text, sorted(glob.glob('fonts/ttf/Vikarna-*.ttf')))
     variable()
-    with Pool(4) as p: print('glyphs with overlapping parts, variable fonts:', p.map(laps, sorted(glob.glob('fonts/variable/*.ttf'))))
+    with Pool(int(os.environ.get('JOBS', 4))) as p: print('glyphs with overlapping parts, variable fonts:', p.map(laps, sorted(glob.glob('fonts/variable/*.ttf'))))

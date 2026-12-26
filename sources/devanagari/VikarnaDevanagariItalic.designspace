@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="opsz" name="Optical Size" minimum="14" maximum="48" default="14">
+      <map input="14" output="14"/>
+      <map input="20" output="16"/>
+      <map input="32" output="32"/>
+      <map input="48" output="48"/>
+    </axis>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <map input="100" output="20"/>
+      <map input="200" output="33"/>
+      <map input="300" output="50"/>
+      <map input="400" output="70"/>
+      <map input="500" output="80"/>
+      <map input="600" output="91"/>
+      <map input="700" output="104"/>
+      <map input="800" output="137"/>
+      <map input="900" output="170"/>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="VikarnaDevanagariItalic-TextThin.ufo" name="VikarnaDevanagariItalic-TextThin" familyname="Vikarna DevanagariItalic" stylename="Text Thin">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="20"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextExtraLight.ufo" name="VikarnaDevanagariItalic-TextExtraLight" familyname="Vikarna DevanagariItalic" stylename="Text ExtraLight">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="33"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextLight.ufo" name="VikarnaDevanagariItalic-TextLight" familyname="Vikarna DevanagariItalic" stylename="Text Light">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="50"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextRegular.ufo" name="VikarnaDevanagariItalic-TextRegular" familyname="Vikarna DevanagariItalic" stylename="Text Regular">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="70"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextMedium.ufo" name="VikarnaDevanagariItalic-TextMedium" familyname="Vikarna DevanagariItalic" stylename="Text Medium">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="80"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextSemiBold.ufo" name="VikarnaDevanagariItalic-TextSemiBold" familyname="Vikarna DevanagariItalic" stylename="Text SemiBold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="91"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextBold.ufo" name="VikarnaDevanagariItalic-TextBold" familyname="Vikarna DevanagariItalic" stylename="Text Bold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextExtraBold.ufo" name="VikarnaDevanagariItalic-TextExtraBold" familyname="Vikarna DevanagariItalic" stylename="Text ExtraBold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="137"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-TextBlack.ufo" name="VikarnaDevanagariItalic-TextBlack" familyname="Vikarna DevanagariItalic" stylename="Text Black">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="170"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineThin.ufo" name="VikarnaDevanagariItalic-HeadlineThin" familyname="Vikarna DevanagariItalic" stylename="Headline Thin">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="20"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineExtraLight.ufo" name="VikarnaDevanagariItalic-HeadlineExtraLight" familyname="Vikarna DevanagariItalic" stylename="Headline ExtraLight">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="33"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineLight.ufo" name="VikarnaDevanagariItalic-HeadlineLight" familyname="Vikarna DevanagariItalic" stylename="Headline Light">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="50"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineRegular.ufo" name="VikarnaDevanagariItalic-HeadlineRegular" familyname="Vikarna DevanagariItalic" stylename="Headline Regular">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="70"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineMedium.ufo" name="VikarnaDevanagariItalic-HeadlineMedium" familyname="Vikarna DevanagariItalic" stylename="Headline Medium">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="80"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineSemiBold.ufo" name="VikarnaDevanagariItalic-HeadlineSemiBold" familyname="Vikarna DevanagariItalic" stylename="Headline SemiBold">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="91"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineBold.ufo" name="VikarnaDevanagariItalic-HeadlineBold" familyname="Vikarna DevanagariItalic" stylename="Headline Bold">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineExtraBold.ufo" name="VikarnaDevanagariItalic-HeadlineExtraBold" familyname="Vikarna DevanagariItalic" stylename="Headline ExtraBold">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="137"/>
+      </location>
+    </source>
+    <source filename="VikarnaDevanagariItalic-HeadlineBlack.ufo" name="VikarnaDevanagariItalic-HeadlineBlack" familyname="Vikarna DevanagariItalic" stylename="Headline Black">
+      <location>
+        <dimension name="Optical Size" xvalue="48"/>
+        <dimension name="Weight" xvalue="170"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Thin">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="20"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="ExtraLight">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="33"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Light">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="50"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Regular">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="70"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Medium">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="80"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="SemiBold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="91"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Bold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="104"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="ExtraBold">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="137"/>
+      </location>
+    </instance>
+    <instance familyname="Vikarna DevanagariItalic" stylename="Black">
+      <location>
+        <dimension name="Optical Size" xvalue="14"/>
+        <dimension name="Weight" xvalue="170"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

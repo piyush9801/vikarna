@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ta.j.h" format="2">
+  <advance width="764"/>
+  <outline>
+    <contour>
+      <point x="374" y="9" type="qcurve"/>
+      <point x="466" y="87" type="line"/>
+      <point x="420" y="97"/>
+      <point x="337" y="134"/>
+      <point x="266" y="189"/>
+      <point x="214" y="259"/>
+      <point x="185" y="343"/>
+      <point x="185" y="391" type="qcurve"/>
+      <point x="185" y="446"/>
+      <point x="217" y="540"/>
+      <point x="277" y="619"/>
+      <point x="356" y="679"/>
+      <point x="449" y="721"/>
+      <point x="551" y="742"/>
+      <point x="602" y="742" type="qcurve"/>
+      <point x="622" y="742"/>
+      <point x="650" y="730"/>
+      <point x="672" y="709"/>
+      <point x="689" y="683"/>
+      <point x="698" y="668" type="qcurve"/>
+      <point x="788" y="746" type="line"/>
+      <point x="763" y="784"/>
+      <point x="692" y="828"/>
+      <point x="642" y="828" type="qcurve"/>
+      <point x="575" y="828"/>
+      <point x="439" y="796"/>
+      <point x="313" y="735"/>
+      <point x="205" y="650"/>
+      <point x="124" y="543"/>
+      <point x="78" y="419"/>
+      <point x="78" y="349" type="qcurve"/>
+      <point x="78" y="297"/>
+      <point x="108" y="205"/>
+      <point x="162" y="127"/>
+      <point x="236" y="65"/>
+      <point x="325" y="21"/>
+    </contour>
+    <contour>
+      <point x="110" y="1260" type="line"/>
+      <point x="97" y="1180" type="line"/>
+      <point x="880" y="1180" type="line"/>
+      <point x="893" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

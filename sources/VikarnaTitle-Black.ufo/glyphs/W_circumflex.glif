@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Wcircumflex" format="2">
-  <advance width="1070"/>
+  <advance width="1134"/>
   <unicode hex="0174"/>
-  <anchor x="535" y="0" name="bottom"/>
-  <anchor x="535" y="986" name="top"/>
+  <anchor x="567" y="0" name="bottom"/>
+  <anchor x="567" y="986" name="top"/>
   <outline>
     <component base="W"/>
-    <component base="uni0302" xOffset="757" yOffset="180"/>
+    <component base="uni0302" xOffset="789" yOffset="180"/>
   </outline>
 </glyph>

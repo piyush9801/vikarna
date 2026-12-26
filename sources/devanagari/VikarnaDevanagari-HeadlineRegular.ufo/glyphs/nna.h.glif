@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="nna.h" format="2">
+  <advance width="862"/>
+  <outline>
+    <contour>
+      <point x="267" y="1247" type="line"/>
+      <point x="135" y="1247" type="line"/>
+      <point x="135" y="638" type="line"/>
+      <point x="135" y="587"/>
+      <point x="168" y="497"/>
+      <point x="226" y="423"/>
+      <point x="305" y="370"/>
+      <point x="397" y="341"/>
+      <point x="447" y="341" type="qcurve"/>
+      <point x="501" y="341"/>
+      <point x="600" y="373"/>
+      <point x="683" y="432"/>
+      <point x="745" y="513"/>
+      <point x="779" y="611"/>
+      <point x="779" y="666" type="qcurve"/>
+      <point x="779" y="1247" type="line"/>
+      <point x="647" y="1247" type="line"/>
+      <point x="647" y="598" type="line"/>
+      <point x="647" y="566"/>
+      <point x="630" y="512"/>
+      <point x="597" y="472"/>
+      <point x="547" y="450"/>
+      <point x="513" y="450" type="qcurve"/>
+      <point x="474" y="450"/>
+      <point x="401" y="479"/>
+      <point x="339" y="529"/>
+      <point x="293" y="594"/>
+      <point x="267" y="668"/>
+      <point x="267" y="707" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1260" type="line"/>
+      <point x="-10" y="1157" type="line"/>
+      <point x="872" y="1157" type="line"/>
+      <point x="872" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

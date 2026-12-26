@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="R" format="2">
-  <advance width="604"/>
+  <advance width="613"/>
   <unicode hex="0052"/>
   <anchor x="381" y="720" name="top"/>
   <anchor x="291" y="0" name="bottom"/>
@@ -8,8 +8,11 @@
     <contour>
       <point x="37" y="0" type="line"/>
       <point x="57" y="0" type="line"/>
+      <point x="111" y="324" type="line"/>
+      <point x="174" y="700" type="line"/>
       <point x="177" y="720" type="line"/>
       <point x="157" y="720" type="line"/>
+      <point x="88" y="304" type="line"/>
     </contour>
     <contour>
       <point x="88" y="304" type="line"/>

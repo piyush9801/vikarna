@@ -8,3 +8,4 @@ export SOURCE_DATE_EPOCH=1797984000          # a fixed date inside the fonts, so
 rm -rf fonts
 (cd sources && gftools builder config.yaml && rm -rf instance_ufos build.ninja .ninja_log)
 DISPLAY_DIR=fonts/ttf python tools/display.py
+python tools/devanagari/build.py          # Hindi for Vikarna Title and all fixed fonts, then the web fonts

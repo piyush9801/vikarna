@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iMatra.22.t" format="2">
+  <advance width="608"/>
+  <outline>
+    <contour>
+      <point x="147" y="1331" type="line"/>
+      <point x="147" y="0" type="line"/>
+      <point x="463" y="0" type="line"/>
+      <point x="463" y="1331" type="line"/>
+    </contour>
+    <contour>
+      <point x="423" y="1289" type="qcurve"/>
+      <point x="423" y="1446" type="line"/>
+      <point x="423" y="1488"/>
+      <point x="456" y="1556"/>
+      <point x="512" y="1610"/>
+      <point x="586" y="1650"/>
+      <point x="668" y="1679"/>
+      <point x="752" y="1696"/>
+      <point x="831" y="1704"/>
+      <point x="864" y="1704" type="qcurve"/>
+      <point x="934" y="1704"/>
+      <point x="1074" y="1692"/>
+      <point x="1209" y="1662"/>
+      <point x="1336" y="1611"/>
+      <point x="1449" y="1533"/>
+      <point x="1497" y="1479" type="qcurve"/>
+      <point x="1650" y="1631" type="line"/>
+      <point x="1594" y="1685"/>
+      <point x="1453" y="1765"/>
+      <point x="1294" y="1820"/>
+      <point x="1127" y="1853"/>
+      <point x="963" y="1868"/>
+      <point x="888" y="1868" type="qcurve"/>
+      <point x="833" y="1868"/>
+      <point x="704" y="1852"/>
+      <point x="569" y="1818"/>
+      <point x="439" y="1766"/>
+      <point x="325" y="1695"/>
+      <point x="237" y="1603"/>
+      <point x="186" y="1490"/>
+      <point x="186" y="1422" type="qcurve"/>
+      <point x="186" y="1265" type="line"/>
+      <point x="186" y="1247"/>
+      <point x="208" y="1220"/>
+      <point x="242" y="1203"/>
+      <point x="278" y="1195"/>
+      <point x="292" y="1195" type="qcurve"/>
+      <point x="311" y="1195"/>
+      <point x="356" y="1208"/>
+      <point x="397" y="1232"/>
+      <point x="423" y="1267"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1344" type="line"/>
+      <point x="-10" y="1129" type="line"/>
+      <point x="618" y="1129" type="line"/>
+      <point x="618" y="1344" type="line"/>
+    </contour>
+  </outline>
+</glyph>
