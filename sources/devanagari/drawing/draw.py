@@ -1,14 +1,13 @@
 """Draws the 36 Devanagari masters: draw.py [OUT], and with ITAL=1 the italic ones. Without OUT they go to sources/devanagari, over the ones that are there.
 Nine weights, each in a reading cut (size 14) and a headline cut (size 48). Every named weight is a drawing of its own; only what lies between is worked out by the font.
 All drawings are made at once, because each glyph needs the same points in all of them"""
-import sys, os, re, math, json, shutil, numpy as np; from array import array; from multiprocessing import Pool; from collections import defaultdict
-import space; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
-import ufoLib2; from fontTools.cu2qu import curves_to_quadratic; from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
-from fontTools.pens.pointPen import ReverseContourPointPen; from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
+import sys, os, re, math, json, shutil, numpy as np; from multiprocessing import Pool; from collections import defaultdict
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.normpath(HERE+'/../../../tools/devanagari'))
+import space, grid; from grid import seat, kept, bend; from tidy import best; from whole import plain; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
+import ufoLib2; from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 C = [(T, w) for T in (1, 0) for w in range(100, 1000, 100)]; HOME = C.index((1, 400)); SIZE = {1: 14, 0: 48}
 BEND = {'opsz': {14: 14, 20: 16, 32: 32, 48: 48}, 'wght': {100: 20, 200: 33, 300: 50, 400: 70, 500: 80, 600: 91, 700: 104, 800: 137, 900: 170}}          # how the axes run, the same as in the Latin (sources/Vikarna.designspace), so that both can live in one font
 NEAR = [sorted((j for j in range(18) if j != i), key=lambda j: abs(C[i][1]-C[j][1])+350*(C[i][0] != C[j][0])) for i in range(18)]
-R = lambda v: math.floor(round(v, 3)+.5); R_ = lambda v: math.floor(v+.5)
 NAMES = {100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black'}
 K = 2          # the outlines stand on a grid twice as fine as they were planned on: 2000 units instead of 1000
 def first(c): return compose(*c)
@@ -45,60 +44,15 @@ def pieces(n, Gs):
                 if (p.area() > 0) != up: xs = [s[1][0] for s in p.p]; z[i] = Path(*[v for s in p.p for v in (min(xs)+max(xs)-s[1][0], s[1][1])])
         out.append(match(z, NEAR)[0])
     return out
-def bend(a, p, b):
-    """by how many degrees the outline turns at p"""
-    ux, uy, vx, vy = p[0]-a[0], p[1]-a[1], b[0]-p[0], b[1]-p[1]; return abs(math.degrees(math.atan2(ux*vy-uy*vx, ux*vx+uy*vy))) if (ux or uy) and (vx or vy) else 0
-MODEL = []
-def model():
-    """how a font stores the 18 drawings: each as whole numbers on top of a share of the drawings stored before it. The shares are given twice: as they are, and as a font file gives them back, whose places on the axes are rounded"""
-    if not MODEL:
-        from fontTools.varLib.models import VariationModel, normalizeLocation; from fontTools.misc.fixedTools import floatToFixedToFloat; ax = {t: tuple(BEND[t][v] for v in (lo, d, hi)) for t, lo, d, hi in (('opsz', 14, 14, 48), ('wght', 100, 400, 900))}
-        at = [normalizeLocation({'opsz': BEND['opsz'][SIZE[T]], 'wght': BEND['wght'][w]}, ax) for T, w in C]; m, n = (VariationModel([{t: f(v) for t, v in q.items()} for q in at], ['opsz', 'wght']) for f in (float, lambda v: floatToFixedToFloat(v, 14))); assert m.reverseMapping == n.reverseMapping
-        MODEL.append([(m.reverseMapping[i], w, v) for i, (w, v) in enumerate(zip(m.deltaWeights, n.deltaWeights))])
-    return MODEL[0]
-def seat(raw, on):
-    """the points of one piece on the fine grid, in all weights. Where the curve runs on through a joint, the joint and its handles take the whole numbers that keep it running on: rounding each point by itself leaves small flats and corners.
-    The grid of a weight is shifted by the share it takes from others, so the places are looked for on that grid"""
-    n = len(on); out = {}; D = []; F_ = [[(x*K, y*K) for x, y in q] for q in raw]; same = [[any(on[k] and on[j % n] and abs(f[k][a]-f[j % n][a]) < .01 for f in F_ for j in (k-1, k+1)) for a in (0, 1)] for k in range(n)]          # an upright stays upright, a level edge level
-    for m, W, _ in model():
-        f = F_[m]; o = [(sum(D[j][k][0]*w for j, w in W.items()), sum(D[j][k][1]*w for j, w in W.items())) for k in range(n)]; q = [(u+R(x-u), v+R(y-v)) for (x, y), (u, v) in zip(f, o)]
-        J = [i for i in range(n) if on[i] and not (on[i-1] and on[(i+1) % n]) and bend(f[i-1], f[i], f[(i+1) % n]) < 1.5]; is_ = set(J)
-        for turn in range(4):
-            bad = [i for i in J if bend(q[i-1], q[i], q[(i+1) % n]) > .25]
-            if not bad: break
-            for k in dict.fromkeys(k % n for i in bad for k in (i, i-1, i+1)):
-                near = [i for i in ((k-1) % n, k, (k+1) % n) if i in is_]; x, y = q[k]; best = None
-                for dx in (0,) if same[k][0] else (-1, 0, 1):
-                    for dy in (0,) if same[k][1] else (-1, 0, 1):
-                        c = (x+dx, y+dy); d = math.dist(c, f[k])
-                        if d > 1.3: continue
-                        q[k] = c; v = sum(bend(q[i-1], q[i], q[(i+1) % n])**2 for i in near)+.35*d*d
-                        if best is None or v < best[0]: best = v, c
-                q[k] = best[1] if best else (x, y)
-        out[m] = q; D.append([(round(x-u), round(y-v)) for (x, y), (u, v) in zip(q, o)])
-    return kept(out)
-def kept(q):
-    """the points as a font file keeps them and gives them back, so that a master holds what the finished font draws, to the unit"""
-    D, out = [], {}
-    for m, W, V in model():
-        d = np.array([[R_(v) for v in p] for p in q[m]], float)
-        for j, w in W.items(): d -= D[j]*w          # one share after the other, as the font tools do it: many places lie exactly between two units, and the order decides them
-        D.append(np.round(d)); z = 0*d
-        for j, w in V.items(): z += D[j]*w
-        out[m] = [(int(x), int(y)) for x, y in np.round(z+D[-1])]
-    return [out[m] for m in range(len(q))]
-def contour(z):
-    """one piece as points for a TrueType outline, the same number in every weight: [(points, on or off), ...]"""
-    up = max(z, key=lambda p: abs(p.area())); turn = (up.area() > 0) != up.hole; z = [p.back() if turn else p for p in z]                 # TrueType wants the outside to run right
-    pts = [[(p.p[0][1])] for p in z]; on = [1]
-    for k in range(1, len(z[0].p)):
-        kind = {str(p.p[k][0]) for p in z}; assert len(kind) == 1, kind
-        if kind == {'L'}: [q.append(p.p[k][1]) for q, p in zip(pts, z)]; on.append(1); continue
-        cs = curves_to_quadratic([(p.p[k-1][-1], *p.p[k][1:]) for p in z], [.25]*18); cs = [[c[0]]*2+[c[-1]]*(len(c)-2) if math.dist(c[0], c[-1]) < 4 else c for c in cs]             # a piece of under four units is a straight step: rounding its handles would ripple the edge
-        [q.extend(c[1:]) for q, c in zip(pts, cs)]; on += [0]*(len(cs[0])-2)+[1]
-    raw = pts; pts = [[(R(x), R(y)) for x, y in q] for q in pts]
-    if all(q[0] == q[-1] for q in pts) and on[-1]: pts = [q[:-1] for q in pts]; raw = [q[:-1] for q in raw]; on = on[:-1]
-    return pts, on, seat(raw, on)
+grid.model({t: tuple(BEND[t][v] for v in q) for t, q in (('opsz', (14, 14, 48)), ('wght', (100, 400, 900)))}, [{'opsz': BEND['opsz'][SIZE[T]], 'wght': BEND['wght'][w]} for T, w in C])
+def contour(hole, Z, dx):
+    """one piece as points, the same number in every weight: [(kind of each point), (their places in each weight)]. The outside runs left, a hole runs right, as in every drawing with cubic curves"""
+    a = max((sum(float(np.dot(c[:-1, 0], c[1:, 1])-np.dot(c[1:, 0], c[:-1, 1])) for _, c in S) for S in Z), key=abs)
+    if (a > 0) == hole: Z = [[(l, c[::-1]) for l, c in reversed(S)] for S in Z]
+    kind = []; n = len(Z[0]); raw = [[] for _ in Z]
+    for k in range(n): kind += [('line' if Z[0][k-1][0] else 'curve')]+([] if Z[0][k][0] else [None, None])
+    for q, S, d in zip(raw, Z, dx): [q.extend((float(x+d)*K, float(y)*K) for x, y in (c[:1] if l else c[:3])) for l, c in S]
+    return kind, seat(raw, [int(t is not None) for t in kind])
 def leaned(p, still=()):
     """the italic: every row moves by the same amount in every letter, so the headline, the joins, the spacing and the kerning stay as they are. Dots keep standing on their corner"""
     if not SLOPE: return p
@@ -111,9 +65,15 @@ def lean(z):
     at = [[math.dist(a[-1], (b[-1][0]+SLOPE*(b[-1][1]-270), b[-1][1])) > .05 for a, b in zip(q.p[1:], p.p[1:])] for q, p in zip(L, z)]; still = {i for i, m in enumerate(zip(*at)) if any(m) and not all(m)}
     return [leaned(p, still) for p in z] if still else L
 def shape(a):
+    """the pieces of one letter in every weight, as drawn"""
     n, Gs = a
-    try: return n, [contour(lean(z)) for z in pieces(n, Gs)]
+    try: return n, [(bool(z[0].hole), [p.p for p in z]) for z in map(lean, pieces(n, Gs))]
     except AssertionError as e: return n, repr(e)
+def same(q): return tuple(tuple((str(s[0]),)+tuple((round(p[0]-w[0][1][0], 2), round(p[1], 2)) for p in s[1:]) for s in w) for w in q)          # the same piece in another letter has the same key, wherever it stands
+def clean(q): return best(q)[0]          # the fewest points (tidy.py)
+def finish(a):
+    """one letter as points: hidden ends made plain (whole.py), then whole units"""
+    n, P = a; return n, [contour(*q) for q in (plain(P)[0] if P else [])]
 NUM = re.compile(r'(?<![\w.@:=,-])-?\d+(?![\w.:=,])'); VAR = re.compile(r':(-?\d+)(?=[\s)])')
 def doubled(fea):
     """every distance twice as large. Names, weights and sizes stay"""
@@ -127,14 +87,16 @@ CUT = {1: 'Text', 0: 'Headline'}; IT = 'Italic' if SLOPE else ''; FAMILY = 'Vika
 def master(a):
     """one drawing as an editable font source"""
     out, (T, w), order, codes, glyphs, rules = a; u = ufoLib2.Font(); i = u.info
-    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 102
+    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 103
     i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1080*K; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -480*K; i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0; i.openTypeOS2WeightClass = w
     if IT: i.italicAngle = -9.46
     i.copyright = 'Copyright 2026 The Vikarna Project Authors (https://github.com/piyush9801/vikarna)'; i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'; i.openTypeNameLicenseURL = 'https://openfontlicense.org'
     for n in order:
         width, cs = glyphs[n]; g = u.newGlyph(n); g.unicodes = sorted(c for c, m in codes.items() if m == n); g.width = width
-        if not cs: continue
-        z = Glyph(); z.numberOfContours = len(cs); z.coordinates = GlyphCoordinates([p for q, _ in cs for p in q]); z.flags = array('B', [o for _, on in cs for o in on]); z.endPtsOfContours = (np.cumsum([len(q) for q, _ in cs])-1).tolist(); z.drawPoints(ReverseContourPointPen(g.getPointPen()), None)
+        for kind, q in cs:
+            c = g.getPointPen(); c.beginPath(); m = len(q)
+            for j, (t, p) in enumerate(zip(kind, q)): c.addPoint(p, t, bool(t) and None in (kind[j-1], kind[(j+1) % m]) and bend(q[j-1], p, q[(j+1) % m]) < 1)
+            c.endPath()
     u.lib['public.glyphOrder'] = order; u.lib['com.github.googlei18n.ufo2ft.filters'] = []
     if rules: u.features.text = rules
     p = f'{out}/{name(T, w)}.ufo'; shutil.rmtree(p, ignore_errors=True); u.save(p)
@@ -152,7 +114,11 @@ def main(out):
                 for k in range(len(gs)): g[f'iMatra.{k}{x}'] = im[i][1+j*len(gs)+k]
             g['comma'] = com
         G0 = Gs[HOME]; cm[0x93F] = 'iMatra'; S = dict(pool.map(shape, [(n, [g[n] for g in Gs]) for n in G0], 8))
-    bad = {n: v for n, v in S.items() if isinstance(v, str)}; assert not bad, bad
+        bad = {n: v for n, v in S.items() if isinstance(v, str)}; assert not bad, bad
+        U = {}; at_ = {}
+        for n, ps in S.items():
+            for i, (h, q) in enumerate(ps): at_[n, i] = k = same(q); U.setdefault(k, q)
+        tidy_ = dict(zip(U, pool.map(clean, list(U.values()), 1))); S = dict(pool.map(finish, [(n, [(h, tidy_[at_[n, i]], [w[0][1][0]-u[0][1][0] for w, u in zip(q, U[at_[n, i]])]) for i, (h, q) in enumerate(ps)]) for n, ps in S.items()], 8))
     order = ['.notdef', 'space', 'zwj', *G0]
     F, HW = defaultdict(list), defaultdict(lambda: defaultdict(list)); I_ = ['['+' '.join(f'iMatra.{k}{x}' for k in range(len(gs)))+']' for x in ('', '.s', '.t')]
     short = ''.join(f"  sub {I_[0]}' {h}@ALL reph{t} by {to};\n" for t, to in ((' [anusvara candrabindu]', I_[2]), ('', I_[1])) for h in ('@HALVES ', '')); short = f"  @ALL = [{' '.join(full)}]; @HALVES = [{' '.join(halves)}];\n  lookup shorter {{\n{short}  }} shorter;\n"
@@ -165,7 +131,7 @@ def main(out):
         return T_(n), 0
     f = features(G0, order, full, halves, F, HW, lambda v: f'iMatra.{v}', short, None, T_, under, kern_feature({})[0]+kern_feature(arms, 'dist', 'J')[0])          # no pair is kerned: every letter has its own room, only the half letters are set to the next one
     wide = {n: kept([[(round(g[n]['w'] if n in G0 else {'zwj': 0}.get(n, 238 if T else 218))*K, 0)] for (T, _), g in zip(C, Gs)]) for n in order}          # widths are kept the same way as points
-    glyphs = lambda i: {n: (wide[n][i][0][0], [(q[2][i], q[1]) for q in S.get(n, [])]) for n in order}
+    glyphs = lambda i: {n: (wide[n][i][0][0], [(q[0], q[1][i]) for q in S.get(n, [])]) for n in order}
     with Pool(int(os.environ.get('JOBS', 3))) as pool: pool.map(master, [(out, c, order, cm, glyphs(i), doubled(f) if i == HOME else '') for i, c in enumerate(C)], 1)
     ds = DesignSpaceDocument()
     for tag, n, lo, d, hi in (('opsz', 'Optical Size', 14, 14, 48), ('wght', 'Weight', 100, 400, 900)): ds.addAxis(AxisDescriptor(tag=tag, name=n, minimum=lo, default=d, maximum=hi, map=list(BEND[tag].items())))

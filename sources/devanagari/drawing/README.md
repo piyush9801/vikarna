@@ -32,6 +32,10 @@ Drawn again with the versions in `requirements.txt`, all thirty-six masters come
 | `draw.py` | Draws everything and writes the UFO files and the designspace |
 | `signs.py` | Measures the finished font and writes `signs.fea`: the room between a Hindi word and the Latin signs beside it |
 | `outline.py` | Lines and curves |
+| `tidy.py` | Leaves each piece of a letter the fewest points that hold its shape in all eighteen drawings, with points where a curve is highest, lowest, furthest left and furthest right |
+| `whole.py` | Looks at a letter as one shape, and gives strokes that end hidden inside another stroke a plain end |
+
+The UFO files hold cubic curves, as they are drawn. `tools/devanagari/grid.py` puts their points on whole units and, when a font is built, turns them into the quadratic curves of a TrueType file.
 
 The comma comes from `sources/letters.py`, so it is the same as in the Latin.
 

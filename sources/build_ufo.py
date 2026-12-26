@@ -16,7 +16,7 @@ import letters
 from letters import FIT, FITB, ITAL, SLOPE, SWAP, WIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, VERSION = 'Vikarna', (1, 102)
+FAMILY, VERSION = 'Vikarna', (1, 103)
 REPO = 'https://github.com/piyush9801/vikarna'
 MAKER = 'Piyush Kumar'; DESIGNER = 'Piyush Kumar, Aayush Kumar'
 CUTS = [('', 1, 14), ('Title', 0, 48)]                    # the reading cut is the default
@@ -120,6 +120,12 @@ def joints(n, ps, T):
     return out
 
 
+def bare(q):
+    """upright letters: no point in the middle of an upright or level edge"""
+    if any(c[0] == 'M' for c in q.p[1:]): return q
+    P = [c[-1] for c in q.p]; n = len(P); keep = [k for k in range(n) if not (0 < k and q.p[k][0] == 'L' and q.p[(k+1) % n][0] in 'LM' and any(abs(P[k-1][z]-P[k][z]) < .01 and abs(P[k][z]-P[(k+1) % n][z]) < .01 and (P[k][1-z]-P[k-1][1-z])*(P[(k+1) % n][1-z]-P[k][1-z]) > 0 for z in (0, 1)))]
+    if len(keep) == n: return q
+    r = Path(); r.hole = q.hole; r.p = [q.p[k] for k in keep]; r.x, r.y = r.p[-1][-1]; return r
 EASED = []          # which curves were given a gentle start, for tools/easy.py
 
 
@@ -147,7 +153,7 @@ def master(style, W, wght, T, wide=False):
     def new(n, width, u=None):
         gl = f.newGlyph(n); gl.width = int(round(width)) if F == 1 else width; gl.unicodes = [] if u is None else [u]; return gl
     def ink(gl, ps, dx=0, dy=0):
-        fx = 1 if gl.name in own else F; ps = joints(gl.name, ps, T) if ITAL and gl.name not in STAND else ps
+        fx = 1 if gl.name in own else F; ps = joints(gl.name, ps, T) if ITAL and gl.name not in STAND else [bare(q) for q in ps]
         for q in shift(ps, dx, dy):
             if ONLY and gl.name not in ONLY: draw(q, gl.getPen()); continue          # a quick look at a few letters: the others are only roughed in
             if ITAL and gl.name not in STAND: q = slant(q.right(), SLOPE/fx, X/2)

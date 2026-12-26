@@ -4,42 +4,32 @@
   <unicode hex="0949"/>
   <outline>
     <contour>
-      <point x="282" y="1247" type="line"/>
       <point x="74" y="0" type="line"/>
       <point x="230" y="0" type="line"/>
       <point x="438" y="1247" type="line"/>
+      <point x="282" y="1247" type="line"/>
     </contour>
     <contour>
-      <point x="194" y="1594" type="qcurve"/>
       <point x="50" y="1594" type="line"/>
-      <point x="55" y="1543"/>
-      <point x="89" y="1455"/>
-      <point x="147" y="1385"/>
-      <point x="224" y="1335"/>
-      <point x="317" y="1309"/>
-      <point x="371" y="1309" type="qcurve"/>
-      <point x="424" y="1309"/>
-      <point x="526" y="1335"/>
-      <point x="619" y="1385"/>
-      <point x="700" y="1455"/>
-      <point x="764" y="1543"/>
-      <point x="786" y="1594" type="qcurve"/>
+      <point x="65" y="1422"/>
+      <point x="193" y="1309"/>
+      <point x="371" y="1309" type="curve" smooth="yes"/>
+      <point x="548" y="1309"/>
+      <point x="714" y="1422"/>
+      <point x="786" y="1594" type="curve"/>
       <point x="642" y="1594" type="line"/>
-      <point x="625" y="1557"/>
-      <point x="572" y="1493"/>
-      <point x="505" y="1446"/>
-      <point x="429" y="1420"/>
-      <point x="389" y="1420" type="qcurve"/>
-      <point x="349" y="1420"/>
-      <point x="282" y="1446"/>
-      <point x="231" y="1493"/>
-      <point x="199" y="1557"/>
+      <point x="596" y="1494"/>
+      <point x="495" y="1420"/>
+      <point x="389" y="1420" type="curve" smooth="yes"/>
+      <point x="283" y="1420"/>
+      <point x="207" y="1494"/>
+      <point x="194" y="1594" type="curve"/>
     </contour>
     <contour>
-      <point x="110" y="1260" type="line"/>
       <point x="90" y="1140" type="line"/>
       <point x="594" y="1140" type="line"/>
       <point x="614" y="1260" type="line"/>
+      <point x="110" y="1260" type="line"/>
     </contour>
   </outline>
 </glyph>

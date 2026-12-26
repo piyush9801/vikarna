@@ -59,7 +59,7 @@ def tidy(c):
     while len(c) > 3:
         i = min(range(len(c)), key=lambda i: far(c[i]))
         if far(c[i]) >= SMALL: break
-        a, b = c[i-1], c[(i+1) % len(c)]; mid = ((c[i][0][0]+c[i][-1][0])/2, (c[i][0][1]+c[i][-1][1])/2); x = meet(a, b); x = x if x and math.dist(x, mid) < 2.2 else c[i][0] if len(a) == 3 and len(b) == 2 else c[i][-1] if len(a) == 2 and len(b) == 3 else mid
+        a, b = c[i-1], c[(i+1) % len(c)]; mid = ((c[i][0][0]+c[i][-1][0])/2, (c[i][0][1]+c[i][-1][1])/2); x = meet(a, b); x = x if x and math.dist(x, mid) < 1.3*SMALL else c[i][0] if len(a) == 3 and len(b) == 2 else c[i][-1] if len(a) == 2 and len(b) == 3 else mid
         a[-1] = x; b[0] = x; c.pop(i)
     i = 0
     while len(c) > 3 and i < len(c):          # two straight edges in one line are one edge

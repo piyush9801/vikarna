@@ -2,40 +2,28 @@
 <glyph name="reph" format="2">
   <outline>
     <contour>
-      <point x="164" y="1127" type="line"/>
       <point x="186" y="1260" type="line"/>
-      <point x="152" y="1260" type="line"/>
-      <point x="125" y="1260"/>
-      <point x="76" y="1278"/>
-      <point x="39" y="1312"/>
-      <point x="18" y="1358"/>
-      <point x="18" y="1384" type="qcurve"/>
-      <point x="18" y="1408"/>
-      <point x="35" y="1455"/>
-      <point x="64" y="1494"/>
-      <point x="105" y="1518"/>
-      <point x="129" y="1518" type="qcurve"/>
-      <point x="158" y="1518"/>
-      <point x="198" y="1501"/>
-      <point x="232" y="1471"/>
-      <point x="248" y="1453" type="qcurve"/>
+      <point x="152" y="1260" type="line" smooth="yes"/>
+      <point x="79" y="1260"/>
+      <point x="18" y="1312"/>
+      <point x="18" y="1384" type="curve" smooth="yes"/>
+      <point x="18" y="1447"/>
+      <point x="64" y="1518"/>
+      <point x="129" y="1518" type="curve" smooth="yes"/>
+      <point x="186" y="1518"/>
+      <point x="215" y="1489"/>
+      <point x="248" y="1453" type="curve"/>
       <point x="393" y="1576" type="line"/>
-      <point x="354" y="1615"/>
-      <point x="245" y="1651"/>
-      <point x="186" y="1651" type="qcurve"/>
-      <point x="144" y="1651"/>
-      <point x="57" y="1631"/>
-      <point x="-25" y="1593"/>
-      <point x="-95" y="1537"/>
-      <point x="-148" y="1469"/>
-      <point x="-178" y="1391"/>
-      <point x="-178" y="1348" type="qcurve"/>
-      <point x="-178" y="1306"/>
-      <point x="-147" y="1237"/>
-      <point x="-94" y="1183"/>
-      <point x="-25" y="1147"/>
-      <point x="53" y="1127"/>
-      <point x="93" y="1127" type="qcurve"/>
+      <point x="341" y="1627"/>
+      <point x="264" y="1651"/>
+      <point x="186" y="1651" type="curve" smooth="yes"/>
+      <point x="16" y="1651"/>
+      <point x="-178" y="1521"/>
+      <point x="-178" y="1348" type="curve" smooth="yes"/>
+      <point x="-178" y="1209"/>
+      <point x="-39" y="1128"/>
+      <point x="93" y="1127" type="curve" smooth="yes"/>
+      <point x="164" y="1127" type="line"/>
     </contour>
   </outline>
 </glyph>

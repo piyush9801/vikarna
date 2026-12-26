@@ -4,48 +4,42 @@
   <unicode hex="0923"/>
   <outline>
     <contour>
-      <point x="488" y="1331" type="line"/>
       <point x="264" y="1331" type="line"/>
-      <point x="156" y="677" type="line"/>
-      <point x="145" y="614"/>
-      <point x="169" y="504"/>
-      <point x="229" y="415"/>
-      <point x="317" y="352"/>
-      <point x="427" y="320"/>
-      <point x="487" y="320" type="qcurve"/>
-      <point x="541" y="320"/>
-      <point x="648" y="345"/>
-      <point x="749" y="394"/>
-      <point x="838" y="463"/>
-      <point x="908" y="548"/>
-      <point x="956" y="649"/>
-      <point x="966" y="705" type="qcurve"/>
-      <point x="1071" y="1331" type="line"/>
+      <point x="155" y="676" type="line" smooth="yes"/>
+      <point x="152" y="658"/>
+      <point x="151" y="640"/>
+      <point x="151" y="622" type="curve" smooth="yes"/>
+      <point x="151" y="441"/>
+      <point x="303" y="320"/>
+      <point x="487" y="320" type="curve" smooth="yes"/>
+      <point x="703" y="320"/>
+      <point x="929" y="482"/>
+      <point x="966" y="705" type="curve" smooth="yes"/>
+      <point x="1070" y="1331" type="line"/>
       <point x="847" y="1331" type="line"/>
-      <point x="735" y="657" type="line"/>
-      <point x="730" y="626"/>
-      <point x="701" y="568"/>
-      <point x="658" y="523"/>
-      <point x="601" y="497"/>
-      <point x="568" y="497" type="qcurve"/>
-      <point x="531" y="497"/>
-      <point x="470" y="521"/>
-      <point x="422" y="565"/>
-      <point x="392" y="623"/>
-      <point x="381" y="690"/>
-      <point x="387" y="726" type="qcurve"/>
+      <point x="735" y="657" type="line" smooth="yes"/>
+      <point x="721" y="574"/>
+      <point x="657" y="497"/>
+      <point x="568" y="497" type="curve" smooth="yes"/>
+      <point x="459" y="497"/>
+      <point x="384" y="587"/>
+      <point x="384" y="691" type="curve" smooth="yes"/>
+      <point x="384" y="702"/>
+      <point x="385" y="714"/>
+      <point x="387" y="726" type="curve" smooth="yes"/>
+      <point x="487" y="1331" type="line"/>
     </contour>
     <contour>
-      <point x="1394" y="1331" type="line"/>
       <point x="1172" y="0" type="line"/>
       <point x="1414" y="0" type="line"/>
       <point x="1636" y="1331" type="line"/>
+      <point x="1394" y="1331" type="line"/>
     </contour>
     <contour>
-      <point x="124" y="1344" type="line"/>
       <point x="95" y="1169" type="line"/>
       <point x="1781" y="1169" type="line"/>
       <point x="1810" y="1344" type="line"/>
+      <point x="124" y="1344" type="line"/>
     </contour>
   </outline>
 </glyph>

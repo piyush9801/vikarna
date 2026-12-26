@@ -2,51 +2,32 @@
 <glyph name="uuMatra.r" format="2">
   <outline>
     <contour>
-      <point x="217" y="-412" type="qcurve"/>
       <point x="183" y="-348" type="line"/>
-      <point x="171" y="-355"/>
-      <point x="145" y="-363"/>
-      <point x="119" y="-367"/>
-      <point x="106" y="-367" type="qcurve"/>
-      <point x="66" y="-367"/>
-      <point x="-6" y="-334"/>
-      <point x="-60" y="-278"/>
-      <point x="-91" y="-207"/>
-      <point x="-91" y="-167" type="qcurve"/>
-      <point x="-91" y="-131"/>
-      <point x="-66" y="-70"/>
-      <point x="-22" y="-24"/>
-      <point x="39" y="2"/>
-      <point x="74" y="2" type="qcurve"/>
-      <point x="143" y="2"/>
-      <point x="255" y="-24"/>
-      <point x="344" y="-73"/>
-      <point x="414" y="-144"/>
-      <point x="466" y="-234"/>
-      <point x="504" y="-344"/>
-      <point x="518" y="-406" type="qcurve"/>
+      <point x="159" y="-361"/>
+      <point x="133" y="-367"/>
+      <point x="106" y="-367" type="curve" smooth="yes"/>
+      <point x="-2" y="-367"/>
+      <point x="-91" y="-273"/>
+      <point x="-91" y="-167" type="curve" smooth="yes"/>
+      <point x="-91" y="-72"/>
+      <point x="-21" y="2"/>
+      <point x="74" y="2" type="curve" smooth="yes"/>
+      <point x="350" y="2"/>
+      <point x="463" y="-156"/>
+      <point x="518" y="-406" type="curve"/>
       <point x="602" y="-388" type="line"/>
-      <point x="587" y="-316"/>
-      <point x="543" y="-191"/>
-      <point x="482" y="-87"/>
-      <point x="402" y="-6"/>
-      <point x="299" y="50"/>
-      <point x="170" y="79"/>
-      <point x="90" y="79" type="qcurve"/>
-      <point x="47" y="79"/>
-      <point x="-32" y="53"/>
-      <point x="-99" y="5"/>
-      <point x="-147" y="-60"/>
-      <point x="-174" y="-139"/>
-      <point x="-174" y="-183" type="qcurve"/>
-      <point x="-174" y="-226"/>
-      <point x="-148" y="-304"/>
-      <point x="-99" y="-370"/>
-      <point x="-32" y="-418"/>
-      <point x="46" y="-443"/>
-      <point x="90" y="-443" type="qcurve"/>
-      <point x="124" y="-443"/>
-      <point x="186" y="-427"/>
+      <point x="540" y="-99"/>
+      <point x="407" y="79"/>
+      <point x="90" y="79" type="curve" smooth="yes"/>
+      <point x="-55" y="79"/>
+      <point x="-174" y="-37"/>
+      <point x="-174" y="-183" type="curve" smooth="yes"/>
+      <point x="-174" y="-328"/>
+      <point x="-55" y="-443"/>
+      <point x="90" y="-443" type="curve" smooth="yes"/>
+      <point x="136" y="-443"/>
+      <point x="176" y="-432"/>
+      <point x="217" y="-412" type="curve"/>
     </contour>
   </outline>
 </glyph>

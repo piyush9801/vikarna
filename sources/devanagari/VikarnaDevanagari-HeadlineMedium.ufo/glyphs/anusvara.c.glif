@@ -2,10 +2,10 @@
 <glyph name="anusvara.c" format="2">
   <outline>
     <contour>
-      <point x="-112" y="1703" type="line"/>
       <point x="0" y="1591" type="line"/>
       <point x="112" y="1703" type="line"/>
       <point x="0" y="1815" type="line"/>
+      <point x="-112" y="1703" type="line"/>
     </contour>
   </outline>
 </glyph>

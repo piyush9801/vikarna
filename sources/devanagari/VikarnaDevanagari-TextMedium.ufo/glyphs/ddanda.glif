@@ -4,16 +4,16 @@
   <unicode hex="0965"/>
   <outline>
     <contour>
-      <point x="357" y="1344" type="line"/>
       <point x="357" y="0" type="line"/>
       <point x="541" y="0" type="line"/>
       <point x="541" y="1344" type="line"/>
+      <point x="357" y="1344" type="line"/>
     </contour>
     <contour>
-      <point x="744" y="1344" type="line"/>
       <point x="744" y="0" type="line"/>
       <point x="928" y="0" type="line"/>
       <point x="928" y="1344" type="line"/>
+      <point x="744" y="1344" type="line"/>
     </contour>
   </outline>
 </glyph>

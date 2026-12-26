@@ -3,80 +3,55 @@
   <advance width="1228"/>
   <outline>
     <contour>
-      <point x="89" y="640" type="qcurve"/>
       <point x="210" y="640" type="line"/>
-      <point x="230" y="682"/>
-      <point x="289" y="747"/>
-      <point x="360" y="794"/>
-      <point x="441" y="825"/>
-      <point x="525" y="839"/>
-      <point x="566" y="839" type="qcurve"/>
-      <point x="609" y="839"/>
-      <point x="696" y="820"/>
-      <point x="777" y="783"/>
-      <point x="844" y="730"/>
-      <point x="890" y="661"/>
-      <point x="909" y="578"/>
-      <point x="901" y="529" type="qcurve"/>
-      <point x="886" y="436" type="line"/>
-      <point x="884" y="424"/>
-      <point x="889" y="410"/>
-      <point x="901" y="400"/>
-      <point x="917" y="396"/>
-      <point x="926" y="396" type="qcurve"/>
-      <point x="937" y="396"/>
-      <point x="961" y="403"/>
-      <point x="984" y="416"/>
-      <point x="1003" y="434"/>
-      <point x="1015" y="456"/>
-      <point x="1017" y="468" type="qcurve"/>
-      <point x="1033" y="562" type="line"/>
-      <point x="1042" y="615"/>
-      <point x="1027" y="708"/>
-      <point x="986" y="787"/>
-      <point x="925" y="851"/>
-      <point x="847" y="901"/>
-      <point x="759" y="934"/>
-      <point x="664" y="951"/>
-      <point x="617" y="951" type="qcurve"/>
-      <point x="573" y="951"/>
-      <point x="484" y="938"/>
-      <point x="396" y="913"/>
-      <point x="312" y="875"/>
-      <point x="235" y="824"/>
-      <point x="167" y="760"/>
-      <point x="110" y="684"/>
+      <point x="277" y="780"/>
+      <point x="429" y="839"/>
+      <point x="566" y="839" type="curve" smooth="yes"/>
+      <point x="726" y="839"/>
+      <point x="905" y="738"/>
+      <point x="905" y="570" type="curve" smooth="yes"/>
+      <point x="905" y="557"/>
+      <point x="904" y="543"/>
+      <point x="902" y="530" type="curve" smooth="yes"/>
+      <point x="887" y="436" type="line"/>
+      <point x="882" y="408"/>
+      <point x="901" y="396"/>
+      <point x="926" y="396" type="curve" smooth="yes"/>
+      <point x="964" y="396"/>
+      <point x="1011" y="428"/>
+      <point x="1018" y="468" type="curve" smooth="yes"/>
+      <point x="1033" y="562" type="line" smooth="yes"/>
+      <point x="1036" y="581"/>
+      <point x="1038" y="599"/>
+      <point x="1038" y="617" type="curve" smooth="yes"/>
+      <point x="1038" y="830"/>
+      <point x="821" y="951"/>
+      <point x="617" y="951" type="curve" smooth="yes"/>
+      <point x="411" y="951"/>
+      <point x="187" y="847"/>
+      <point x="89" y="640" type="curve"/>
     </contour>
     <contour>
-      <point x="947" y="642" type="qcurve"/>
-      <point x="737" y="498"/>
-      <point x="312" y="221"/>
-      <point x="98" y="84" type="qcurve"/>
+      <point x="946" y="642" type="line"/>
+      <point x="667" y="450"/>
+      <point x="383" y="266"/>
+      <point x="98" y="84" type="curve"/>
       <point x="147" y="-4" type="line"/>
-      <point x="363" y="135"/>
-      <point x="795" y="416"/>
-      <point x="1007" y="562" type="qcurve"/>
-      <point x="1017" y="569"/>
-      <point x="1031" y="586"/>
-      <point x="1039" y="606"/>
-      <point x="1038" y="625"/>
-      <point x="1033" y="634" type="qcurve"/>
-      <point x="1027" y="645"/>
-      <point x="1006" y="655"/>
-      <point x="982" y="656"/>
-      <point x="957" y="649"/>
+      <point x="436" y="181"/>
+      <point x="724" y="368"/>
+      <point x="1008" y="562" type="curve"/>
     </contour>
     <contour>
-      <point x="1035" y="1331" type="line"/>
       <point x="813" y="0" type="line"/>
       <point x="939" y="0" type="line"/>
       <point x="1161" y="1331" type="line"/>
+      <point x="1035" y="1331" type="line"/>
     </contour>
     <contour>
-      <point x="124" y="1344" type="line"/>
       <point x="107" y="1245" type="line"/>
       <point x="1355" y="1245" type="line"/>
       <point x="1372" y="1344" type="line"/>
+      <point x="124" y="1344" type="line"/>
     </contour>
   </outline>
 </glyph>

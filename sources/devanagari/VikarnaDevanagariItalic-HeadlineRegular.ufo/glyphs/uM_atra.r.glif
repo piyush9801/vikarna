@@ -2,40 +2,26 @@
 <glyph name="uMatra.r" format="2">
   <outline>
     <contour>
-      <point x="-68" y="130" type="qcurve"/>
       <point x="-89" y="7" type="line"/>
-      <point x="-71" y="-4"/>
-      <point x="-33" y="-42"/>
-      <point x="-1" y="-90"/>
-      <point x="19" y="-142"/>
-      <point x="19" y="-167" type="qcurve"/>
-      <point x="19" y="-180"/>
-      <point x="10" y="-217"/>
-      <point x="-8" y="-256"/>
-      <point x="-38" y="-290"/>
-      <point x="-81" y="-312"/>
-      <point x="-110" y="-312" type="qcurve"/>
-      <point x="-169" y="-312"/>
-      <point x="-272" y="-278"/>
-      <point x="-360" y="-219"/>
-      <point x="-398" y="-181" type="qcurve"/>
+      <point x="-40" y="-22"/>
+      <point x="19" y="-100"/>
+      <point x="19" y="-167" type="curve" smooth="yes"/>
+      <point x="19" y="-210"/>
+      <point x="-14" y="-312"/>
+      <point x="-110" y="-312" type="curve" smooth="yes"/>
+      <point x="-229" y="-312"/>
+      <point x="-322" y="-257"/>
+      <point x="-398" y="-181" type="curve"/>
       <point x="-505" y="-273" type="line"/>
-      <point x="-460" y="-317"/>
-      <point x="-352" y="-381"/>
-      <point x="-228" y="-416"/>
-      <point x="-160" y="-416" type="qcurve"/>
-      <point x="-118" y="-416"/>
-      <point x="-40" y="-393"/>
-      <point x="29" y="-352"/>
-      <point x="86" y="-297"/>
-      <point x="128" y="-231"/>
-      <point x="150" y="-160"/>
-      <point x="150" y="-123" type="qcurve"/>
-      <point x="150" y="-86"/>
-      <point x="126" y="-18"/>
-      <point x="84" y="42"/>
-      <point x="29" y="89"/>
-      <point x="-35" y="122"/>
+      <point x="-416" y="-361"/>
+      <point x="-297" y="-416"/>
+      <point x="-160" y="-416" type="curve" smooth="yes"/>
+      <point x="8" y="-416"/>
+      <point x="150" y="-269"/>
+      <point x="150" y="-123" type="curve" smooth="yes"/>
+      <point x="150" y="1"/>
+      <point x="43" y="104"/>
+      <point x="-68" y="130" type="curve"/>
     </contour>
   </outline>
 </glyph>

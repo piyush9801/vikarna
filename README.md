@@ -79,6 +79,11 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 ## Changelog
 
+**Version 1.103, 27 December 2026**
+- Cleaner drawings. Points a letter does not need are gone. The Devanagari masters now hold the drawn cubic curves, with points where a curve is highest, lowest, furthest left and furthest right
+- Widths, spacing, kerning and line height are the same as in 1.102. No edge has moved by more than 2.5 thousandths of the size
+- The variable fonts are about a sixth smaller
+
 **Version 1.102, 27 December 2026**
 - Both families now allow 1.56 times the type size between baselines, up from 1.40. This gives Hindi vowel marks more room. The same setting applies to Latin, so page breaks may change. Letter widths and kerning are unchanged.
 

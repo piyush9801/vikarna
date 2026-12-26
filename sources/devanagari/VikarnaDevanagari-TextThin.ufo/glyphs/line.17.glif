@@ -2,10 +2,10 @@
 <glyph name="line.17" format="2">
   <outline>
     <contour>
-      <point x="-10" y="1344" type="line"/>
       <point x="-10" y="1298" type="line"/>
       <point x="10" y="1298" type="line"/>
       <point x="10" y="1344" type="line"/>
+      <point x="-10" y="1344" type="line"/>
     </contour>
   </outline>
 </glyph>

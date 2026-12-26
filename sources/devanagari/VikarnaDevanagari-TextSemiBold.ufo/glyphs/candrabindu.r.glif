@@ -2,32 +2,26 @@
 <glyph name="candrabindu.r" format="2">
   <outline>
     <contour>
-      <point x="430" y="1619" type="qcurve"/>
       <point x="298" y="1619" type="line"/>
-      <point x="310" y="1573"/>
-      <point x="359" y="1497"/>
-      <point x="430" y="1443"/>
-      <point x="517" y="1414"/>
-      <point x="565" y="1414" type="qcurve"/>
-      <point x="614" y="1414"/>
-      <point x="701" y="1443"/>
-      <point x="771" y="1497"/>
-      <point x="821" y="1573"/>
-      <point x="833" y="1619" type="qcurve"/>
+      <point x="330" y="1495"/>
+      <point x="437" y="1414"/>
+      <point x="565" y="1414" type="curve" smooth="yes"/>
+      <point x="695" y="1414"/>
+      <point x="801" y="1495"/>
+      <point x="833" y="1619" type="curve"/>
       <point x="701" y="1619" type="line"/>
-      <point x="692" y="1590"/>
-      <point x="652" y="1543"/>
-      <point x="597" y="1515"/>
-      <point x="565" y="1515" type="qcurve"/>
-      <point x="533" y="1515"/>
-      <point x="479" y="1543"/>
-      <point x="439" y="1590"/>
+      <point x="683" y="1561"/>
+      <point x="629" y="1515"/>
+      <point x="565" y="1515" type="curve" smooth="yes"/>
+      <point x="502" y="1515"/>
+      <point x="449" y="1561"/>
+      <point x="430" y="1619" type="curve"/>
     </contour>
     <contour>
-      <point x="456" y="1787" type="line"/>
       <point x="565" y="1677" type="line"/>
       <point x="675" y="1787" type="line"/>
       <point x="565" y="1896" type="line"/>
+      <point x="456" y="1787" type="line"/>
     </contour>
   </outline>
 </glyph>

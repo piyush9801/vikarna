@@ -19,9 +19,9 @@ def hindi(it):
     """the Hindi on its own, as a variable font. Made once"""
     out = f'{TMP}Hindi{it}.ttf'
     if os.path.exists(out): return out
-    import ufo2ft, ufoLib2; from fontTools.designspaceLib import DesignSpaceDocument; from fontTools.ttLib.tables.TupleVariation import TupleVariation; from fontTools.varLib.instancer import setMacOverlapFlags
+    import grid, ufo2ft, ufoLib2; from fontTools.designspaceLib import DesignSpaceDocument; from fontTools.ttLib.tables.TupleVariation import TupleVariation; from fontTools.varLib.instancer import setMacOverlapFlags
     o = TupleVariation.optimize; TupleVariation.optimize = lambda s, c, e, tolerance=0, isComposite=False: o(s, c, e, tolerance=0, isComposite=isComposite)          # nothing is rounded away: an upright stays upright between two weights
-    d = DesignSpaceDocument.fromfile(f'{SRC}VikarnaDevanagari{it}.designspace'); d.loadSourceFonts(ufoLib2.Font.open); f = ufo2ft.compileVariableTTF(d, useProductionNames=False, inplace=True); setMacOverlapFlags(f['glyf']); os.makedirs(TMP, exist_ok=True); f.save(out); TupleVariation.optimize = o; return out
+    d = DesignSpaceDocument.fromfile(f'{SRC}VikarnaDevanagari{it}.designspace'); d.loadSourceFonts(ufoLib2.Font.open); grid.quadratic(d); f = ufo2ft.compileVariableTTF(d, useProductionNames=False, inplace=True); setMacOverlapFlags(f['glyf']); os.makedirs(TMP, exist_ok=True); f.save(out); TupleVariation.optimize = o; return out
 def whole(font, it, title=False):
     """one variable font. title: only the headline cut, without the size axis"""
     if 0x915 in TTFont(font, lazy=True).getBestCmap(): return print('Hindi is already in', os.path.basename(font))
@@ -31,7 +31,7 @@ def whole(font, it, title=False):
     a = f'{TMP}latin{it}{title}.ttf'; b = f'{TMP}joined{it}{title}.ttf'; L.save(a); join.main(a, h, b); join.signs(b, fea, font); [os.remove(x) for x in (a, b)]
 def fixed(p):
     """one fixed font: the Hindi of its weight out of the variable font, with overlapping parts merged. Its rules come along, they hold the Latin ones too"""
-    import crisp; title = 'VikarnaTitle' in p; s = os.path.basename(p)[:-4].split('-')[1]; it = 'Italic' if s.endswith('Italic') else ''; s = s.replace('Italic', '') or 'Regular'; f = TTFont(p)
+    import crisp; crisp.SMALL = 3.2; title = 'VikarnaTitle' in p; s = os.path.basename(p)[:-4].split('-')[1]; it = 'Italic' if s.endswith('Italic') else ''; s = s.replace('Italic', '') or 'Regular'; f = TTFont(p)
     if it not in IT or 0x915 in f.getBestCmap(): return
     doubled(f); src = f'{ROOT}/fonts/variable/VikarnaTitle{"-Italic"*bool(it)}[wght].ttf' if title else f'{ROOT}/fonts/variable/Vikarna{"-Italic"*bool(it)}[opsz,wght].ttf'
     at = {'wght': W[s], **({} if title else {'opsz': 14})}; v = instantiateVariableFont(TTFont(src), at, inplace=True); have = f.getGlyphOrder(); spare = {n for n in v.getGlyphOrder() if 'Deva' not in n}-set(have)          # building blocks of accents, which a fixed font has joined
