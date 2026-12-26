@@ -7,7 +7,7 @@ It was made on 22 and 23 December 2026. On 24 December the Black was made strong
 ## In short
 
 - **Latin: no borrowed outlines were found.** Every shape is calculated by the code in `sources/`. None of it opens another font, an image or a tracing.
-- **Devanagari.** Piyush Kumar describes Poppins as a visual reference for the design.
+- **Devanagari.** Piyush Kumar describes Poppins as a visual reference for the design. Vikarna’s drawing code defines the letter paths in [`akshar.py`](../sources/devanagari/drawing/akshar.py) and draws the strokes with `kalam.py`.
 - **Borrowed in the Latin: proportions.** Small letters are 0.750 of the capitals, the same as Inter. That is a measured match.
 - **Borrowed: ideas.** They are listed below.
 - **Limits of comparison.** Measuring similarities between letters cannot establish how they were designed.

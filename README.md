@@ -52,7 +52,7 @@ The editable sources are UFO masters with designspace files: sixteen for the Lat
 
 The Latin masters were first drawn by the geometry in `sources/letters.py`, `extras.py`, `more.py` and `pen.py`. `draw.sh` draws them again from that code. It overwrites the UFO files, and it needs the word list at `/usr/share/dict/words` that comes with macOS to space the letters.
 
-The Devanagari masters are the drawing itself. The code that first drew them is not in this repository, so changes are made in the UFO files.
+The Devanagari masters are drawn by the code in `sources/devanagari/drawing/`, where each letter is the path of a pen. `draw-devanagari.sh` draws them again and overwrites the UFO files. How it works is written down in [its own page](sources/devanagari/drawing/README.md).
 
 ## Known limits
 
