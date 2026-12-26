@@ -78,6 +78,9 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 ## Changelog
 
+**Version 1.101, 26 December 2026**
+- The sign of र over ी, as in विद्यार्थी and पार्टी, now grows out of the upright. Before, it stopped just above the headline and left a small step beside it. Nothing else has changed
+
 **Version 1.100, 26 December 2026**
 - Devanagari in both families, upright and italic, in all nine weights
 - New kerning for the Latin. Heavy letters no longer overlap when a program switches kerning off
