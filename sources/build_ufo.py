@@ -16,7 +16,7 @@ import letters
 from letters import FIT, FITB, ITAL, SLOPE, SWAP, WIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, VERSION = 'Vikarna', (1, 101)
+FAMILY, VERSION = 'Vikarna', (1, 102)
 REPO = 'https://github.com/piyush9801/vikarna'
 MAKER = 'Piyush Kumar'; DESIGNER = 'Piyush Kumar, Aayush Kumar'
 CUTS = [('', 1, 14), ('Title', 0, 48)]                    # the reading cut is the default
@@ -139,7 +139,7 @@ def master(style, W, wght, T, wide=False):
     i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'
     i.openTypeNameLicenseURL = 'https://openfontlicense.org'; i.openTypeNameVersion = 'Version %d.%03d' % VERSION
     i.openTypeOS2VendorID = 'NONE'; i.openTypeOS2Type = []; i.openTypeOS2Selection = [7]; i.openTypeOS2WeightClass = wght; i.openTypeOS2WidthClass = 5
-    i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1050; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -350          # room for the signs over and under Hindi letters; the italic keeps the same line
+    i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1080; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -480          # room for the signs over and under Hindi letters; the italic keeps the same line
     i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0; i.postscriptUnderlinePosition, i.postscriptUnderlineThickness = -120, 50
     i.openTypeHeadCreated = '2026/12/22 00:00:00'
     if ITAL: i.italicAngle = -round(math.degrees(math.atan(SLOPE)), 2); i.styleMapStyleName = 'italic'; i.styleMapFamilyName = FAMILY if style == 'Regular' else f'{FAMILY} {style}'; i.openTypeHheaCaretSlopeRise, i.openTypeHheaCaretSlopeRun, i.openTypeHheaCaretOffset = 1000, round(1000*SLOPE), -round(SLOPE*X/2)
@@ -677,7 +677,7 @@ if __name__ == '__main__':
     ds.addRule(RuleDescriptor(name='round stems', conditionSets=[[dict(name='Optical Size', minimum=24, maximum=48)]], subs=[(n, n+'.round') for n in ROUNDS]))
     for i, f in enumerate(fonts):
         (cut, _, z), (s, w, d) = CUTS[i//4], OUT[i%4]; main = i == 1; nm = f'Vikarna{cut}{IT}-{s}'
-        f.info.openTypeOS2WinAscent, f.info.openTypeOS2WinDescent = max(1110, int(max(ys))), max(570, int(-min(ys))); p = os.path.join(HERE, nm+'.ufo')
+        f.info.openTypeOS2WinAscent, f.info.openTypeOS2WinDescent = max(1110, int(max(ys))), max(610, int(-min(ys))); p = os.path.join(HERE, nm+'.ufo')
         if os.path.exists(p): shutil.rmtree(p)
         f.save(p); ds.addSource(SourceDescriptor(filename=nm+'.ufo', name=nm, familyName=FAMILY, styleName=STY(s), location={'Weight': d, 'Optical Size': z}, copyInfo=main, copyFeatures=main, copyLib=main))
     for s, w, d in WEIGHTS: ds.addInstance(InstanceDescriptor(name=f'Vikarna {STY(s)}', familyName=FAMILY, styleName=STY(s), styleMapFamilyName=FAMILY if s in ('Regular', 'Bold') else f'{FAMILY} {s}', styleMapStyleName=' '.join(x for x in ('bold' if s == 'Bold' else '', 'italic' if ITAL else '') if x) or 'regular', filename=f"instances/Vikarna-{STY(s).replace(' ', '')}.ufo", location={'Weight': d, 'Optical Size': 14}))

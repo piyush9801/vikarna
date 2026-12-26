@@ -3,21 +3,21 @@
 <plist version="1.0">
   <dict>
     <key>ascender</key>
-    <integer>2100</integer>
+    <integer>2160</integer>
     <key>capHeight</key>
     <integer>1440</integer>
     <key>copyright</key>
     <string>Copyright 2026 The Vikarna Project Authors (https://github.com/piyush9801/vikarna)</string>
     <key>descender</key>
-    <integer>-700</integer>
+    <integer>-960</integer>
     <key>familyName</key>
     <string>Vikarna DevanagariItalic</string>
     <key>italicAngle</key>
     <real>-9.46</real>
     <key>openTypeHheaAscender</key>
-    <integer>2100</integer>
+    <integer>2160</integer>
     <key>openTypeHheaDescender</key>
-    <integer>-700</integer>
+    <integer>-960</integer>
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameLicense</key>
@@ -25,9 +25,9 @@
     <key>openTypeNameLicenseURL</key>
     <string>https://openfontlicense.org</string>
     <key>openTypeOS2TypoAscender</key>
-    <integer>2100</integer>
+    <integer>2160</integer>
     <key>openTypeOS2TypoDescender</key>
-    <integer>-700</integer>
+    <integer>-960</integer>
     <key>openTypeOS2TypoLineGap</key>
     <integer>0</integer>
     <key>openTypeOS2WeightClass</key>
@@ -39,7 +39,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>101</integer>
+    <integer>102</integer>
     <key>xHeight</key>
     <integer>1080</integer>
   </dict>

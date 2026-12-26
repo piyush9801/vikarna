@@ -59,6 +59,7 @@ The Devanagari masters are drawn by the code in `sources/devanagari/drawing/`, w
 - For outlined text, use the fixed weights. A variable font is made of overlapping parts, and an outline shows them.
 - Capitals with stacked accents, as in Vietnamese or Yoruba, need a line height of 1.25 or more.
 - Black headlines can be tightened to about -2 percent before letters start to touch.
+- For Hindi and mixed paragraphs, use automatic line spacing or a line height of 1.56. A fixed value of 1.2 can make vowel marks touch across lines.
 - Devanagari must not be letterspaced: any added space breaks the headline.
 - The variable files are 2.4 to 4.5 MB, because the short i has many lengths in every weight. For the web, subset by script.
 
@@ -77,6 +78,9 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 **References.** Inter set the height of the small letters, the sturdiness of Regular and the grey of a paragraph. Helvetica, Helvetica Neue and Futura were measured for scale. Three pictures of lettering were followed as ideas: their makers are not known to us. [documentation/DESIGN-RECORD.md](documentation/DESIGN-RECORD.md) says what was taken from each, what was not, and what cannot be known.
 
 ## Changelog
+
+**Version 1.102, 27 December 2026**
+- Both families now allow 1.56 times the type size between baselines, up from 1.40. This gives Hindi vowel marks more room. The same setting applies to Latin, so page breaks may change. Letter widths and kerning are unchanged.
 
 **Version 1.101, 26 December 2026**
 - The sign of र over ी, as in विद्यार्थी and पार्टी, now grows out of the upright. Before, it stopped just above the headline and left a small step beside it. Nothing else has changed
