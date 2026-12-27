@@ -4,6 +4,8 @@
 
 Vikarna is a geometric sans for reading and for headlines, in Latin and Devanagari. The name is Hindi for diagonal (विकर्ण). The outside of every round letter is close to a circle, the space inside leans, and dots are squares standing on a corner. Both scripts share the same pen, the same stroke weights and the same diamond dot.
 
+![The last train leaves at seven from platform five, in Hindi, in nine weights](documentation/vikarna-6.png)
+
 ![The letters on their grid](documentation/vikarna-2.png)
 
 ![Upright and italic](documentation/vikarna-3.png)
@@ -12,7 +14,29 @@ Vikarna is a geometric sans for reading and for headlines, in Latin and Devanaga
 
 ![Languages and signs](documentation/vikarna-5.png)
 
-![The last train leaves at seven from platform five, in Hindi, in nine weights](documentation/vikarna-6.png)
+## Devanagari
+
+![The word Devanagari, as wide as the page](documentation/devanagari-1-name.png)
+
+![The Devanagari alphabet: vowels, consonants, joined and dotted letters, figures](documentation/devanagari-2-alphabet.png)
+
+![Hindi text at three sizes](documentation/devanagari-3-text.png)
+
+![The word for pen, with the path of the pen inside each letter](documentation/devanagari-4-pen.png)
+
+![The Hindi headline sits halfway between small letters and capitals](documentation/devanagari-5-heights.png)
+
+![The arch of the short i ends above the letter it belongs to](documentation/devanagari-6-short-i.png)
+
+![Fifty joined letters](documentation/devanagari-7-joined.png)
+
+![One ra in four shapes: alone, above, inside and under a letter](documentation/devanagari-8-ra.png)
+
+![The Hindi words for light and heavy, in Thin and in Black](documentation/devanagari-9-light-heavy.png)
+
+![The Hindi word for slope, upright and italic](documentation/devanagari-10-italic.png)
+
+![Eight languages by their own names](documentation/devanagari-11-languages.png)
 
 ![Hindi and English in one paragraph](documentation/vikarna-7.png)
 
