@@ -1,53 +1,123 @@
-# Vikarna
+# Vikarna विकर्ण
 
-![The last train leaves at seven, in nine weights](documentation/vikarna-1.png)
+**A free typeface for English and Hindi.** Nine weights with italics, for headlines and for long reading.
 
-Vikarna is a geometric sans for reading and for headlines, in Latin and Devanagari. The name is Hindi for diagonal (विकर्ण). The outside of every round letter is close to a circle, the space inside leans, and dots are squares standing on a corner. Both scripts share the same pen, the same stroke weights and the same diamond dot.
+**[Download Vikarna](https://github.com/piyush9801/vikarna/releases/latest/download/Vikarna.zip)** · [See all files](https://github.com/piyush9801/vikarna/releases/latest) · [How to use it](#use-it)
 
-![The last train leaves at seven from platform five, in Hindi, in nine weights](documentation/vikarna-6.png)
+![The name Vikarna in Hindi and in English](documentation/page/01-name.png)
 
-![The letters on their grid](documentation/vikarna-2.png)
+## What it is
 
-![Upright and italic](documentation/vikarna-3.png)
+### One design, two scripts
 
-![Reading cut and headline cut](documentation/vikarna-4.png)
+Hindi and English share one stroke weight, one calm contrast and one diamond dot. The Hindi headline sits halfway between the small letters and the capitals.
 
-![Languages and signs](documentation/vikarna-5.png)
+![The word Hindi in English and in Hindi on one grid](documentation/page/02-heights.png)
 
-## Devanagari
+### Round letters start as a circle
 
-![The word Devanagari, as wide as the page](documentation/devanagari-1-name.png)
+The outside is a circle and the space inside leans. *Vikarna* is Hindi for diagonal.
 
-![The Devanagari alphabet: vowels, consonants, joined and dotted letters, figures](documentation/devanagari-2-alphabet.png)
+![The word good with a circle around each round letter](documentation/page/03-circle.png)
 
-![Hindi text at three sizes](documentation/devanagari-3-text.png)
+### Nine weights, from Thin to Black
 
-![The word for pen, with the path of the pen inside each letter](documentation/devanagari-4-pen.png)
+![The last train, in nine weights in English and in Hindi](documentation/page/04-weights.png)
 
-![The Hindi headline sits halfway between small letters and capitals](documentation/devanagari-5-heights.png)
+### And every weight in between
 
-![The arch of the short i ends above the letter it belongs to](documentation/devanagari-6-short-i.png)
+The variable font moves from 100 to 900 in one file.
 
-![Fifty joined letters](documentation/devanagari-7-joined.png)
+![The word weight in Hindi and English, growing from Thin to Black and back](documentation/page/05-moving.gif)
 
-![One ra in four shapes: alone, above, inside and under a letter](documentation/devanagari-8-ra.png)
+### Italics in both scripts
 
-![The Hindi words for light and heavy, in Thin and in Black](documentation/devanagari-9-light-heavy.png)
+The letters lean, and some change their shape, like the a.
 
-![The Hindi word for slope, upright and italic](documentation/devanagari-10-italic.png)
+![The word slant in English and in Hindi, upright and italic](documentation/page/06-italic.png)
 
-![Eight languages by their own names](documentation/devanagari-11-languages.png)
+## What it does
 
-![Hindi and English in one paragraph](documentation/vikarna-7.png)
+### It carries a name across a platform
 
-## Two families from one set of sources
+![A station sign for Chandni Chowk in Hindi and English](documentation/page/07-station.png)
+
+### It keeps prices in line
+
+Figures of one width, the rupee sign, and two languages in one row.
+
+![A menu in Hindi and English with prices in rupees](documentation/page/08-menu.png)
+
+### It stays clear in long text
+
+Small text gets stronger strokes and more air by itself. Headlines get a finer drawing.
+
+![A headline and a paragraph in English and in Hindi](documentation/page/09-read.png)
+
+### Hindi letters join as you type
+
+![Three pairs of Hindi letters and the joined letter each pair becomes](documentation/page/10-one.png)
+
+### Fifty common joined letters
+
+![Fifty joined Hindi letters](documentation/page/11-joined.png)
+
+### The short i reaches the letter it belongs to
+
+![Four Hindi words with the short i in colour](documentation/page/12-short-i.png)
+
+### One र, four shapes
+
+Alone, above the next letter, inside प and under ट.
+
+![The letter ra in its four shapes](documentation/page/13-ra.png)
+
+## All the letters
+
+![The English alphabet and figures](documentation/page/14-english.png)
+
+![The Hindi alphabet and figures](documentation/page/15-hindi.png)
+
+### Many languages
+
+Hindi, Marathi, Nepali, Sanskrit, Konkani, Maithili, Dogri and Bodo. In Latin letters: the languages of Europe, Vietnamese, Turkish, Yoruba and many more.
+
+![Ten languages by their own names](documentation/page/16-languages.png)
+
+## Use it
+
+1. **[Download Vikarna](https://github.com/piyush9801/vikarna/releases/latest/download/Vikarna.zip)** and open the folder.
+2. For Word, PowerPoint and other office programs, install the files in `ttf`. If your program has a weight slider, install the ones in `variable`. Take one of the two folders, not both.
+3. Choose **Vikarna** in your program. For large headlines in Word, PowerPoint and similar programs, use **[Vikarna Title](https://github.com/piyush9801/vikarna/releases/latest/download/VikarnaTitle.zip)**.
+
+On a website, with the files from `fonts/webfonts`:
+
+```css
+@font-face {
+  font-family: "Vikarna";
+  src: url("Vikarna[opsz,wght].woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+body { font-family: "Vikarna", sans-serif; line-height: 1.56; }
+```
+
+It is free for personal and commercial work under the SIL Open Font License.
+
+## Details
+
+<details>
+<summary><b>Two families from one set of sources</b></summary>
 
 - **Vikarna** has nine weights, upright and italic, and an optical size axis (`opsz`, 14 to 48). Small text gets sturdier strokes and more air, large text a finer and closer drawing.
 - **Vikarna Title** is the large drawing on its own, in the same nine weights, for programs that cannot choose an optical size. It has a weight axis only.
 
-From Thin to Bold, a line keeps its length when the weight changes, in both families. The two heaviest weights need more room: ExtraBold runs about 4 to 5 percent longer, Black about 7 to 10.
+From Thin to Bold, an English line keeps its length when the weight changes, in both families. ExtraBold runs about 4 percent longer than Regular and Black about 8 to 9. A Hindi line grows step by step: Bold is about 5 to 6 percent longer, Black about 12 to 14.
 
-## What is in it
+</details>
+
+<details>
+<summary><b>What is in it</b></summary>
 
 - 982 characters
 - Latin: the Google Fonts Latin Core, Plus, Vietnamese and priority African sets, pinyin, Sanskrit and Hindi in Latin letters, Azerbaijani
@@ -57,15 +127,35 @@ From Thin to Bold, a line keeps its length when the weight changes, in both fami
 
 It does not cover Cyrillic or Greek, and covers only part of the full African set. In Devanagari it leaves out the Vedic marks and a few letters: ऎ ऒ ॳ ॴ ॵ, which Google's language data lists for Bhojpuri and Magahi, ऄ for Awadhi, and ॻ ॼ ॾ ॿ for Sindhi.
 
-## The drawing
+</details>
+
+<details>
+<summary><b>The drawing: grid, corrections and points</b></summary>
 
 Small letters, capitals and the full line are 540, 720 and 900 units high, a ratio of 3 to 4 to 5, on squares of 45 units. The italic leans one square across for every six up. The grid sets heights and angles. Stroke weight, overshoot, joins and spacing are corrected for the eye, and in text the circles are narrowed to 93 percent.
 
-The Devanagari takes its stems, its thin strokes and the lean of its counters from the Latin. Its headline is one unbroken bar at every weight and size.
+The Devanagari takes the weight of its stems and its thin strokes from the Latin. Its thick side is where a reed pen has it, at the top left and the bottom right. Its headline is one unbroken bar at every weight and size.
 
 ![Heights, corrections for the eye, the shared circle, points and handles](documentation/anatomy.png)
 
-## Building
+</details>
+
+<details>
+<summary><b>Known limits</b></summary>
+
+- For outlined text, use the fixed weights. A variable font is made of overlapping parts, and an outline shows them.
+- Capitals with stacked accents, as in Vietnamese or Yoruba, need a line height of 1.25 or more.
+- Black headlines can be tightened to about -2 percent before letters start to touch.
+- For Hindi and mixed paragraphs, use automatic line spacing or a line height of 1.56. A fixed value of 1.2 can make vowel marks touch across lines.
+- Devanagari must not be letterspaced: any added space breaks the headline.
+- PowerPoint on the Mac shows the variable files in Thin only. Use the files in `ttf` there.
+- The rare pairs ख्च, भ्च and म्च show a small step where they join, in some weights.
+- The variable files are 2.1 to 3.9 MB, because the short i has many lengths in every weight. As web fonts they are 0.5 to 0.9 MB; subset by script to make them smaller.
+
+</details>
+
+<details>
+<summary><b>Building the fonts</b></summary>
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -78,14 +168,7 @@ The Latin masters were first drawn by the geometry in `sources/letters.py`, `ext
 
 The Devanagari masters are drawn by the code in `sources/devanagari/drawing/`, where each letter is the path of a pen. `draw-devanagari.sh` draws them again and overwrites the UFO files. How it works is written down in [its own page](sources/devanagari/drawing/README.md).
 
-## Known limits
-
-- For outlined text, use the fixed weights. A variable font is made of overlapping parts, and an outline shows them.
-- Capitals with stacked accents, as in Vietnamese or Yoruba, need a line height of 1.25 or more.
-- Black headlines can be tightened to about -2 percent before letters start to touch.
-- For Hindi and mixed paragraphs, use automatic line spacing or a line height of 1.56. A fixed value of 1.2 can make vowel marks touch across lines.
-- Devanagari must not be letterspaced: any added space breaks the headline.
-- The variable files are 2.4 to 4.5 MB, because the short i has many lengths in every weight. For the web, subset by script.
+</details>
 
 ## How it was made
 
@@ -102,6 +185,19 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 **References.** Inter set the height of the small letters, the sturdiness of Regular and the grey of a paragraph. Helvetica, Helvetica Neue and Futura were measured for scale. Three pictures of lettering were followed as ideas: their makers are not known to us. [documentation/DESIGN-RECORD.md](documentation/DESIGN-RECORD.md) says what was taken from each, what was not, and what cannot be known.
 
 ## Changelog
+
+**Version 1.200, 28 December 2026**
+- Calmer letters. The difference between thick and thin is smaller, in Hindi and in English, most of all in headlines
+- Rounder Hindi letters. Every letter, sign, figure and joined letter was compared with established Hindi typefaces, and those that were built differently are redrawn: among them ज झ इ ए उ ऊ ऋ ड ङ, the figures ३ and ६, and the signs under द
+- The thick side of the Hindi pen is now where a reed pen has it, at the top left and the bottom right
+- Smoother curves. Every edge was measured for soft bends, and the bowls of ज झ इ ज्ञ, the figures ३ ९ and 2, and the rings of द्व and द्ध were redrawn
+- The dot of क़ ख़ ग़ ज़ फ़ hangs under the bowl of the letter
+- Half letters meet ज, as in सब्ज़ी and इज़्ज़त
+- The letter alternates show their names again in the fixed fonts
+- Lines can break in other places than in 1.103, because some letters have new widths
+
+<details>
+<summary><b>Earlier versions</b></summary>
 
 **Version 1.103, 27 December 2026**
 - Cleaner drawings. Points a letter does not need are gone. The Devanagari masters now hold the drawn cubic curves, with points where a curve is highest, lowest, furthest left and furthest right
@@ -129,6 +225,8 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 **Version 1.000, 23 December 2026**
 - First version of both families
+
+</details>
 
 ## Licence
 

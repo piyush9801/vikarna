@@ -5,7 +5,7 @@ The grid
   540, 720 and 900 units, with a descender of 180. One square is 45 units, a quarter of the descender,
   so the x-height is 12 squares, capitals 16, ascenders 17, descenders 4.
 The two cuts (optical size)
-  T = 0, headline: true circles, a clear diagonal stress, close spacing.
+  T = 0, headline: true circles, a light diagonal stress (thick to thin about 1.3), close spacing.
   T = 1, reading: the circle is a little narrower, the stress almost level, strokes sturdier, spacing open.
 Rules
   1. The outside of a round is a circle; the inside is an ellipse that leans along the falling diagonal.
@@ -53,12 +53,12 @@ def core(W, T=0, F=None):
         return a+(b-a)*W if W <= 1 else b+(c-b)*(W-1)
     X, H, A, DE, o = 12*SQR, 16*SQR, 17*SQR, -4*SQR, 12
     snap = lambda v, n=5: max(n, round(v/n)*n)
-    V, h, hs = mix(20, 72, 134, 28, 87, 138), mix(20, 62, 92, 26, 73, 98), mix(20, 54, 66, 25, 62, 70)               # stems, level strokes, level strokes stacked three high
-    VC, hC, hc = mix(20, 80, 146, 29, 94, 150), mix(20, 68, 102, 27, 79, 108), mix(20, 60, 76, 26, 70, 80)             # capitals
+    V, h, hs = mix(20, 72, 134, 28, 87, 138), mix(19, 65, 105, 26, 78, 109), mix(19, 57, 75, 25, 66, 78)               # stems, level strokes, level strokes stacked three high
+    VC, hC, hc = mix(20, 80, 146, 29, 94, 150), mix(19, 72, 114, 27, 84, 118), mix(19, 63, 85, 26, 74, 88)             # capitals
     st, rd, dg, op = mix(72, 60, 38, 84, 74, 48), mix(42, 36, 22, 54, 45, 28), mix(18, 11, 4, 28, 20, 8), mix(38, 30, 18, 50, 40, 26)
     fx = 1-.07*T                                                          # the reading cut narrows its circles
     sx = mix(0, 10, 30)                                                   # how far a stem stands outside its circle
-    ln, lc = mix(.06, .24, .38, .055, .152, .24), mix(.05, .20, .34, .045, .14, .23)                       # how far the inside leans, small rounds and large
+    ln, lc = mix(.014, .085, .13, .013, .066, .10), mix(.012, .075, .12, .011, .060, .095)                       # how far the inside leans, small rounds and large
     if ITAL:
         # leaning a ring makes its falling side heavier and its rising side lighter; the inside gives that back beforehand
         back = lambda v, l, R: .174/F*(v+l)/2/(R-(v+l)/2); ln -= back(V, h, X/2+12); lc -= back(VC, hC, H/2+12)
@@ -96,7 +96,7 @@ def core(W, T=0, F=None):
     op_ = mix(1, .85, .6)          # an open shape: its inside leans less, or its tight end sits right beside the opening
     def ring(cx, cy, R, v=V, ht=h, s=ln, rx=None): q = rx or R; return [loop(el(cx, cy, q, R)), loop(inside(cx-q+v, cy-R+ht, cx+q-v, cy+R-ht, s), True)]
     SG = {0: (1, 1), 1: (-1, 1), 2: (-1, -1), 3: (1, -1)}
-    slim = mix(1, .92, .72, 1, .96, .75)                                  # how much of its weight a tail still has at the cut
+    slim = mix(1, .97, .86, 1, .98, .87)                                  # how much of its weight a tail still has at the cut
     reach = mix(0, .03, .12)                                             # and how much further round it goes, in quarters
     turn = math.radians(42)
     wide = mix(.95, .95, 1.12)          # how far the inside of an open round reaches towards the opening, in half widths
@@ -194,7 +194,7 @@ def core(W, T=0, F=None):
         """a stem with its right edge at x that turns left on a circle around (x-r, cy)"""
         q = rx or r; dn = 110 if HV else 44; O, I = el(x-q, cy, q, r), inn(x-q, cy, q-v, r-ht, ln*op_); t, u = ends(O, I, 2, x-q, cy)
         return Path().b(split(O[2], t, 1)).b(O[3]).l(x, top, *((x-v+nk, top, x-v+nk, top-dn, x-v, top-dn) if nk else (x-v, top))).b(rev(I[3])).b(rev(split(I[2], u, 1)))
-    vh = mix(20, 72, 126, 28, 85, 132); hh_ = mix(20, 57, 80, 25, 66, 84); hk = (mix(120, 130, 150), mix(180, 196, 236), mix(100, 66, 40)); hj = (hk[0], mix(180, 196, 244), hk[2])
+    vh = mix(20, 72, 126, 28, 85, 132); hh_ = mix(19, 62, 98, 25, 73, 102); hk = (mix(120, 130, 150), mix(180, 196, 236), mix(100, 66, 40)); hj = (hk[0], mix(180, 196, 244), hk[2])
     g('l', st, op-10, foot(0, A, vh, hh_, *hk))
     tb_ = mix(140, 136, 118); tl = mix(56, 54, 44, 80, 76, 56)                 # the head of t is cut at 45
     tt = foot(0, X, vh, hh_, *hk); th_t = mix(120, 120, 150, 120, 126, 156); th_t = max(th_t, vh*F+24) if HV else th_t; tt.p[0] = ('M', (vh, X+th_t)); tt.p[1] = ('L', (0, X+th_t-vh*F))          # above the bar the stem always shows before it is cut
@@ -212,7 +212,7 @@ def core(W, T=0, F=None):
     aw = mix(412, 424, 456, 420, 440, 474); ra = mix(200, 206, 222, 204, 214, 230); O, I = el(aw-ra, X+o-ra, ra), inn(aw-ra, X+o-ra, ra-V, ra-h); t, u = ends(O, I, 1, aw-ra, X+o-ra)
     a1 = Path(aw-V, 0).l(aw, 0).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0]))
     # and an oval bowl that runs into the stem, its inside leaning like every other round
-    rb = mix(156, 158, 168, 156, 160, 170); xo = mix(180, 190, 200); hb_ = mix(20, 54, 66, 25, 62, 70); xs = aw-V; yl = rb+(rb-hb_)*mix(.06, .30, .42)
+    rb = mix(156, 158, 168, 156, 160, 170); xo = mix(180, 190, 200); hb_ = mix(19, 57, 75, 25, 66, 78); xs = aw-V; yl = rb+(rb-hb_)*mix(.06, .30, .42)
     a2 = Path(xs+V*.5, 2*rb).b(quarter('hv', (xo, 2*rb), (0, rb), K)).b(quarter('vh', (0, rb), (xo, 0), K)).l(xs+V*.5, 0)
     a3 = Path(xs, 2*rb-hb_).b(quarter('hv', (V+mix(140, 86, 44), 2*rb-hb_), (V, yl), K)).b(quarter('vh', (V, yl), (V+mix(160, 170, 130), hb_), K)).l(xs, hb_); a3.hole = True
     g(SWAP.get('a', 'a'), rd-2, st-4, a1, a2, a3)
@@ -309,7 +309,7 @@ def core(W, T=0, F=None):
     Yw = mix(560, 586, 630, 570, 610, 644); yl_ = Yw/2-VC/2; yv = H-yl_*F; g('Y', dg, dg, Path(yl_, 0).l(yl_+VC, 0, yl_+VC, yv, Yw, H, Yw-U1, H, (Yw-U1+c1)/2, H-(Yw-U1-c1)/2*F, c1, H, 0, H, yl_, yv))
 
     # ------------------------------------------------------------ figures
-    vN, hN, hn = mix(20, 76, 142, 27, 86, 146), mix(20, 64, 98, 26, 72, 102), mix(20, 58, 76, 26, 68, 80)
+    vN, hN, hn = mix(20, 76, 142, 27, 86, 146), mix(19, 68, 109, 26, 77, 112), mix(19, 61, 84, 26, 72, 87)
     r0 = mix(212, 220, 240, 216, 234, 248); O, P, I, Q = el(r0, H+o-r0, r0), el(r0, r0-o, r0), inn(r0, H+o-r0, r0-vN, r0-hN), inn(r0, r0-o, r0-vN, r0-hN)
     g('zero', rd, rd, loop([O[0], O[1], P[2], P[3]]).l(2*r0, H+o-r0), loop([I[0], I[1], Q[2], Q[3]], True).l(*I[0][0]))
     f1 = mix(146, 156, 150, 160, 190, 184); q = snap(u1/2*mix(1, 1.15, 1.1)); g('one', op+6, st-10, Path(f1, 0).l(f1+vN, 0, f1+vN, H, f1, H, 0, H-f1*F, q/F, H-f1*F-q, f1, H-2*q))
@@ -319,7 +319,15 @@ def core(W, T=0, F=None):
     x2 = r2+mix(0, 2, 6); e2 = iy/F-ix_; xb = x2-e2                                                  # the inner line meets the foot at x = 0
     x2 = e2-0; x2 = max(x2, 0); O, I = el(x2, y2, r2), inn(x2, y2, r2-vN, r2-hN, l2_); t, u = ends(O, I, 1, x2, y2)
     hz_ = hN*mix(1, 1.16, 1.14)                                         # an open figure stands on a heavier foot
-    g('two', op+4, op+6, Path(0, 0).l(x2+r2-10, 0, x2+r2-10, hz_, x2+px-(py-hz_)/F, hz_).b(split(O[3], to, 1)).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(split(I[3], ri_, 1))).l(0, 0))
+    RUN = (1.3, 1.5)
+    def run(c, m, k=.62):
+        """the last quarter of the round opens slowly into the 45 degree line, so no bend shows where the straight begins.
+        c: the quarter that ends upright at the right; m: how far down the line the curve reaches, in lengths of its upright part"""
+        a_, b_, p_, e_ = c; t_ = slope45(c, 1/F); (qx, qy), _ = at(c, t_); ex, ey = e_; cy = qy+(ex-qx)*F; d = ey-cy; l = m*d/(1+F**2)**.5
+        dx, dy = ex-l, cy-l*F; hx, hy = ex-l*(1-k), cy-l*F*(1-k)
+        bend = abs(b_[0]-ex)/(ey-p_[1])**2; u_ = min(.95, (abs(hx-ex)/bend)**.5/d)          # starts as round as the quarter above ends
+        return ((dx, dy), (hx, hy), (ex, ey-u_*d), e_)
+    g('two', op+4, op+6, Path(0, 0).l(x2+r2-10, 0, x2+r2-10, hz_, x2+px-(py-hz_)/F, hz_).b(run(O[3], RUN[0])).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(run(I[3], RUN[1]))).l(0, 0))
     tot = H+2*o+hn; r1 = mix(184, 194, 204); r2 = tot/2-r1; mb = -o+2*r2-hn; xw = mix(1, 1.02, 1.1, 1, 1.07, 1.13); c3 = r2*xw-mix(22, 20, 14); mx = c3-mix(70, 70, 66)
     O, I = el(c3, H+o-r1, r1*xw, r1), inn(c3, H+o-r1, r1*xw-vN*.95, r1-hn, ln*op_); t, u = ends(O, I, 1)
     t3 = Path(mx, mb).b(O[3]).b(O[0]).b(split(O[1], 0, t)).b(rev(split(I[1], 0, u))).b(rev(I[0])).b(rev(I[3])).l(mx, mb+hn)

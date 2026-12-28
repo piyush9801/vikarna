@@ -8,7 +8,7 @@
     <contour>
       <point x="13" y="0" type="line"/>
       <point x="120" y="0" type="line"/>
-      <point x="182" y="370" type="line"/>
+      <point x="177" y="342" type="line"/>
       <point x="248" y="765" type="line"/>
       <point x="141" y="765" type="line"/>
     </contour>
@@ -24,14 +24,14 @@
       <point x="108" y="340" type="curve" smooth="yes"/>
       <point x="98" y="280" type="line"/>
       <point x="161" y="280" type="line"/>
-      <point x="176" y="370" type="line"/>
-      <point x="182" y="370" type="line"/>
-      <point x="192" y="431"/>
-      <point x="239" y="473"/>
-      <point x="295" y="473" type="curve" smooth="yes"/>
-      <point x="373" y="473"/>
-      <point x="433" y="393"/>
-      <point x="419" y="311" type="curve" smooth="yes"/>
+      <point x="171" y="342" type="line"/>
+      <point x="177" y="342" type="line"/>
+      <point x="189" y="410"/>
+      <point x="252" y="464"/>
+      <point x="319" y="464" type="curve" smooth="yes"/>
+      <point x="388" y="464"/>
+      <point x="436" y="408"/>
+      <point x="424" y="339" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

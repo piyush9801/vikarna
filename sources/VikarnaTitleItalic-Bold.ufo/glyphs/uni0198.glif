@@ -14,25 +14,25 @@
     <contour>
       <point x="112" y="185" type="line"/>
       <point x="737" y="720" type="line"/>
-      <point x="628" y="720" type="line"/>
-      <point x="130" y="294" type="line"/>
+      <point x="591" y="720" type="line"/>
+      <point x="136" y="330" type="line"/>
     </contour>
     <contour>
-      <point x="461" y="0" type="line"/>
+      <point x="489" y="0" type="line"/>
       <point x="627" y="0" type="line"/>
-      <point x="304" y="387" type="line"/>
-      <point x="208" y="304" type="line"/>
+      <point x="298" y="394" type="line"/>
+      <point x="218" y="326" type="line"/>
     </contour>
     <contour>
       <point x="844" y="591" type="line"/>
       <point x="856" y="662"/>
       <point x="808" y="720"/>
       <point x="737" y="720" type="curve" smooth="yes"/>
-      <point x="671" y="720" type="line"/>
-      <point x="660" y="654" type="line"/>
-      <point x="718" y="654" type="line" smooth="yes"/>
-      <point x="745" y="654"/>
-      <point x="762" y="626"/>
+      <point x="665" y="720" type="line"/>
+      <point x="653" y="648" type="line"/>
+      <point x="721" y="648" type="line" smooth="yes"/>
+      <point x="745" y="648"/>
+      <point x="762" y="622"/>
       <point x="756" y="591" type="curve"/>
     </contour>
   </outline>

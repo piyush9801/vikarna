@@ -17,21 +17,21 @@
       <point x="144" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="247" y="633" type="line"/>
-      <point x="271" y="633" type="line" smooth="yes"/>
-      <point x="415" y="633"/>
-      <point x="524" y="512"/>
-      <point x="524" y="368" type="curve" smooth="yes"/>
-      <point x="524" y="217"/>
-      <point x="407" y="87"/>
-      <point x="256" y="87" type="curve" smooth="yes"/>
-      <point x="156" y="87" type="line"/>
+      <point x="246" y="624" type="line"/>
+      <point x="287" y="624" type="line" smooth="yes"/>
+      <point x="428" y="624"/>
+      <point x="530" y="524"/>
+      <point x="530" y="396" type="curve" smooth="yes"/>
+      <point x="530" y="242"/>
+      <point x="390" y="96"/>
+      <point x="210" y="96" type="curve" smooth="yes"/>
+      <point x="157" y="96" type="line"/>
     </contour>
     <contour>
-      <point x="32" y="335" type="line"/>
-      <point x="291" y="335" type="line"/>
-      <point x="303" y="405" type="line"/>
-      <point x="44" y="405" type="line"/>
+      <point x="32" y="332" type="line"/>
+      <point x="291" y="332" type="line"/>
+      <point x="303" y="408" type="line"/>
+      <point x="44" y="408" type="line"/>
     </contour>
   </outline>
 </glyph>

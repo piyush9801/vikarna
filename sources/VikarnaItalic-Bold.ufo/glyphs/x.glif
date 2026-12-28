@@ -6,16 +6,16 @@
   <anchor x="223" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="341" y="0" type="line"/>
+      <point x="351" y="0" type="line"/>
       <point x="471" y="0" type="line"/>
-      <point x="205" y="540" type="line"/>
+      <point x="195" y="540" type="line"/>
       <point x="75" y="540" type="line"/>
     </contour>
     <contour>
       <point x="-25" y="0" type="line"/>
-      <point x="93" y="0" type="line"/>
+      <point x="111" y="0" type="line"/>
       <point x="551" y="540" type="line"/>
-      <point x="433" y="540" type="line"/>
+      <point x="415" y="540" type="line"/>
     </contour>
   </outline>
 </glyph>

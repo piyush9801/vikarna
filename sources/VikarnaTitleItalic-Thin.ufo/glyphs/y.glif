@@ -7,14 +7,14 @@
   <anchor x="179" y="-180" name="bottom"/>
   <outline>
     <contour>
-      <point x="103" y="-180" type="line"/>
+      <point x="98" y="-180" type="line"/>
       <point x="118" y="-180" type="line"/>
       <point x="522" y="540" type="line"/>
-      <point x="507" y="540" type="line"/>
-      <point x="218" y="25" type="line"/>
-      <point x="101" y="540" type="line"/>
+      <point x="502" y="540" type="line"/>
+      <point x="213" y="25" type="line"/>
+      <point x="96" y="540" type="line"/>
       <point x="76" y="540" type="line"/>
-      <point x="200" y="-6" type="line"/>
+      <point x="199" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

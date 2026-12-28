@@ -13,11 +13,11 @@
       <point x="144" y="0"/>
       <point x="222" y="0" type="curve" smooth="yes"/>
       <point x="300" y="0" type="line"/>
-      <point x="300" y="70" type="line"/>
-      <point x="235" y="70" type="line" smooth="yes"/>
-      <point x="207" y="70"/>
-      <point x="184" y="93"/>
-      <point x="184" y="121" type="curve" smooth="yes"/>
+      <point x="300" y="82" type="line"/>
+      <point x="235" y="82" type="line" smooth="yes"/>
+      <point x="207" y="82"/>
+      <point x="184" y="106"/>
+      <point x="184" y="134" type="curve" smooth="yes"/>
     </contour>
     <contour>
       <point x="52" y="258" type="line"/>

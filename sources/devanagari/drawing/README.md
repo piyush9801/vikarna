@@ -24,6 +24,7 @@ Drawn again with the versions in `requirements.txt`, all thirty-six masters come
 |---|---|
 | `akshar.py` | Every letter and sign as the path of a hand, in hundredths of the height |
 | `kalam.py` | The pen: how thick a stroke is in each direction, and how strokes end and meet |
+| `hand.py` | Strokes that turn and change their weight along the way, as in ज, झ and इ |
 | `match.py` | Gives each letter the same points in all eighteen drawings, so that a variable font can run through them |
 | `deva.py` | Places the letters in font units, in each weight and cut |
 | `arms.py` | How far the arm of each half letter reaches into the next letter |

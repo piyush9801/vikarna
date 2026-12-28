@@ -4,22 +4,22 @@
   <unicode hex="0041"/>
   <anchor x="415" y="720" name="top"/>
   <anchor x="295" y="0" name="bottom"/>
-  <anchor x="585" y="0" name="ogonek"/>
+  <anchor x="590" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="425" y="720" type="line"/>
       <point x="405" y="720" type="line"/>
       <point x="0" y="0" type="line"/>
-      <point x="15" y="0" type="line"/>
-      <point x="406" y="695" type="line"/>
-      <point x="565" y="0" type="line"/>
+      <point x="20" y="0" type="line"/>
+      <point x="411" y="695" type="line"/>
+      <point x="570" y="0" type="line"/>
       <point x="590" y="0" type="line"/>
     </contour>
     <contour>
-      <point x="102" y="160" type="line"/>
-      <point x="533" y="160" type="line"/>
-      <point x="536" y="180" type="line"/>
-      <point x="105" y="180" type="line"/>
+      <point x="103" y="160" type="line"/>
+      <point x="536" y="160" type="line"/>
+      <point x="539" y="179" type="line"/>
+      <point x="106" y="179" type="line"/>
     </contour>
   </outline>
 </glyph>

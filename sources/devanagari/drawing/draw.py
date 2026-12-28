@@ -70,7 +70,13 @@ def shape(a):
     try: return n, [(bool(z[0].hole), [p.p for p in z]) for z in map(lean, pieces(n, Gs))]
     except AssertionError as e: return n, repr(e)
 def same(q): return tuple(tuple((str(s[0]),)+tuple((round(p[0]-w[0][1][0], 2), round(p[1], 2)) for p in s[1:]) for s in w) for w in q)          # the same piece in another letter has the same key, wherever it stands
-def clean(q): return best(q)[0]          # the fewest points (tidy.py)
+def clean(q):
+    """the fewest points (tidy.py). With KEEP=<folder> a piece that was cleaned before, by the same tidy.py, is read back instead of worked out again"""
+    d = os.environ.get('KEEP')
+    if not d: return best(q)[0]
+    import hashlib, pickle; f = f"{d}/{hashlib.sha1(repr(q).encode()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tidy.py'), 'rb').read()).hexdigest()}"
+    if os.path.exists(f): return pickle.load(open(f, 'rb'))
+    r = best(q)[0]; pickle.dump(r, open(f'{f}.{os.getpid()}', 'wb')); os.replace(f'{f}.{os.getpid()}', f); return r
 def finish(a):
     """one letter as points: hidden ends made plain (whole.py), then whole units"""
     n, P = a; return n, [contour(*q) for q in (plain(P)[0] if P else [])]

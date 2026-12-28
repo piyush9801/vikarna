@@ -42,6 +42,9 @@ def fixed(p):
         if q.numberOfContours > 0: q.flags[0] &= ~0x40          # no part lies over another any more
     v.ensureDecompiled(); [v['GDEF'].table.GlyphClassDef.classDefs.pop(n, None) for n in spare]
     for t in ('GSUB', 'GPOS', 'GDEF', 'meta'): f[t] = v[t]
+    for r in f['GSUB'].table.FeatureList.FeatureRecord:          # the names of the letter alternates have other numbers in a fixed font
+        q = r.Feature.FeatureParams; i = getattr(q, 'UINameID', None)
+        if i: t = v['name'].getDebugName(i); q.UINameID = next((n.nameID for n in f['name'].names if n.nameID > 255 and n.toUnicode() == t), None) or f['name'].addMultilingualName({'en': t}, f, minNameID=255)
     codes = {c: n for c, n in v.getBestCmap().items() if n in set(add)}
     for t in f['cmap'].tables:
         if t.isUnicode(): t.cmap.update(codes)

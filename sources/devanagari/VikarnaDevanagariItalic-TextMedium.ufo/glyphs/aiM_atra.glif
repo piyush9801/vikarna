@@ -3,32 +3,35 @@
   <unicode hex="0948"/>
   <outline>
     <contour>
-      <point x="-136" y="1814" type="line"/>
-      <point x="-10" y="1702"/>
-      <point x="85" y="1534"/>
-      <point x="85" y="1350" type="curve" smooth="yes"/>
-      <point x="85" y="1335"/>
-      <point x="84" y="1319"/>
-      <point x="83" y="1304" type="curve"/>
+      <point x="-130" y="1819" type="line"/>
+      <point x="-14" y="1720"/>
+      <point x="89" y="1544"/>
+      <point x="89" y="1371" type="curve" smooth="yes"/>
+      <point x="89" y="1348"/>
+      <point x="88" y="1326"/>
+      <point x="84" y="1304" type="curve"/>
       <point x="225" y="1304" type="line"/>
-      <point x="230" y="1331"/>
-      <point x="232" y="1359"/>
-      <point x="232" y="1386" type="curve" smooth="yes"/>
-      <point x="232" y="1591"/>
-      <point x="113" y="1790"/>
-      <point x="-22" y="1911" type="curve"/>
+      <point x="229" y="1330"/>
+      <point x="231" y="1356"/>
+      <point x="231" y="1383" type="curve" smooth="yes"/>
+      <point x="231" y="1585"/>
+      <point x="111" y="1794"/>
+      <point x="-24" y="1909" type="curve"/>
     </contour>
     <contour>
-      <point x="-436" y="1579" type="line"/>
-      <point x="-258" y="1538"/>
-      <point x="-102" y="1445"/>
-      <point x="15" y="1304" type="curve"/>
-      <point x="206" y="1304" type="line"/>
-      <point x="152" y="1377"/>
-      <point x="104" y="1437"/>
-      <point x="34" y="1497" type="curve" smooth="yes"/>
-      <point x="-66" y="1583"/>
-      <point x="-185" y="1650"/>
+      <point x="-434" y="1581" type="line"/>
+      <point x="-371" y="1567"/>
+      <point x="-322" y="1554"/>
+      <point x="-265" y="1528" type="curve" smooth="yes"/>
+      <point x="-157" y="1478"/>
+      <point x="-49" y="1397"/>
+      <point x="26" y="1304" type="curve"/>
+      <point x="201" y="1304" type="line"/>
+      <point x="160" y="1363"/>
+      <point x="122" y="1412"/>
+      <point x="69" y="1462" type="curve" smooth="yes"/>
+      <point x="-36" y="1562"/>
+      <point x="-172" y="1646"/>
       <point x="-313" y="1685" type="curve"/>
     </contour>
   </outline>

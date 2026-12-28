@@ -8,14 +8,14 @@
     <contour>
       <point x="32" y="0" type="line"/>
       <point x="549" y="0" type="line"/>
-      <point x="549" y="113" type="line"/>
-      <point x="228" y="113" type="line"/>
-      <point x="538" y="427" type="line"/>
+      <point x="549" y="125" type="line"/>
+      <point x="258" y="125" type="line"/>
+      <point x="538" y="415" type="line"/>
       <point x="538" y="540" type="line"/>
       <point x="32" y="540" type="line"/>
-      <point x="32" y="427" type="line"/>
-      <point x="343" y="427" type="line"/>
-      <point x="32" y="113" type="line"/>
+      <point x="32" y="415" type="line"/>
+      <point x="312" y="415" type="line"/>
+      <point x="32" y="125" type="line"/>
     </contour>
   </outline>
 </glyph>

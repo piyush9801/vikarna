@@ -15,20 +15,20 @@
     <contour>
       <point x="130" y="0" type="line"/>
       <point x="529" y="0" type="line"/>
-      <point x="529" y="79" type="line"/>
-      <point x="130" y="79" type="line"/>
+      <point x="529" y="84" type="line"/>
+      <point x="130" y="84" type="line"/>
     </contour>
     <contour>
-      <point x="130" y="641" type="line"/>
-      <point x="519" y="641" type="line"/>
+      <point x="130" y="636" type="line"/>
+      <point x="519" y="636" type="line"/>
       <point x="519" y="720" type="line"/>
       <point x="130" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="130" y="335" type="line"/>
-      <point x="489" y="335" type="line"/>
-      <point x="489" y="405" type="line"/>
-      <point x="130" y="405" type="line"/>
+      <point x="130" y="333" type="line"/>
+      <point x="489" y="333" type="line"/>
+      <point x="489" y="407" type="line"/>
+      <point x="130" y="407" type="line"/>
     </contour>
   </outline>
 </glyph>

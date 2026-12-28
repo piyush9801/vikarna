@@ -140,6 +140,12 @@
     <string>da_uu.glif</string>
     <key>da_va</key>
     <string>da_va.glif</string>
+    <key>da_va_ri</key>
+    <string>da_va_ri.glif</string>
+    <key>da_va_u</key>
+    <string>da_va_u.glif</string>
+    <key>da_va_uu</key>
+    <string>da_va_uu.glif</string>
     <key>da_ya</key>
     <string>da_ya.glif</string>
     <key>danda</key>
@@ -1946,12 +1952,90 @@
     <string>iM_atra.353.s.glif</string>
     <key>iMatra.353.t</key>
     <string>iM_atra.353.t.glif</string>
+    <key>iMatra.354</key>
+    <string>iM_atra.354.glif</string>
+    <key>iMatra.354.s</key>
+    <string>iM_atra.354.s.glif</string>
+    <key>iMatra.354.t</key>
+    <string>iM_atra.354.t.glif</string>
+    <key>iMatra.355</key>
+    <string>iM_atra.355.glif</string>
+    <key>iMatra.355.s</key>
+    <string>iM_atra.355.s.glif</string>
+    <key>iMatra.355.t</key>
+    <string>iM_atra.355.t.glif</string>
+    <key>iMatra.356</key>
+    <string>iM_atra.356.glif</string>
+    <key>iMatra.356.s</key>
+    <string>iM_atra.356.s.glif</string>
+    <key>iMatra.356.t</key>
+    <string>iM_atra.356.t.glif</string>
+    <key>iMatra.357</key>
+    <string>iM_atra.357.glif</string>
+    <key>iMatra.357.s</key>
+    <string>iM_atra.357.s.glif</string>
+    <key>iMatra.357.t</key>
+    <string>iM_atra.357.t.glif</string>
+    <key>iMatra.358</key>
+    <string>iM_atra.358.glif</string>
+    <key>iMatra.358.s</key>
+    <string>iM_atra.358.s.glif</string>
+    <key>iMatra.358.t</key>
+    <string>iM_atra.358.t.glif</string>
+    <key>iMatra.359</key>
+    <string>iM_atra.359.glif</string>
+    <key>iMatra.359.s</key>
+    <string>iM_atra.359.s.glif</string>
+    <key>iMatra.359.t</key>
+    <string>iM_atra.359.t.glif</string>
     <key>iMatra.36</key>
     <string>iM_atra.36.glif</string>
     <key>iMatra.36.s</key>
     <string>iM_atra.36.s.glif</string>
     <key>iMatra.36.t</key>
     <string>iM_atra.36.t.glif</string>
+    <key>iMatra.360</key>
+    <string>iM_atra.360.glif</string>
+    <key>iMatra.360.s</key>
+    <string>iM_atra.360.s.glif</string>
+    <key>iMatra.360.t</key>
+    <string>iM_atra.360.t.glif</string>
+    <key>iMatra.361</key>
+    <string>iM_atra.361.glif</string>
+    <key>iMatra.361.s</key>
+    <string>iM_atra.361.s.glif</string>
+    <key>iMatra.361.t</key>
+    <string>iM_atra.361.t.glif</string>
+    <key>iMatra.362</key>
+    <string>iM_atra.362.glif</string>
+    <key>iMatra.362.s</key>
+    <string>iM_atra.362.s.glif</string>
+    <key>iMatra.362.t</key>
+    <string>iM_atra.362.t.glif</string>
+    <key>iMatra.363</key>
+    <string>iM_atra.363.glif</string>
+    <key>iMatra.363.s</key>
+    <string>iM_atra.363.s.glif</string>
+    <key>iMatra.363.t</key>
+    <string>iM_atra.363.t.glif</string>
+    <key>iMatra.364</key>
+    <string>iM_atra.364.glif</string>
+    <key>iMatra.364.s</key>
+    <string>iM_atra.364.s.glif</string>
+    <key>iMatra.364.t</key>
+    <string>iM_atra.364.t.glif</string>
+    <key>iMatra.365</key>
+    <string>iM_atra.365.glif</string>
+    <key>iMatra.365.s</key>
+    <string>iM_atra.365.s.glif</string>
+    <key>iMatra.365.t</key>
+    <string>iM_atra.365.t.glif</string>
+    <key>iMatra.366</key>
+    <string>iM_atra.366.glif</string>
+    <key>iMatra.366.s</key>
+    <string>iM_atra.366.s.glif</string>
+    <key>iMatra.366.t</key>
+    <string>iM_atra.366.t.glif</string>
     <key>iMatra.37</key>
     <string>iM_atra.37.glif</string>
     <key>iMatra.37.s</key>
@@ -2384,8 +2468,6 @@
     <string>ja.n.h.a1.glif</string>
     <key>ja.o.h</key>
     <string>ja.o.h.glif</string>
-    <key>ja.o.h.a1</key>
-    <string>ja.o.h.a1.glif</string>
     <key>ja.s.h</key>
     <string>ja.s.h.glif</string>
     <key>ja_n</key>
@@ -2406,8 +2488,6 @@
     <string>ja_n.n.h.a1.glif</string>
     <key>ja_n.o.h</key>
     <string>ja_n.o.h.glif</string>
-    <key>ja_n.o.h.a1</key>
-    <string>ja_n.o.h.a1.glif</string>
     <key>ja_n.s.h</key>
     <string>ja_n.s.h.glif</string>
     <key>ja_n_ra</key>
@@ -2680,6 +2760,8 @@
     <string>na.h.a3.glif</string>
     <key>na.h.a4</key>
     <string>na.h.a4.glif</string>
+    <key>na.j.h</key>
+    <string>na.j.h.glif</string>
     <key>na.n.h</key>
     <string>na.n.h.glif</string>
     <key>na.n.h.a1</key>
@@ -2698,6 +2780,8 @@
     <string>na_n.glif</string>
     <key>na_n.h</key>
     <string>na_n.h.glif</string>
+    <key>na_n.j.h</key>
+    <string>na_n.j.h.glif</string>
     <key>na_n.l</key>
     <string>na_n.l.glif</string>
     <key>na_n.m</key>

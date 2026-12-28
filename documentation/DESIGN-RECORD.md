@@ -2,7 +2,7 @@
 
 Vikarna was designed by Piyush Kumar and Aayush Kumar. Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
 
-It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The Devanagari was drawn from 23 to 26 December, and the Latin was kerned again. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
+It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The Devanagari was drawn from 23 to 26 December, and the Latin was kerned again. On 28 December the difference between thick and thin was made smaller in both scripts, and Hindi letters that were built differently from established typefaces were drawn again. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
 
 ## In short
 
@@ -23,6 +23,7 @@ It was made on 22 and 23 December 2026. On 24 December the Black was made strong
 | A picture of the word race | Large, plain circles | Its hairlines, one-storey a and spacing | Maker and licence unknown |
 | Calcula | Possibly the diamond dot. The recorded reason is the mark of the Devanagari reed pen, but this page had been seen earlier | Its square, interlocking letters | Commercial |
 | Poppins Devanagari, by Indian Type Foundry and Ninad Kale | Visual reference for proportions and the placement of signs | The outlines, the strokes and their thick and thin, the dots, the numerals, the forms of ल and ळ | OFL, Copyright 2020 The Poppins Project Authors |
+| Devanagari MT, Devanagari Sangam MN, Shree Devanagari 714, ITF Devanagari, Kohinoor Devanagari | Compared for the build of each Hindi letter: heights, widths, where strokes begin, end and meet, and the thick side of the pen | Outlines, spacing tables, kerning | Commercial, part of macOS |
 | Poppins, Mukta and Anek Devanagari | References for comparing the spacing between letters | Outlines, spacing tables, kerning | OFL |
 | The Romain du Roi grid, 1690s | The habit of placing letters on a grid | Its letters | Public domain |
 

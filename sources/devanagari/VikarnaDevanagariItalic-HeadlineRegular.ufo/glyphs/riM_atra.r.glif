@@ -2,26 +2,26 @@
 <glyph name="riMatra.r" format="2">
   <outline>
     <contour>
-      <point x="-27" y="88" type="line"/>
-      <point x="-166" y="88"/>
-      <point x="-319" y="-51"/>
-      <point x="-319" y="-204" type="curve" smooth="yes"/>
-      <point x="-319" y="-327"/>
-      <point x="-221" y="-416"/>
-      <point x="-95" y="-416" type="curve" smooth="yes"/>
-      <point x="-32" y="-416"/>
-      <point x="35" y="-394"/>
-      <point x="89" y="-353" type="curve"/>
-      <point x="37" y="-282" type="line"/>
-      <point x="9" y="-304"/>
-      <point x="-12" y="-314"/>
-      <point x="-45" y="-314" type="curve" smooth="yes"/>
-      <point x="-129" y="-314"/>
-      <point x="-189" y="-240"/>
-      <point x="-189" y="-158" type="curve" smooth="yes"/>
-      <point x="-189" y="-103"/>
-      <point x="-163" y="-13"/>
-      <point x="-43" y="-13" type="curve"/>
+      <point x="-6" y="89" type="line"/>
+      <point x="-193" y="89"/>
+      <point x="-363" y="-66"/>
+      <point x="-363" y="-248" type="curve" smooth="yes"/>
+      <point x="-363" y="-389"/>
+      <point x="-253" y="-491"/>
+      <point x="-107" y="-491" type="curve" smooth="yes"/>
+      <point x="-29" y="-491"/>
+      <point x="49" y="-463"/>
+      <point x="115" y="-410" type="curve"/>
+      <point x="46" y="-327" type="line"/>
+      <point x="0" y="-365"/>
+      <point x="-45" y="-389"/>
+      <point x="-101" y="-389" type="curve" smooth="yes"/>
+      <point x="-188" y="-389"/>
+      <point x="-241" y="-325"/>
+      <point x="-241" y="-244" type="curve" smooth="yes"/>
+      <point x="-241" y="-130"/>
+      <point x="-132" y="-13"/>
+      <point x="-22" y="-13" type="curve"/>
     </contour>
   </outline>
 </glyph>

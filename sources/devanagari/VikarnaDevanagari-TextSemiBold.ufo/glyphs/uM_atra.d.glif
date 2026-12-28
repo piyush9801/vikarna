@@ -2,32 +2,32 @@
 <glyph name="uMatra.d" format="2">
   <outline>
     <contour>
-      <point x="-83" y="-162" type="line"/>
-      <point x="-64" y="-137"/>
-      <point x="-53" y="-123"/>
-      <point x="-21" y="-123" type="curve" smooth="yes"/>
-      <point x="40" y="-123"/>
-      <point x="89" y="-187"/>
-      <point x="89" y="-245" type="curve" smooth="yes"/>
-      <point x="89" y="-288"/>
-      <point x="66" y="-326"/>
-      <point x="21" y="-326" type="curve" smooth="yes"/>
-      <point x="-89" y="-326"/>
-      <point x="-185" y="-274"/>
-      <point x="-267" y="-204" type="curve"/>
-      <point x="-370" y="-308" type="line"/>
-      <point x="-268" y="-395"/>
-      <point x="-136" y="-449"/>
-      <point x="0" y="-449" type="curve" smooth="yes"/>
-      <point x="126" y="-449"/>
-      <point x="243" y="-355"/>
-      <point x="243" y="-224" type="curve" smooth="yes"/>
-      <point x="243" y="-94"/>
-      <point x="126" y="0"/>
+      <point x="-99" y="-194" type="line"/>
+      <point x="-69" y="-156"/>
+      <point x="-41" y="-127"/>
+      <point x="11" y="-127" type="curve" smooth="yes"/>
+      <point x="74" y="-127"/>
+      <point x="116" y="-181"/>
+      <point x="116" y="-243" type="curve" smooth="yes"/>
+      <point x="116" y="-312"/>
+      <point x="61" y="-380"/>
+      <point x="-11" y="-380" type="curve" smooth="yes"/>
+      <point x="-134" y="-380"/>
+      <point x="-253" y="-326"/>
+      <point x="-344" y="-244" type="curve"/>
+      <point x="-438" y="-338" type="line"/>
+      <point x="-319" y="-442"/>
+      <point x="-157" y="-507"/>
+      <point x="0" y="-507" type="curve" smooth="yes"/>
+      <point x="142" y="-507"/>
+      <point x="270" y="-399"/>
+      <point x="270" y="-254" type="curve" smooth="yes"/>
+      <point x="270" y="-107"/>
+      <point x="142" y="0"/>
       <point x="0" y="0" type="curve" smooth="yes"/>
-      <point x="-71" y="0"/>
-      <point x="-138" y="-29"/>
-      <point x="-186" y="-81" type="curve"/>
+      <point x="-76" y="0"/>
+      <point x="-154" y="-31"/>
+      <point x="-205" y="-89" type="curve"/>
     </contour>
   </outline>
 </glyph>

@@ -14,10 +14,16 @@ NUKTA = dict(ka=0x958, kha=0x959, ga=0x95A, ja=0x95B, dda=0x95C, ddha=0x95D, pha
 CJCT = {'na_na': 'na na', 'ca_ca': 'ca ca', 'ka_ssa': 'ka ssa', 'ja_nya': 'ja nya', 'da_ya': 'da ya', 'da_va': 'da va', 'da_dha': 'da dha', 'tta_tta': 'tta tta', 'ta_ra': 'ta ra', 'sha_ra': 'sha ra', 'da_ra': 'da ra',
     'tta_ttha': 'tta ttha', 'dda_dda': 'dda dda', 'dda_ddha': 'dda ddha', 'da_da': 'da da', 'da_ma': 'da ma', 'ha_ma': 'ha ma', 'ha_na': 'ha na', 'ha_ya': 'ha ya', 'ha_va': 'ha va'}
 ROOM = json.load(open(DATA+'room.json'))['pieces']          # pieces of headline for places where two syllables would run into each other
-UNDER = 'da da_da da_dha da_ra'.split()          # letters whose tail runs on into the sign under them
+UNDER = 'da da_da da_dha da_va da_ra'.split()          # letters whose tail runs on into the sign under them
 ABOVE = ['eMatra', 'aiMatra', 'reph', 'reph.i', 'reph.ii', 'reph.k', 'reph.m', 'reph.n', 'reph.p', 'candra', 'candrabindu', 'anusvara', 'anusvara.e', 'anusvara.m', 'anusvara.r', 'anusvara.k', 'anusvara.i', 'anusvara.a', 'anusvara.c', 'candrabindu.e', 'candrabindu.r', 'candrabindu.q', 'candrabindu.k', 'candrabindu.c', 'udatta']; BELOW = ['uMatra', 'uuMatra', 'uMatra.r', 'uuMatra.r', 'riMatra', 'riMatra.r', 'uMatra.d', 'uuMatra.d', 'riMatra.d', 'rriMatra', 'liMatra', 'lliMatra', 'halant', 'halant.d', 'nukta', 'anudatta']
 
 
+def belly(g, n, r_, gap):
+    """where the dot hangs: under the lowest point of the first bowl, clear of the upright. Beside the leg of ra, which leaves no room below it. Gives x, and the height for ra"""
+    ps = g['p'][:-1]; pt = [q for p in ps for l in lines(p) for q in l]; x0 = min(q[0] for q in pt)
+    if n == 'ra': y = .35*r_; return min(q[0]+q[1] for q in pt if q[1] < 330)-gap*2**.5-r_-y, y
+    lim = x0+(g['top']-x0)*.55 if n == 'kha' else g['top']-ROW['now']['v']/2-6; xs = np.arange(x0+12, lim, 3); f = np.array([floor_at(ps, x-5, x+5) for x in xs]); k = xs[f < f.min()+5]; x = (k.min()+k.max())/2
+    return min(x, g['top']-ROW['now']['v']/2-gap-r_), None          # never closer to the upright than to the bowl
 def left_at(ps, y0, y1):
     """the ink that lies furthest to the left between two heights"""
     lo = 9e9
@@ -36,12 +42,12 @@ def floor_at(ps, x0, x1):
             pts = [(z[0]+(c[1][0]-z[0])*t/12, z[1]+(c[1][1]-z[1])*t/12) for t in range(13)] if c[0] == 'L' and z else [at((z, *c[1:]), t/16)[0] for t in range(17)] if c[0] == 'C' else [c[1]]
             lo = min([lo]+[y for x, y in pts if x0 <= x <= x1]); z = c[-1]
     return lo
-JA = 'ja ja_n ja_ra ja_n_ra'.split()              # the level stroke of ja stands higher than the arms: before it va, ba and ja have a form .o
+JA = 'ja ja_n ja_ra ja_n_ra'.split()              # the level stroke of ja stands higher than the arms: before it ja has a form .o
 DDA = 'dda dda_ra dda_n dda_n_ra dda_dda dda_ddha'.split(); NA = ['na', 'na_ra', 'na.h']; SHA = ['sha', 'sha.h']
-ALT = {'va': JA+DDA, 'ba': JA+DDA, 'ja': JA, 'ma': NA, 'na': ['ma', 'ma_ra', 'ma.h', 'bha', 'bha_ra', 'bha.h']}                                     # the letters before which a half letter takes its form .o: without arm, or with the arm on the row of that letter
+ALT = {'va': DDA, 'ba': DDA, 'ja': JA, 'ma': NA, 'na': ['ma', 'ma_ra', 'ma.h', 'bha', 'bha_ra', 'bha.h']}                                     # the letters before which a half letter takes its form .o: without arm, or with the arm on the row of that letter
 HA = 'ha ha_ra ha.h ha_ma ha_na ha_ya ha_va'.split()
 MID = {**{n: NA+DDA for n in 'ca pa ssa gha dha ya tha'.split()}, 'sa': NA, 'ja': NA, **{n: ['sa', 'sa_ra', 'sa.h']+(['kha', 'kha_n', 'kha_ra', 'kha.h', 'kha_n.h'] if n == 'na' else ['sha', 'sha_ra', 'sha_n', 'sha.h']) for n in ('na', 'ma', 'bha')}, **{n: DDA+HA+['ma', 'ma_ra', 'ma.h'] for n in 'la ka pha ta'.split()}}        # and those before which it takes its form .n
-JB = dict.fromkeys('ka la ta pha'.split(), JA+['ja.h', 'ja_n.h', 'jha.h'])
+JB = dict.fromkeys('ka la ta pha na'.split(), JA)
 YA = {n: ['ya', 'ya_n', 'ya_ra', 'ya.h']+['tha', 'tha_ra', 'tha.h']*(n in ('ma', 'bha')) for n in ('na', 'sa', 'ma', 'bha')}                                       # .y: the arm on the shoulder of ya
 TRA = ['sa']                # half letters whose arm lies on the row of the arch of tra: after them it takes its form .j
 TIP = 'ya tha sa sha kha ra jha i'.split(); OPEN = 'tha dha bha sha'.split()                 # letters that begin with an open loop, without headline: before them a half letter takes its form .s
@@ -55,6 +61,8 @@ def form_(G, h, b):
     v = h[:-2]+'.s.h'; return v if v in G and b.split('_')[0].split('.')[0] in OPEN else h
 APART = {tuple(x) for x in json.load(open(DATA+'apart.json'))}          # the pairs that no arm can join: the same ones in every weight
 PAIRS = json.load(open(DATA+'pair-counts.json')); SET = {}          # how often two letters meet in Hindi; which letter an arm was laid level with
+def remap(p, f):
+    z = Path(); z.hole = p.hole; z.p = [(c[0], *map(f, c[1:])) for c in p.p]; return z
 def level(G):
     """the dense letters have a little less weight, their level strokes too. Where an arm runs on into the level stroke of one letter, its top is laid on the top of that stroke, or a step of a few units shows"""
     SET.clear()          # what the weight before left behind does not belong to this one
@@ -70,8 +78,17 @@ def level(G):
             e = G.get(a, {}).get('end')
             if not e or abs(e[0][0]-e[1][0]) > 1 or abs((e[0][1]+e[1][1])/2-R_[k]) > 9: continue
             y0, y1 = sorted(v for _, v in e); g = G[a]; mv = lambda q: (q[0], hi) if abs(q[1]-y1) < .6 else (q[0], lo) if abs(q[1]-y0) < .6 else q; out = []
-            for p in g['p']: z = Path(); z.hole = p.hole; z.p = [(c[0], *map(mv, c[1:])) for c in p.p]; out.append(z)
+            for p in g['p']:
+                z = Path(); z.hole = p.hole; ys = [q[1] for c in p.p for q in c[1:]]; y_ = min(ys)
+                if a[:2] == 'ja' and len(p.p) > 9: f = lambda q: (q[0], y_+(q[1]-y_)+(hi-y1)*max(0, (q[1]-y_)/(y1-y_))**1.4)          # the hook of ja hangs on the bar: it follows as a whole
+                else: f = mv
+                z.p = [(c[0], *map(f, c[1:])) for c in p.p]; out.append(z)
             G[a] = dict(g, p=out, end=[mv(q) for q in e]); SET[a] = b
+    q = [z for l in lines(G['ja']['p'][0]) for z in l]; hi = max(z[1] for z in q if z[0] < min(v[0] for v in q)+R_['v']); lo = hi-R_['h']*G['ja']['c']          # the top of the left end of ja, level with its bar
+    for a in ('ta.j.h', 'na.j.h', 'na_n.j.h'):
+        if a in G: g = G[a]; y0, y1 = sorted(v for _, v in g['end']); f = lambda q: (q[0], hi) if abs(q[1]-y1) < .6 else (q[0], lo) if abs(q[1]-y0) < .6 else q; G[a] = dict(g, p=[remap(p, f) for p in g['p'][:-1]]+g['p'][-1:] if g['headline'] else [remap(p, f) for p in g['p']], end=[f(q) for q in g['end']])
+    for a in [n for n in G if n.endswith('.j.h') and n[:2] in ('ka', 'la', 'ph')]:          # the outer edge of the arch meets the corner of the left end of ja
+        g = G[a]; e = [tuple(v) for v in g['end']]; y = max(v[1] for v in e); l = math.hypot(e[0][0]-e[1][0], e[0][1]-e[1][1]); dy = abs(e[0][0]-e[1][0])/l; new = arms.corners(e, max(0, (y-hi)/dy), 0); ps = arms.ended(g, e, new); assert ps, a; G[a] = dict(g, p=ps, end=list(new))
     if G.get('sa.h', {}).get('end') and 'ta_ra.j' in G:          # the foot of the arch of tra ends exactly on the underside of the bar of half sa
         lo = min(y for _, y in G['sa.h']['end']); g = G['ta_ra.j']; ft = [a[1] for p in g['p'][:-1] for a, b in lines(p) if abs(a[1]-b[1]) < .3 and abs(a[0]-b[0]) > 9 and abs(a[1]-lo) < 14 and a[0] < 200]
         if ft:
@@ -159,6 +176,7 @@ def joins(G, T, wt, full, halves):
                     bb = b.split('_')[0].split('.')[0]; yc = ROW['now']['y' if bb in ('ya', 'tha') else 'n']+ROW['now']['h']*G[b].get('c', 1)/2-.8; xs = [q[0]+(yc-q[1])*(r[0]-q[0])/(r[1]-q[1]) for q, r in lines(G[a]['p'][-2 if G[a]['headline'] else -1]) if (q[1] > yc) != (r[1] > yc)]
                     if xs: kt = max(xs)-first(b, yc)[0]-2.-w; hi = min(hi, kt)
                 k = hi if lo <= hi else (lo+hi)/2; k = max(k, free-(min(.34*u, free-hi+3) if 0 < free-hi < .4*u and lo <= hi else 0))          # rather a little closer than a hair of white at the end of the arm
+                if ja_ and not level_: q = [z for l in lines(G[b]['p'][0]) for z in l]; x_ = min(z[0] for z in q)+V*1.04+4; t_ = max(z[1] for z in q if z[0] < x_); k = max(x0, x1)+1.5-max(z[0] for z in q if z[0] < x_ and z[1] > t_-.6)-w          # the arch runs into the inner corner of the left end of ja, so no step is left between them
                 if (h, b) in APART: k = max(free, float((wide_(R)-L)[low].max())+.75*u-w)          # these two stand apart, with clear air between them
                 base[b] = k
             if not short_:                                                                            # the headline runs on to where the furthest letter begins
@@ -187,18 +205,18 @@ def compose(T, wt=400):
     for n, u in NUKTA.items():                                        # the dot hangs under the body of the letter, to the left of its upright
         for m in (n, n+'.h', n+'.s.h', n+'.o.h', n+'.n.h', n+'.y.h', n+'.j.h', n+'_ra'):
             if m not in G: continue
-            g = G[m]; F = G[n]; x = F['bot'][0] if F.get('bot') else F['top']-(3.6 if n not in ('kha', 'ra') else 2.4)*SQ; x = bounds(g['p'][-1:])[0]-half-.5*SQ if m == n+'_ra' and n in ROOF else x; lo = min(floor_at(g['p'], x-half*.8, x+half*.8), 1.6*SQ if m != n+'_ra' or n not in ROOF else .9*SQ)          # beside a stroke of ra the dot stands to its left, beside a roof too
+            g = G[m]; F = G[n]; x, y_ = (F['bot'][0], None) if n in ('dda', 'ddha', 'lla') else belly(F, n, d[3]-mid, .62*SQ); x = bounds(g['p'][-1:])[0]-half-.5*SQ if m == n+'_ra' and n in ROOF else x; lo = min(floor_at(g['p'], x-half*.8, x+half*.8), 2.2*SQ if m != n+'_ra' or n not in ROOF else .9*SQ)          # beside a stroke of ra the dot stands to its left, beside a roof too
             if m == n+'_ra' and n in RAKAR:                                # the lower right side of the dot runs along the stroke of ra, always at the same distance
                 fx = WIDE.get(wt, 1); sl = g['p'][-1] if n == 'kha' else g['p'][len(F['p'])]; E_ = min(z[-1][0]*fx-z[-1][1] for z in sl.p); x0 = x; r_ = d[3]-mid
                 for _ in range(4): lo = min(floor_at(F['p'], x-half*.8, x+half*.8), 1.6*SQ); x = min(x0, (E_-.62*SQ*2**.5-r_+lo-.62*SQ-r_)/fx)
-            dot = shift(G['nukta']['p'], x-(d[0]+d[2])/2, lo-.62*SQ-(d[3]-mid)-mid); k = -1 if g.get('headline') else len(g['p']); v = m.replace(n, n+'_n', 1); G[v] = dict(g, p=g['p'][:k]+dot+g['p'][k:]); cm.update({u: v} if m == n else {})
+            dot = shift(G['nukta']['p'], x-(d[0]+d[2])/2, (lo-.62*SQ-(d[3]-mid) if y_ is None else y_)-mid); k = -1 if g.get('headline') else len(g['p']); v = m.replace(n, n+'_n', 1); G[v] = dict(g, p=g['p'][:k]+dot+g['p'][k:]); cm.update({u: v} if m == n else {})
     for n in DOTS:                                                    # a sign under the letter takes the middle: the dot moves out to its left
         g = G[n]; X, Y0 = g['bot'] or (g['top'], 0); Y0 = min(Y0, 1.2*SQ); r_ = (d[3]-d[1])/2; w_ = half+(.42 if n in ('dda', 'ddha') else .52)*SQ*WIDE.get(wt, 1); k = 1.2 if n in ('dda', 'ddha') else 1.6
         if n in ('dda', 'ddha'):                                      # rra and rha: the dot stays in the middle, a little smaller, and the sign hangs below the dot
             d2 = bounds(G['nukta.d']['p']); r2 = (d2[3]-d2[1])/2; y = floor_at(g['p'], X-r2*.6, X+r2*.6)-.64*SQ-r2
             G[n+'_n.l'] = dict(g, p=g['p']+shift(G['nukta.d']['p'], X-(d2[0]+d2[2])/2, y-(d2[1]+d2[3])/2), bot=(X, y-r2-(.62+max(0, wt-400)/500*.1)*SQ)); continue
         for v, ms in (('.l', ('uuMatra', 'riMatra')), ('.m', ('uMatra',))):
-            for x in np.arange(X-half if k == 1.2 else X-3.6*SQ, X-9*SQ, -4):
+            for x in np.arange(X-half if k == 1.2 else belly(g, n, r_, .62*SQ)[0], X-11*SQ, -4):
                 y = min(floor_at(g['p'], x-half*.8, x+half*.8), k*SQ)-(.45 if k == 1.2 else .62)*SQ-r_
                 if all(left_at(G[m]['p'], y-Y0-r_*1.2, y-Y0+r_*1.2)+X > x+w_+(v == '.m')*(.12+max(0, wt-400)/500*.22)*SQ for m in ms): break
             G[n+'_n'+v] = dict(g, p=g['p']+shift(G['nukta']['p'], x-(d[0]+d[2])/2, y-mid))
@@ -236,7 +254,7 @@ def features(G, order, full, halves, F, HW, arch, short, usual, top, low, kern):
     f += '@ISIGN = ['+' '.join(n for n in G if n.split('.')[0] == 'iMatra')+'];\n@FULL = ['+' '.join(full)+'];\n@HALF = ['+' '.join(halves)+'];\n'          # the dot stands clear of the end of the arch
     f += feat('abvs', "  sub [eMatra aiMatra oMatra auMatra o au ai] reph' by reph.m;\n  sub iiMatra reph' [anusvara candrabindu] by reph.m;\n  sub iiMatra reph' by reph.ii;\n  ignore sub [candra eCandra aCandra oCandra aCandraO] reph' [anusvara candrabindu];\n  sub reph' [anusvara candrabindu] by reph.k;\n  sub @ISIGN @FULL reph' by reph.i;\n  sub @ISIGN @HALF @FULL reph' by reph.i;\n  sub [aiMatra auMatra au] anusvara' by anusvara.a;\n  sub [eMatra oMatra o ai] anusvara' by anusvara.m;\n  sub reph.m anusvara' by anusvara.r;\n  sub reph.k anusvara' by anusvara.k;\n  sub ii anusvara' by anusvara.i;\n  sub [reph.ii iiMatra] anusvara' by anusvara.e;\n  sub @ISIGN @HALF @FULL anusvara' by anusvara.e;\n  sub @ISIGN @FULL anusvara' by anusvara.e;\n  sub [candra eCandra aCandra oCandra aCandraO] reph anusvara' by anusvara.c;\n  sub [candra eCandra aCandra oCandra aCandraO] reph candrabindu' by candrabindu.c;\n  sub reph.m candrabindu' by candrabindu.q;\n  sub reph.k candrabindu' by candrabindu.k;\n  sub [ii reph reph.i] candrabindu' by candrabindu.r;\n  sub [eMatra aiMatra oMatra auMatra o au ai iiMatra reph.ii] candrabindu' by candrabindu.e;\n  sub @ISIGN @HALF @FULL candrabindu' by candrabindu.e;\n  sub @ISIGN @FULL candrabindu' by candrabindu.e;\n  sub [candra eCandra aCandra oCandra aCandraO] anusvara' by anusvara.c;\n  sub [candra eCandra aCandra oCandra aCandraO] candrabindu' by candrabindu.c;\n  lookup nest {\n  sub reph.m' anusvara.r by reph.n;\n  sub @ISIGN @FULL reph.k' anusvara.k by reph.n;\n  sub @ISIGN @HALF @FULL reph.k' anusvara.k by reph.n;\n  sub reph.k' anusvara.k by reph.p;\n  } nest;\n  lookup nested {\n  sub reph.n anusvara.k' by anusvara.r;\n  } nested;\n")
     rr = ' '.join(n for n in G if n.endswith('_ra') and n[:-3].replace('_n', '') in RAKAR+['jha'])          # after a stroke of ra that falls from the upright the two signs leave it room
-    f += feat('blws', sub('ra uMatra', 'ra_u')+sub('ra uuMatra', 'ra_uu')+''.join(sub(f'{b} {m}Matra', f'{b}_{m}') for b in UNDER for m in ('u', 'uu', 'ri') if f'{b}_{m}' in G)+f"  sub [{rr}] uMatra' by uMatra.r;\n  sub [{rr}] uuMatra' by uuMatra.r;\n  sub [{rr}] riMatra' by riMatra.r;\n  sub [da da_da] halant' by halant.d;\n"+''.join(f"  sub [dda_n ddha_n] {x}' by {x}.d;\n" for x in ('uMatra', 'uuMatra', 'riMatra')))
+    f += feat('blws', sub('ra uMatra', 'ra_u')+sub('ra uuMatra', 'ra_uu')+''.join(sub(f'{b} {m}Matra', f'{b}_{m}') for b in UNDER for m in ('u', 'uu', 'ri') if f'{b}_{m}' in G)+f"  sub [{rr}] uMatra' by uMatra.r;\n  sub [{rr}] uuMatra' by uuMatra.r;\n  sub [{rr}] riMatra' by riMatra.r;\n  sub [da da_da] halant' by halant.d;\n"+''.join(f"  sub [dda_n ddha_n{''.join(' '+n+'_ra' for n in ROOF if n+'_ra' in G)}] {x}' by {x}.d;\n" for x in ('uMatra', 'uuMatra', 'riMatra')))
     hs = lambda x: [n for n in G if n.endswith(x)]; own = lambda b: b in full or b in halves; by = defaultdict(list)
     for t, x in [z[:2] for z in FORMS]+[('short', '.s.h')]: f += f"lookup {t} {{\n"+''.join(sub(n.replace(x, '.h'), n) for n in hs(x))+f"}} {t};\n"
     f += f"lookup beside {{\n{sub('ta_ra', 'ta_ra.j')}{''.join(sub(n+'_n', n+'_n.l') for n in DOTS)}}} beside;\nlookup under {{\n{''.join(sub(n+'_n', n+'_n.m') for n in DOTS if n+'_n.m' in G)}}} under;\n"

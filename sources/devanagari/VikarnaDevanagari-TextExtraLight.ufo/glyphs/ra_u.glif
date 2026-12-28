@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ra_u" format="2">
-  <advance width="1210"/>
+  <advance width="1218"/>
   <outline>
     <contour>
       <point x="540" y="1331" type="line"/>
@@ -34,36 +34,36 @@
       <point x="165" y="738" type="curve"/>
     </contour>
     <contour>
-      <point x="989" y="680" type="curve"/>
-      <point x="1055" y="638" type="line"/>
-      <point x="1085" y="686"/>
-      <point x="1101" y="733"/>
+      <point x="977" y="674" type="curve"/>
+      <point x="1037" y="614" type="line"/>
+      <point x="1079" y="668"/>
+      <point x="1101" y="722"/>
       <point x="1101" y="790" type="curve" smooth="yes"/>
-      <point x="1101" y="933"/>
-      <point x="990" y="1057"/>
-      <point x="844" y="1057" type="curve" smooth="yes"/>
-      <point x="772" y="1057"/>
-      <point x="720" y="1025"/>
-      <point x="599" y="951" type="curve" smooth="yes"/>
-      <point x="586" y="943"/>
-      <point x="578" y="930"/>
+      <point x="1101" y="934"/>
+      <point x="989" y="1057"/>
+      <point x="842" y="1057" type="curve" smooth="yes"/>
+      <point x="749" y="1057"/>
+      <point x="674" y="997"/>
+      <point x="598" y="951" type="curve"/>
+      <point x="587" y="944"/>
+      <point x="578" y="931"/>
       <point x="578" y="918" type="curve" smooth="yes"/>
       <point x="578" y="895"/>
       <point x="600" y="879"/>
       <point x="621" y="879" type="curve" smooth="yes"/>
-      <point x="665" y="879"/>
-      <point x="755" y="980"/>
-      <point x="840" y="980" type="curve" smooth="yes"/>
-      <point x="941" y="980"/>
-      <point x="1016" y="875"/>
-      <point x="1016" y="779" type="curve" smooth="yes"/>
-      <point x="1016" y="745"/>
-      <point x="1007" y="709"/>
+      <point x="667" y="879"/>
+      <point x="751" y="980"/>
+      <point x="844" y="980" type="curve" smooth="yes"/>
+      <point x="946" y="980"/>
+      <point x="1016" y="891"/>
+      <point x="1016" y="794" type="curve" smooth="yes"/>
+      <point x="1016" y="751"/>
+      <point x="1002" y="709"/>
     </contour>
     <contour>
       <point x="-10" y="1271" type="line"/>
-      <point x="1220" y="1271" type="line"/>
-      <point x="1220" y="1344" type="line"/>
+      <point x="1228" y="1271" type="line"/>
+      <point x="1228" y="1344" type="line"/>
       <point x="-10" y="1344" type="line"/>
     </contour>
   </outline>

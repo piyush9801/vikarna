@@ -6,7 +6,7 @@ RAKAR = 'ka kha ga gha ca ja nna tha dha na pa pha ba bha ma ya la va ssa sa'.sp
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', '')
 STEMS = {0: {100: 20, 200: 34, 300: 50, 400: 66, 500: 78, 600: 92, 700: 108, 800: 127, 900: 148}, 1: {100: 28, 200: 45, 300: 63, 400: 80, 500: 92, 600: 105, 700: 121, 800: 139, 900: 158}}
 WIDE = {500: 1.008, 600: 1.017, 700: 1.03, 800: 1.047, 900: 1.07}                 # the heavier weights stand on wider squares: the strokes grow and the openings stay open
-LEAN = {0: {100: 1., 200: 1., 300: 1., 400: 1., 500: .93, 600: .87, 700: .8, 800: .7, 900: .62}, 1: {100: .8, 200: .69, 300: .61, 400: .55, 500: .55, 600: .53, 700: .52, 800: .46, 900: .42}}   # how much thick and thin: measured on the English o of the same weight and size
+LEAN = {0: {100: -.30, 200: -.32, 300: -.34, 400: -.35, 500: -.34, 600: -.32, 700: -.30, 800: -.28, 900: -.26}, 1: {100: -.24, 200: -.26, 300: -.28, 400: -.28, 500: -.28, 600: -.27, 700: -.26, 800: -.24, 900: -.22}}   # how much thick and thin. Below 0: the pen of Hindi is cut the other way than the pen of English, so a round is thickest at the top left and the bottom right
 THIN = {500: .025, 600: .055, 700: .085, 800: .12, 900: .155}                  # letters with many strokes are a little lighter inside as the weight grows; their main upright is not
 MANY = 'da a sa e ya bha la kha gha dha da_ya cha ddha jha dda nga u uu ja_nya ta_ra sha_ra ra_u ra_uu sha tha lla nya ja ca pha seven om avagraha ta_ra.j ca_ca da_ma na_na aCandra'.split()
 MOST = 'ha ba ssa ka_ssa ri rri li lli i jha om one three four six nine da_va da_dha tta_tta tta_ttha dda_dda dda_ddha da_da ha_ma ha_ya ha_na ha_va ha_ra ra_uu'.split()
@@ -19,7 +19,7 @@ kalam.TURN.update({(k, int(i)): False for k, v in _s.pop('_flat', {}).items() fo
 
 NECK = [9., .32, 8., .25]          # the white under the top line, in drawing units: headline cut in Regular and how fast it closes with weight; the same for the reading cut
 def measures(T, wt):
-    fx = WIDE.get(wt, 1); s = 6.3 if not T else 6.72; V = STEMS[T][wt]/fx; kh = fx**.5; h = V*kh*((.95-.0018*V) if not T else (.99-.0016*V))*(1-.12*max(0, wt-400)/500); hd = V*kh*(.85-.001*V); return fx, s, V/s, h/s, hd/s
+    fx = WIDE.get(wt, 1); s = 6.3 if not T else 6.72; V = STEMS[T][wt]/fx; kh = fx**.5; h = V*kh*((.95-.0018*V) if not T else (.99-.0016*V))*(1-.12*max(0, wt-400)/500); h = V-(V-h)*(1-.28*max(0, wt-400)/500); hd = V*kh*(.85-.001*V); return fx, s, V/s, h/s, hd/s
 class Pen(float): level = 1.          # a thinner pen whose level strokes keep their weight
 def drawn(T, wt, c):
     """every letter with the pen c times as heavy, its main upright as heavy as the weight asks"""
@@ -65,14 +65,15 @@ def letters(T=0, wt=400):
             e = ends[o.get('at', -1)][o['arm']]; w = max(x for x, y in e); return dict(p=ps+([box(x0, w+5)] if o['headline'] else []), w=w, top=None, end=sorted(e, key=lambda z: z[1]), headline=o['headline'])
         w = round(o['w']*X+d+o['r']*X); t = o['top']; bt = o['bot']; return dict(p=ps+([] if x0 is None else [box(x0, w+5)]), w=w, dx=d, c=c, top=None if t is None else round(t*X+d), bot=None if bt is None else (round(bt[0]*X+d), round(bt[1]*s)))
     Y_ = lambda y: (base[1][4]+(y-11)*(base[1][5]-base[1][4])/71.8)*s; ROW['now'] = dict(v=v*X, thin=.07*min(1.15, max(0, v-10.5)/11.45)*h*s, n=Y_(55), y=Y_(57), j=Y_(67.5), h=h*s, at=dict(na=27*X, sha=20*X, sa=19.5*X, ya=(v+.2)*X, tha=(v+.6)*X))
-    for n in base[1][0]: c, (Q, *_) = pick(n); G[n] = place(n, Q[n], c)
+    for n in base[1][0]:
+        if n != 'jha.wide': c, (Q, *_) = pick(n); G[n] = place(n, Q[n], c)
     iM = base[1][1]
     def im(L): return place('iMatra', iM(L/X), 1)
     IM[T] = im
     G['iMatra.0'] = im(75*X)
     lo, rf = base[1][2:4]; kj = 1-.24*min(1, max(0, v-10.5)/6)
     for n in RAKAR+ROOF+['jha']:
-        c, (Q, *_) = pick(n); z = G.get(n) or place(n, Q[n], c); t = z['top']/X; ps = []
+        c, (Q, *_) = pick(n); z = place(n, Q['jha.wide'], c) if n == 'jha' else G.get(n) or place(n, Q[n], c); t = z['top']/X; ps = []
         if n in ROOF: x, y = z['bot']; q = rf(x/X, y/s+1.5); b = (x, y-round(20*s))
         elif n == 'jha': q = (lo(t, 25, kj),); b = None
         else: q = (lo(t),); b = None
@@ -80,5 +81,6 @@ def letters(T=0, wt=400):
             o = flat(ink(q[0], 1, f'{n}_ra:0')[0][0]); xl = (t-base[1][6]/2)*X-1; e = min(y1+(y0-y1)*(xl-x1)/(x0-x1) for (x0, y0), (x1, y1) in zip(o, o[1:]+o[:1]) if (x0 > xl) != (x1 > xl)); hh = h*s
             if -5 < e < .48*hh: q = (lo(t, (25 if n == 'jha' else 17)+((.5*hh-e) if e > .27*hh or n == 'jha' else (-7-e))/s, kj if n == 'jha' else 1.),)
         for i, k in enumerate(q): ps += ink(k, 1, f'{n}_ra:{i}')[0]
+        if n in ROOF: b = (b[0], round(min(q[1] for p in ps for c in p.p for q in c[1:])-2.2*s))          # a sign hangs clear below the roof
         G[n+'_ra'] = dict(z, p=z['p']+ps, bot=b)
     return G

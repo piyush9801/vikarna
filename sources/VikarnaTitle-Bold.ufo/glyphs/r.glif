@@ -21,14 +21,14 @@
       <point x="107" y="393" type="curve" smooth="yes"/>
       <point x="107" y="333" type="line"/>
       <point x="144" y="333" type="line"/>
-      <point x="144" y="401" type="line"/>
-      <point x="150" y="401" type="line"/>
-      <point x="150" y="441"/>
-      <point x="185" y="473"/>
-      <point x="238" y="473" type="curve" smooth="yes"/>
-      <point x="272" y="473"/>
-      <point x="311" y="460"/>
-      <point x="340" y="433" type="curve"/>
+      <point x="144" y="396" type="line"/>
+      <point x="150" y="396" type="line"/>
+      <point x="150" y="432"/>
+      <point x="184" y="464"/>
+      <point x="238" y="464" type="curve" smooth="yes"/>
+      <point x="273" y="464"/>
+      <point x="308" y="452"/>
+      <point x="335" y="428" type="curve"/>
     </contour>
   </outline>
 </glyph>

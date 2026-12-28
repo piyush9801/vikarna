@@ -23,21 +23,21 @@
       <point x="131" y="345" type="curve" smooth="yes"/>
       <point x="131" y="285" type="line"/>
       <point x="223" y="285" type="line"/>
-      <point x="223" y="368" type="line"/>
-      <point x="229" y="368" type="line"/>
-      <point x="229" y="410"/>
-      <point x="258" y="439"/>
-      <point x="300" y="439" type="curve" smooth="yes"/>
-      <point x="353" y="439"/>
+      <point x="223" y="353" type="line"/>
+      <point x="229" y="353" type="line"/>
+      <point x="229" y="395"/>
+      <point x="265" y="427"/>
+      <point x="313" y="427" type="curve" smooth="yes"/>
+      <point x="363" y="427"/>
       <point x="414" y="391"/>
-      <point x="414" y="322" type="curve" smooth="yes"/>
+      <point x="414" y="337" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="414" y="-43" type="line" smooth="yes"/>
-      <point x="414" y="-65"/>
-      <point x="394" y="-83"/>
-      <point x="370" y="-83" type="curve" smooth="yes"/>
-      <point x="320" y="-83" type="line"/>
+      <point x="414" y="-23" type="line" smooth="yes"/>
+      <point x="414" y="-45"/>
+      <point x="394" y="-63"/>
+      <point x="370" y="-63" type="curve" smooth="yes"/>
+      <point x="320" y="-63" type="line"/>
       <point x="320" y="-180" type="line"/>
       <point x="424" y="-180" type="line" smooth="yes"/>
       <point x="516" y="-180"/>

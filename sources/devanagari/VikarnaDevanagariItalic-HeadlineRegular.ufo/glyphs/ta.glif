@@ -5,20 +5,20 @@
   <outline>
     <contour>
       <point x="967" y="840" type="line"/>
-      <point x="627" y="840" type="line" smooth="yes"/>
-      <point x="345" y="840"/>
-      <point x="74" y="619"/>
-      <point x="74" y="344" type="curve" smooth="yes"/>
-      <point x="74" y="170"/>
-      <point x="193" y="37"/>
-      <point x="359" y="-4" type="curve"/>
-      <point x="478" y="97" type="line"/>
-      <point x="328" y="127"/>
-      <point x="215" y="248"/>
-      <point x="215" y="403" type="curve" smooth="yes"/>
-      <point x="215" y="594"/>
-      <point x="370" y="730"/>
-      <point x="561" y="730" type="curve" smooth="yes"/>
+      <point x="614" y="840" type="line" smooth="yes"/>
+      <point x="344" y="839"/>
+      <point x="74" y="617"/>
+      <point x="74" y="346" type="curve" smooth="yes"/>
+      <point x="74" y="172"/>
+      <point x="194" y="39"/>
+      <point x="361" y="-3" type="curve"/>
+      <point x="469" y="90" type="line"/>
+      <point x="320" y="114"/>
+      <point x="204" y="185"/>
+      <point x="204" y="338" type="curve" smooth="yes"/>
+      <point x="204" y="556"/>
+      <point x="414" y="730"/>
+      <point x="612" y="730" type="curve" smooth="yes"/>
       <point x="949" y="730" type="line"/>
     </contour>
     <contour>
