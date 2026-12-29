@@ -2,13 +2,13 @@
 <glyph name="uni0312" format="2">
   <unicode hex="0312"/>
   <anchor x="-155" y="540" name="_top"/>
-  <anchor x="-121" y="743" name="top"/>
+  <anchor x="-121" y="748" name="top"/>
   <outline>
     <contour>
-      <point x="-220" y="580" type="line"/>
-      <point x="-128" y="580" type="line"/>
-      <point x="-50" y="743" type="line"/>
-      <point x="-142" y="743" type="line"/>
+      <point x="-226" y="580" type="line"/>
+      <point x="-123" y="580" type="line"/>
+      <point x="-43" y="748" type="line"/>
+      <point x="-146" y="748" type="line"/>
     </contour>
   </outline>
 </glyph>

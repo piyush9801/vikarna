@@ -119,7 +119,7 @@ def runout(dx, dy, k0):
 @functools.lru_cache(None)
 def turn90(dx, dy, ks):
     """a quarter that leaves upright at (0, 0) and arrives level at (dx, dy), turning evenly; ks: the bend of what comes before it"""
-    a, b = np.meshgrid(dy*(.48+.20*np.arange(41)/40), dx*(.48+.20*np.arange(41)/40), indexing='ij'); K = -bends((0, a), (dx-b, dy), (dx, dy), 10)
+    a, b = np.meshgrid(dy*(.48+(.20 if dx < 1.6*dy else .36)*np.arange(41)/40), dx*(.48+.20*np.arange(41)/40), indexing='ij'); K = -bends((0, a), (dx-b, dy), (dx, dy), 10)
     cost = 10*(np.diff(K, axis=0)**2).sum(0)+1.5*(K[0]-ks)**2; q = np.unravel_index(np.argmin(cost), cost.shape)
     return ((0, 0), (0, float(a[q])), (float(dx-b[q]), dy), (dx, dy))
 
@@ -146,24 +146,88 @@ def bend(c, t, d, u):
     return (p, (p[0]+a[0]*m, p[1]+a[1]*m), (q[0]-b[0]*n, q[1]-b[1]*n), q)
 
 
+LEAD = .26            # how much later than a circle a curve reaches its straight, in parts of its own height
 def eased(q):
-    """a straight side that runs into a curve: the curve must leave it gently and tighten steadily. Where it starts harder than it goes on, as the
-    leaning insides of n, h, m, B, P did, its first handle grows and its second gives way; both ends, both directions and the bend at the far end stay"""
-    P = q.p; n = len(P); st = [P[i-1][-1] for i in range(n)]; out = list(P)
+    """a straight that runs into a curve: a circle set against a line has its whole roundness at once, and the eye sees the place. So every curve here
+    starts further back on its straight, almost flat, and tightens steadily until it is as round as the circle was. The far end of the curve, its
+    direction and its bend stay; only points that lie on the straight move, along it"""
+    P = q.p; n = len(P); out = [tuple(c) for c in P]
     if n < 3: return q
     close = math.dist(P[-1][-1], P[0][-1]) > .01                    # the straight that closes the path
+    at_ = lambda i: P[i % n][-1]
     def straight(i):
-        """the straight before (-1) or after (+1) a segment, as two points"""
-        if i == 0: return (P[-1][-1], P[0][-1]) if close else None
-        return (P[i-1][-1], P[i][-1]) if P[i][0] == 'L' else None
+        """the straight before (-1) or after (+1) a segment: its two ends and what stands on its other side"""
+        if i == 0: return (at_(-1), at_(0), n-1, 1) if close else None
+        return (at_(i-1), at_(i), i-1 if i > 1 else (0 if close else n-1), i+1 if i < n-1 else (0 if close else 1)) if P[i][0] == 'L' else None
+    def tangent(i, end, d):
+        """does segment i run into the direction d at its end, as a curve?"""
+        if i == 0 or P[i][0] != 'C': return False
+        c = (P[i-1][-1], *P[i][1:]); return abs(cross_(*(c[2:4] if end else c[0:2]), *d)) < .02
+    move = {}
     for i in range(1, n):
         if P[i][0] != 'C': continue
-        c = (P[i-1][-1], *P[i][1:]); prv = straight(i-1) if i > 1 else straight(0) if close else straight(n-1); nxt = straight((i+1) % n) if i < n-1 or close else straight(1)
-        side = [s is not None and math.dist(*s) > 8 and abs(cross_(s[0], s[1], *e)) < .02 for s, e in ((prv, (c[0], c[1])), (nxt, (c[2], c[3])))]
-        if side[0] == side[1] or math.dist(c[0], c[3]) < 25: continue
-        d = c if side[0] else rev(c); r = ease(d)
-        if r is not d: r = r if side[0] else rev(r); out[i] = ('C', *r[1:])
+        c = (P[i-1][-1], *P[i][1:])
+        if math.dist(c[0], c[3]) < 25: continue
+        prv = straight(i-1) if i > 1 else straight(0) if close else straight(n-1); nxt = straight((i+1) % n) if i < n-1 or close else straight(1); ex = []
+        for s, e, first in ((prv, (c[0], c[1]), True), (nxt, (c[2], c[3]), False)):
+            if s is None or math.dist(s[0], s[1]) <= 8 or abs(cross_(s[0], s[1], *e)) >= .02: ex.append(None); continue
+            L = math.dist(s[0], s[1]); both = tangent(s[2], True, s[:2]) if first else tangent(s[3], False, s[:2]); ex.append((L*(.47 if both else .72), ((s[0][0]-s[1][0])/L, (s[0][1]-s[1][1])/L) if first else ((s[1][0]-s[0][0])/L, (s[1][1]-s[0][1])/L)))
+        if ex == [None, None]: continue
+        r = lead(c, *ex)
+        if r is None: continue
+        out[i] = ('C', *r[1:])
+        if ex[0]: move[(i-1) % n] = r[0]
+    for i, p in move.items(): out[i] = (*out[i][:-1], p)
+    if not close:                                                    # the path starts and ends on one point: it moves as one
+        if 0 in move: out[-1] = (*out[-1][:-1], out[0][-1])
+        elif out[-1][-1] != P[-1][-1]: out[0] = (*out[0][:-1], out[-1][-1])
     w = Path(); w.p = out; w.hole = q.hole; w.x, w.y = getattr(q, 'x', 0), getattr(q, 'y', 0); return w
+
+
+@functools.lru_cache(None)
+def fuller(A, B, cs, sn, room, kb, dc, one):
+    """handles for a corner whose sides are A and B long and open by the angle (cs, sn): of all curves the one that starts flattest on its straight,
+    tightens most evenly, and still stands almost as far out in the corner as the circle did (dc: its distance from the corner; room: how much further in it may stay, or a
+    small counter would turn square). one: a straight stands at the first side only"""
+    f = np.linspace(.42, .80, 58); a, b = np.meshgrid(A*f, B*f, indexing='ij'); v = (-cs, -sn); D = (A-B*v[0], -B*v[1])          # the first side runs along x, the second leaves the corner towards -v
+    K_ = np.abs(bends((a, 0*a), (D[0]+v[0]*b, D[1]+v[1]*b), D, 24)); m = K_.mean(0); r = K_/m; d = np.diff(r, axis=0); t = np.linspace(0, 1, 25)[:, None, None]; w = 1-t
+    x, y = (3*w*w*t*p+3*w*t*t*q+t**3*e-c for p, q, e, c in ((a, D[0]+v[0]*b, D[0], A), (0*a, D[1]+v[1]*b, D[1], 0))); far = np.hypot(x, y).min(0)/dc
+    cost = 6*(d**2).sum(0)+225*np.maximum(0, far-1-room)**2+225*np.maximum(0, 1+room*.4-far)**2+.9*r[0]**2
+    cost = cost+(1.6*np.log(K_[-1]/kb)**2 if one else .9*r[-1]**2); i, j = np.unravel_index(np.argmin(cost), cost.shape); return float(a[i, j]), float(b[i, j])
+
+
+def lead(c, e0, e1, by=None):
+    """the curve c with a longer, flatter run on the side(s) where a straight stands. e0, e1: how far it may go back on that straight and in which direction, or None"""
+    if e0 is None: r = lead(rev(c), e1, None, by); return r and rev(r)
+    p0, p1, p2, p3 = c; a, b = math.dist(p0, p1), math.dist(p2, p3)
+    if a < 1 or b < 1: return None
+    u, v = ((p1[0]-p0[0])/a, (p1[1]-p0[1])/a), ((p2[0]-p3[0])/b, (p2[1]-p3[1])/b); X = lambda s, t: s[0]*t[1]-s[1]*t[0]; D = (p3[0]-p0[0], p3[1]-p0[1]); z = X(u, v)
+    if abs(z) < .2: return None
+    A, B = X(D, v)/z, X(D, u)/z                                  # how far each handle could go before the two meet
+    if A <= a or B <= b or hook(c, 1) < 1e-5: return None
+    C = (p0[0]+u[0]*A, p0[1]+u[1]*A); dc = min(math.dist(at(c, t/40)[0], C) for t in range(41)); far = lambda e, L: min((by or LEAD)*(1+.9*min(1, max(0, (185-L)/110)) if abs(e[1][1]) > .9 else 1 if e1 else .42)*L, e[0]); g = far(e0, A); h = far(e1, B) if e1 else 0          # a bowl on a level stroke (D, P, B) has little room, it takes a shorter run; the small inside of a heavy arch a longer one, or its eased part is too short to see
+    q0 = (p0[0]+e0[1][0]*g, p0[1]+e0[1][1]*g); q3 = (p3[0]+e1[1][0]*h, p3[1]+e1[1][1]*h) if e1 else p3; R_ = lambda z, n=2: round(z, n)
+    al, bl = fuller(R_(A+g), R_(B+h), R_(-(u[0]*v[0]+u[1]*v[1]), 5), R_(abs(z), 5), R_(.17*max(g/A, h/B), 3), R_(hook(c, 1), 7), R_(dc), e1 is None)
+    return (q0, (q0[0]+u[0]*al, q0[1]+u[1]*al), (q3[0]+v[0]*bl, q3[1]+v[1]*bl), q3)
+
+
+@functools.lru_cache(None)
+def beside(c, w0, w1, q0, q1, d0, d1):
+    """the other side of a stroke: a curve from q0 to q1, leaving along d0 and arriving along d1, that keeps the stroke w0 wide at its start and w1 at its
+    end and lets it change evenly between. c: the side that is drawn, the stroke lies to its left (w > 0) or right (w < 0)"""
+    t = np.linspace(.12, .88, 13); T = []
+    for z in t:
+        (x, y), (a, b) = at(c, z); L = math.hypot(a, b); w = w0+(w1-w0)*(z*z*(3-2*z)); T.append((x-b/L*w, y+a/L*w))
+    T = np.array(T); L = math.dist(q0, q1); g = np.linspace(.12, .95, 40)*L
+    def err(m, n):
+        cv = np.array((q0, (q0[0]+d0[0]*m, q0[1]+d0[1]*m), (q1[0]-d1[0]*n, q1[1]-d1[1]*n), q1)); Q = BERN@cv; E_ = Q[1:]-Q[:-1]; V_ = T[:, None]-Q[:-1]
+        r = np.clip((V_*E_).sum(2)/((E_*E_).sum(1)+1e-9), 0, 1)[..., None]; return ((V_-r*E_)**2).sum(2).min(1).sum()
+    m, n = min(((a, b) for a in g[::3] for b in g[::3]), key=lambda z: err(*z)); st = L*.05; best = err(m, n)
+    while st > .05:
+        for dx, dy in ((st, 0), (-st, 0), (0, st), (0, -st), (st, st), (-st, -st), (st, -st), (-st, st)):
+            if min(m+dx, n+dy) > L*.08 and (r := err(m+dx, n+dy)) < best-1e-9: best = r; m += dx; n += dy; break
+        else: st /= 2
+    return (q0, (q0[0]+d0[0]*m, q0[1]+d0[1]*m), (q1[0]-d1[0]*n, q1[1]-d1[1]*n), q1)
 
 
 def even(q, tol=1.15, cap=1.24, most=4):
@@ -227,22 +291,6 @@ def settle(q, reach=2, short=170):
 def cross_(a, b, c, d):
     """the sine of the angle between a to b and c to d"""
     u, v = (b[0]-a[0], b[1]-a[1]), (d[0]-c[0], d[1]-c[1]); L = math.hypot(*u)*math.hypot(*v); return (u[0]*v[1]-u[1]*v[0])/L if L > 1e-9 and u[0]*v[0]+u[1]*v[1] > 0 else 1.
-
-
-def ease(c):
-    """the curve c with a gentle start; c itself when it has one already"""
-    p0, p1, p2, p3 = c; a, b = math.dist(p0, p1), math.dist(p2, p3)
-    if a < 1 or b < 1: return c
-    u, v = ((p1[0]-p0[0])/a, (p1[1]-p0[1])/a), ((p2[0]-p3[0])/b, (p2[1]-p3[1])/b); X = lambda s, t: s[0]*t[1]-s[1]*t[0]; D = (p3[0]-p0[0], p3[1]-p0[1]); z = X(u, v)
-    if abs(z) < .2: return c
-    A, B = X(D, v)/z, X(D, u)/z; k1 = hook(c, 1)                # how far each handle could go before the two meet
-    if A <= a or B <= b*.5 or k1 < 1e-5: return c
-    def K(a_, b_): return np.abs(bends((u[0]*a_, u[1]*a_), (D[0]+v[0]*b_, D[1]+v[1]*b_), D, 20))
-    k = K(a, b)
-    if k[0] <= 1.08*k[6]: return c                # a true half circle, widened or leaned a little, stays as it is
-    al = np.linspace(a, .93*A, 160); q1 = (D[0]-u[0]*al, D[1]-u[1]*al); bl = np.sqrt(2/3*np.abs(v[0]*q1[1]-v[1]*q1[0])/k1); ok = (bl > .18*B) & (bl < .95*B); k = K(al, bl); good = ok & (k[0] <= k[6])
-    if not good.any(): return c
-    j = int(np.argmax(good)); return (p0, (p0[0]+u[0]*float(al[j]), p0[1]+u[1]*float(al[j])), (p3[0]+v[0]*float(bl[j]), p3[1]+v[1]*float(bl[j])), p3)
 
 
 def level(c, y): return root(lambda t: at(c, t)[0][1]-y)

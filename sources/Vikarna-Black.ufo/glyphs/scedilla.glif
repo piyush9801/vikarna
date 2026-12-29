@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="scedilla" format="2">
-  <advance width="526"/>
+  <advance width="533"/>
   <unicode hex="015F"/>
-  <anchor x="264" y="540" name="top"/>
-  <anchor x="264" y="-236" name="bottom"/>
+  <anchor x="267" y="540" name="top"/>
+  <anchor x="267" y="-236" name="bottom"/>
   <outline>
     <component base="s"/>
-    <component base="uni0327" xOffset="486"/>
+    <component base="uni0327" xOffset="489"/>
   </outline>
 </glyph>

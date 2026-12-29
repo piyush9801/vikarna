@@ -74,6 +74,8 @@
     <string>ca.glif</string>
     <key>ca.h</key>
     <string>ca.h.glif</string>
+    <key>ca.h.a1</key>
+    <string>ca.h.a1.glif</string>
     <key>ca.n.h</key>
     <string>ca.n.h.glif</string>
     <key>ca.n.h.a1</key>
@@ -180,6 +182,8 @@
     <string>dha.glif</string>
     <key>dha.h</key>
     <string>dha.h.glif</string>
+    <key>dha.h.a1</key>
+    <string>dha.h.a1.glif</string>
     <key>dha.n.h</key>
     <string>dha.n.h.glif</string>
     <key>dha.n.h.a1</key>
@@ -220,6 +224,8 @@
     <string>gha.glif</string>
     <key>gha.h</key>
     <string>gha.h.glif</string>
+    <key>gha.h.a1</key>
+    <string>gha.h.a1.glif</string>
     <key>gha.n.h</key>
     <string>gha.n.h.glif</string>
     <key>gha.n.h.a1</key>
@@ -1982,66 +1988,12 @@
     <string>iM_atra.358.s.glif</string>
     <key>iMatra.358.t</key>
     <string>iM_atra.358.t.glif</string>
-    <key>iMatra.359</key>
-    <string>iM_atra.359.glif</string>
-    <key>iMatra.359.s</key>
-    <string>iM_atra.359.s.glif</string>
-    <key>iMatra.359.t</key>
-    <string>iM_atra.359.t.glif</string>
     <key>iMatra.36</key>
     <string>iM_atra.36.glif</string>
     <key>iMatra.36.s</key>
     <string>iM_atra.36.s.glif</string>
     <key>iMatra.36.t</key>
     <string>iM_atra.36.t.glif</string>
-    <key>iMatra.360</key>
-    <string>iM_atra.360.glif</string>
-    <key>iMatra.360.s</key>
-    <string>iM_atra.360.s.glif</string>
-    <key>iMatra.360.t</key>
-    <string>iM_atra.360.t.glif</string>
-    <key>iMatra.361</key>
-    <string>iM_atra.361.glif</string>
-    <key>iMatra.361.s</key>
-    <string>iM_atra.361.s.glif</string>
-    <key>iMatra.361.t</key>
-    <string>iM_atra.361.t.glif</string>
-    <key>iMatra.362</key>
-    <string>iM_atra.362.glif</string>
-    <key>iMatra.362.s</key>
-    <string>iM_atra.362.s.glif</string>
-    <key>iMatra.362.t</key>
-    <string>iM_atra.362.t.glif</string>
-    <key>iMatra.363</key>
-    <string>iM_atra.363.glif</string>
-    <key>iMatra.363.s</key>
-    <string>iM_atra.363.s.glif</string>
-    <key>iMatra.363.t</key>
-    <string>iM_atra.363.t.glif</string>
-    <key>iMatra.364</key>
-    <string>iM_atra.364.glif</string>
-    <key>iMatra.364.s</key>
-    <string>iM_atra.364.s.glif</string>
-    <key>iMatra.364.t</key>
-    <string>iM_atra.364.t.glif</string>
-    <key>iMatra.365</key>
-    <string>iM_atra.365.glif</string>
-    <key>iMatra.365.s</key>
-    <string>iM_atra.365.s.glif</string>
-    <key>iMatra.365.t</key>
-    <string>iM_atra.365.t.glif</string>
-    <key>iMatra.366</key>
-    <string>iM_atra.366.glif</string>
-    <key>iMatra.366.s</key>
-    <string>iM_atra.366.s.glif</string>
-    <key>iMatra.366.t</key>
-    <string>iM_atra.366.t.glif</string>
-    <key>iMatra.367</key>
-    <string>iM_atra.367.glif</string>
-    <key>iMatra.367.s</key>
-    <string>iM_atra.367.s.glif</string>
-    <key>iMatra.367.t</key>
-    <string>iM_atra.367.t.glif</string>
     <key>iMatra.37</key>
     <string>iM_atra.37.glif</string>
     <key>iMatra.37.s</key>
@@ -2518,6 +2470,8 @@
     <string>ka.h.a1.glif</string>
     <key>ka.h.a2</key>
     <string>ka.h.a2.glif</string>
+    <key>ka.h.a3</key>
+    <string>ka.h.a3.glif</string>
     <key>ka.j.h</key>
     <string>ka.j.h.glif</string>
     <key>ka.n.h</key>
@@ -2534,6 +2488,8 @@
     <string>ka_n.h.glif</string>
     <key>ka_n.h.a1</key>
     <string>ka_n.h.a1.glif</string>
+    <key>ka_n.h.a2</key>
+    <string>ka_n.h.a2.glif</string>
     <key>ka_n.j.h</key>
     <string>ka_n.j.h.glif</string>
     <key>ka_n.l</key>
@@ -2838,6 +2794,8 @@
     <string>pa.glif</string>
     <key>pa.h</key>
     <string>pa.h.glif</string>
+    <key>pa.h.a1</key>
+    <string>pa.h.a1.glif</string>
     <key>pa.n.h</key>
     <string>pa.n.h.glif</string>
     <key>pa.n.h.a1</key>
@@ -2850,10 +2808,10 @@
     <string>pha.glif</string>
     <key>pha.h</key>
     <string>pha.h.glif</string>
-    <key>pha.h.a1</key>
-    <string>pha.h.a1.glif</string>
     <key>pha.h.a2</key>
     <string>pha.h.a2.glif</string>
+    <key>pha.h.a3</key>
+    <string>pha.h.a3.glif</string>
     <key>pha.j.h</key>
     <string>pha.j.h.glif</string>
     <key>pha.n.h</key>
@@ -2866,6 +2824,8 @@
     <string>pha_n.h.glif</string>
     <key>pha_n.h.a1</key>
     <string>pha_n.h.a1.glif</string>
+    <key>pha_n.h.a2</key>
+    <string>pha_n.h.a2.glif</string>
     <key>pha_n.j.h</key>
     <string>pha_n.j.h.glif</string>
     <key>pha_n.l</key>
@@ -2950,6 +2910,8 @@
     <string>ssa.glif</string>
     <key>ssa.h</key>
     <string>ssa.h.glif</string>
+    <key>ssa.h.a1</key>
+    <string>ssa.h.a1.glif</string>
     <key>ssa.n.h</key>
     <string>ssa.n.h.glif</string>
     <key>ssa.s.h</key>
@@ -2960,12 +2922,12 @@
     <string>ta.glif</string>
     <key>ta.h</key>
     <string>ta.h.glif</string>
-    <key>ta.h.a1</key>
-    <string>ta.h.a1.glif</string>
     <key>ta.h.a2</key>
     <string>ta.h.a2.glif</string>
     <key>ta.h.a3</key>
     <string>ta.h.a3.glif</string>
+    <key>ta.h.a4</key>
+    <string>ta.h.a4.glif</string>
     <key>ta.j.h</key>
     <string>ta.j.h.glif</string>
     <key>ta.n.h</key>
@@ -2988,6 +2950,8 @@
     <string>tha.glif</string>
     <key>tha.h</key>
     <string>tha.h.glif</string>
+    <key>tha.h.a1</key>
+    <string>tha.h.a1.glif</string>
     <key>tha.n.h</key>
     <string>tha.n.h.glif</string>
     <key>tha.n.h.a1</key>
@@ -3046,6 +3010,8 @@
     <string>ya.glif</string>
     <key>ya.h</key>
     <string>ya.h.glif</string>
+    <key>ya.h.a1</key>
+    <string>ya.h.a1.glif</string>
     <key>ya.n.h</key>
     <string>ya.n.h.glif</string>
     <key>ya.s.h</key>
@@ -3054,6 +3020,8 @@
     <string>ya_n.glif</string>
     <key>ya_n.h</key>
     <string>ya_n.h.glif</string>
+    <key>ya_n.h.a1</key>
+    <string>ya_n.h.a1.glif</string>
     <key>ya_n.l</key>
     <string>ya_n.l.glif</string>
     <key>ya_n.m</key>

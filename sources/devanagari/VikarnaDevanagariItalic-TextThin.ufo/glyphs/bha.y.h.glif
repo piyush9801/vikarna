@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="bha.y.h" format="2">
-  <advance width="766"/>
+  <advance width="768"/>
   <outline>
     <contour>
-      <point x="752" y="801" type="line"/>
+      <point x="754" y="812" type="line"/>
       <point x="803" y="1105" type="line" smooth="yes"/>
       <point x="805" y="1117"/>
       <point x="806" y="1129"/>
@@ -27,7 +27,7 @@
       <point x="750" y="1129"/>
       <point x="749" y="1118"/>
       <point x="748" y="1111" type="curve"/>
-      <point x="698" y="807" type="line"/>
+      <point x="700" y="820" type="line"/>
     </contour>
     <contour>
       <point x="686" y="700" type="line"/>
@@ -38,8 +38,8 @@
     <contour>
       <point x="683" y="719" type="line"/>
       <point x="739" y="719" type="line"/>
-      <point x="800" y="1089" type="line"/>
-      <point x="744" y="1089" type="line"/>
+      <point x="767" y="887" type="line"/>
+      <point x="711" y="887" type="line"/>
     </contour>
     <contour>
       <point x="644" y="486" type="line"/>

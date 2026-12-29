@@ -18,7 +18,7 @@ Hindi and English share one stroke weight, one calm contrast and one diamond dot
 
 The outside is a circle and the space inside leans. *Vikarna* is Hindi for diagonal.
 
-![The word good with a circle around each round letter](documentation/page/03-circle.png)
+![The word good with a red circle behind each round letter](documentation/page/03-circle.png)
 
 ### Nine weights, from Thin to Black
 
@@ -80,7 +80,13 @@ Alone, above the next letter, inside प and under ट.
 
 ### Many languages
 
-Hindi, Marathi, Nepali, Sanskrit, Konkani, Maithili, Dogri and Bodo. In Latin letters: the languages of Europe, Vietnamese, Turkish, Yoruba and many more.
+In Devanagari: Hindi, Marathi, Nepali, Sanskrit, Konkani, Dogri and Bodo.
+
+In Latin letters, Europe: English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Romanian, Czech, Hungarian, Swedish, Danish, Norwegian, Finnish, Catalan, Croatian, Slovak, Slovenian, Lithuanian, Latvian, Estonian, Icelandic, Irish, Welsh, Albanian, Basque, Galician and Maltese.
+
+In Latin letters, Asia and Africa: Turkish, Vietnamese, Indonesian, Malay, Javanese, Filipino, Azerbaijani, Uzbek, Swahili, Hausa, Yoruba, Igbo, Oromo, Somali, Zulu, Xhosa, Afrikaans, Kinyarwanda, Shona, Wolof and Malagasy.
+
+Greek and Cyrillic are not drawn yet.
 
 ![Ten languages by their own names](documentation/page/16-languages.png)
 
@@ -112,7 +118,7 @@ It is free for personal and commercial work under the SIL Open Font License.
 - **Vikarna** has nine weights, upright and italic, and an optical size axis (`opsz`, 14 to 48). Small text gets sturdier strokes and more air, large text a finer and closer drawing.
 - **Vikarna Title** is the large drawing on its own, in the same nine weights, for programs that cannot choose an optical size. It has a weight axis only.
 
-From Thin to Bold, an English line keeps its length when the weight changes, in both families. ExtraBold runs about 4 percent longer than Regular and Black about 8 to 9. A Hindi line grows step by step: Bold is about 5 to 6 percent longer, Black about 12 to 14.
+From Thin to Bold, an English line keeps its length when the weight changes, in both families. ExtraBold runs about 4 to 5 percent longer than Regular and Black about 8 to 10. A Hindi line grows step by step: Bold is about 5 to 6 percent longer, Black about 11 to 13.
 
 </details>
 
@@ -121,11 +127,11 @@ From Thin to Bold, an English line keeps its length when the weight changes, in 
 
 - 982 characters
 - Latin: the Google Fonts Latin Core, Plus, Vietnamese and priority African sets, pinyin, Sanskrit and Hindi in Latin letters, Azerbaijani
-- Devanagari: 99 characters with half letters and joined letters, and a short i in several hundred lengths, so that its arch ends above the letter it belongs to. The letters of Hindi, Marathi, Nepali, Konkani, Maithili, Dogri, Bodo and Sanskrit are complete
+- Devanagari: 99 characters with half letters and joined letters, and a short i in several hundred lengths, so that its arch ends above the letter it belongs to. The letters of Hindi, Marathi, Nepali, Konkani, Dogri, Bodo and Sanskrit are complete
 - Accents that attach to any letter, tabular figures, fractions, superscripts, slashed zero, marks for capitals, ₹ and arrows
-- Alternates: `ss01` round E and square W, `ss02` the other a, `ss03` round y, `ss04` round b d p q at every size
+- Alternates: `ss01` round E and square W, `ss02` the other a, `ss03` round y, `ss04` b d p q whose stem melts into the bowl
 
-It does not cover Cyrillic or Greek, and covers only part of the full African set. In Devanagari it leaves out the Vedic marks and a few letters: ऎ ऒ ॳ ॴ ॵ, which Google's language data lists for Bhojpuri and Magahi, ऄ for Awadhi, and ॻ ॼ ॾ ॿ for Sindhi.
+It does not cover Cyrillic or Greek, and covers only part of the full African set. In Devanagari it leaves out the Vedic marks and a few letters and signs. By Google's language data these are ◌ऺ ◌ऻ ◌ॆ ◌ॊ ◌ॏ for Maithili, the same five with ऎ ऒ ॳ ॴ ॵ for Bhojpuri and Magahi, ऄ for Awadhi, and ॻ ॼ ॾ ॿ for Sindhi.
 
 </details>
 
@@ -149,8 +155,8 @@ The Devanagari takes the weight of its stems and its thin strokes from the Latin
 - For Hindi and mixed paragraphs, use automatic line spacing or a line height of 1.56. A fixed value of 1.2 can make vowel marks touch across lines.
 - Devanagari must not be letterspaced: any added space breaks the headline.
 - PowerPoint on the Mac shows the variable files in Thin only. Use the files in `ttf` there.
-- The rare pairs ख्च, भ्च and म्च show a small step where they join, in some weights.
-- The variable files are 2.1 to 3.9 MB, because the short i has many lengths in every weight. As web fonts they are 0.5 to 0.9 MB; subset by script to make them smaller.
+- The rare pairs ख्च, भ्च, म्च, च्झ, थ्झ and ध्झ show a small step or a thin line of white where they join, in some weights.
+- The variable files are 2.0 to 3.7 MB, because the short i has many lengths in every weight. As web fonts they are 0.5 to 0.9 MB; subset by script to make them smaller.
 
 </details>
 
@@ -186,6 +192,20 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 ## Changelog
 
+**Version 1.202, 29 December 2026**
+- Curves leave their stems more softly, as in n h m and u, and in the Hindi letters
+- New drawings of a g s and S. The a is less thin where it joins, and the s stands upright
+- b d p q keep their full stem at every size. The forms that headlines had before are in `ss04`
+- English weights grow in even steps from Regular to Black. Bold is clearly bolder than SemiBold, and the level bars of heavy letters are stronger
+- Places where strokes meet are less dark in heavy weights
+- Hindi half letters join cleanly: झ before थ ध भ श, and क त फ य़ before ग, as in अफ़्ग़ान
+- Small faults repaired in क ख इ झ ३ क्य, in half ज, in Q, and in the hook under Ḑ and ţ
+- The raised dot of Catalan, as in col·legi, and the dotted i of Turkish have their own forms
+- Lines of English run about 0.3 percent longer than in 1.200. Hindi lines keep their length
+
+<details>
+<summary><b>Earlier versions</b></summary>
+
 **Version 1.200, 28 December 2026**
 - Calmer letters. The difference between thick and thin is smaller, in Hindi and in English, most of all in headlines
 - Rounder Hindi letters. Every letter, sign, figure and joined letter was compared with established Hindi typefaces, and those that were built differently are redrawn: among them ज झ इ ए उ ऊ ऋ ड ङ, the figures ३ and ६, and the signs under द
@@ -195,9 +215,6 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 - Half letters meet ज, as in सब्ज़ी and इज़्ज़त
 - The letter alternates show their names again in the fixed fonts
 - Lines can break in other places than in 1.103, because some letters have new widths
-
-<details>
-<summary><b>Earlier versions</b></summary>
 
 **Version 1.103, 27 December 2026**
 - Cleaner drawings. Points a letter does not need are gone. The Devanagari masters now hold the drawn cubic curves, with points where a curve is highest, lowest, furthest left and furthest right

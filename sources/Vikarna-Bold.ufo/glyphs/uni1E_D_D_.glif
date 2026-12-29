@@ -4,10 +4,10 @@
   <unicode hex="1EDD"/>
   <anchor x="308" y="0" name="bottom"/>
   <anchor x="329" y="0" name="ogonek"/>
-  <anchor x="308" y="752" name="top"/>
+  <anchor x="308" y="765" name="top"/>
   <outline>
     <component base="o"/>
-    <component base="uni031B" xOffset="698"/>
+    <component base="uni031B" xOffset="695"/>
     <component base="gravecomb" xOffset="508"/>
   </outline>
 </glyph>

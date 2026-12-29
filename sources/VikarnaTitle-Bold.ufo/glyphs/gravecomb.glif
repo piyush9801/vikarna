@@ -2,13 +2,13 @@
 <glyph name="gravecomb" format="2">
   <unicode hex="0300"/>
   <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="752" name="top"/>
+  <anchor x="-200" y="760" name="top"/>
   <outline>
     <contour>
-      <point x="-135" y="635" type="line"/>
-      <point x="-252" y="752" type="line"/>
-      <point x="-307" y="697" type="line"/>
-      <point x="-190" y="580" type="line"/>
+      <point x="-130" y="641" type="line"/>
+      <point x="-250" y="760" type="line"/>
+      <point x="-311" y="699" type="line"/>
+      <point x="-191" y="580" type="line"/>
     </contour>
   </outline>
 </glyph>

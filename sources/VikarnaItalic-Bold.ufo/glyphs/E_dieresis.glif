@@ -2,11 +2,11 @@
 <glyph name="Edieresis" format="2">
   <advance width="574"/>
   <unicode hex="00CB"/>
-  <anchor x="256" y="0" name="bottom"/>
-  <anchor x="397" y="0" name="ogonek"/>
-  <anchor x="417" y="894" name="top"/>
+  <anchor x="253" y="0" name="bottom"/>
+  <anchor x="392" y="0" name="ogonek"/>
+  <anchor x="415" y="900" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="uni0308" xOffset="543" yOffset="180"/>
+    <component base="uni0308" xOffset="541" yOffset="180"/>
   </outline>
 </glyph>

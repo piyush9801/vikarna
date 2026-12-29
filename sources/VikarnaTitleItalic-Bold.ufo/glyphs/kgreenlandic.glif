@@ -2,26 +2,26 @@
 <glyph name="kgreenlandic" format="2">
   <advance width="560"/>
   <unicode hex="0138"/>
-  <anchor x="344" y="540" name="top"/>
-  <anchor x="254" y="0" name="bottom"/>
+  <anchor x="343" y="540" name="top"/>
+  <anchor x="253" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="3" y="0" type="line"/>
-      <point x="105" y="0" type="line"/>
-      <point x="195" y="540" type="line"/>
-      <point x="93" y="540" type="line"/>
+      <point x="-6" y="0" type="line"/>
+      <point x="108" y="0" type="line"/>
+      <point x="198" y="540" type="line"/>
+      <point x="84" y="540" type="line"/>
     </contour>
     <contour>
-      <point x="71" y="98" type="line"/>
-      <point x="586" y="540" type="line"/>
-      <point x="448" y="540" type="line"/>
-      <point x="93" y="235" type="line"/>
+      <point x="66" y="89" type="line"/>
+      <point x="592" y="540" type="line"/>
+      <point x="437" y="540" type="line"/>
+      <point x="91" y="243" type="line"/>
     </contour>
     <contour>
-      <point x="378" y="0" type="line"/>
-      <point x="506" y="0" type="line"/>
-      <point x="254" y="302" type="line"/>
-      <point x="179" y="238" type="line"/>
+      <point x="372" y="0" type="line"/>
+      <point x="512" y="0" type="line"/>
+      <point x="257" y="306" type="line"/>
+      <point x="175" y="236" type="line"/>
     </contour>
   </outline>
 </glyph>

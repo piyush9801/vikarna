@@ -2,26 +2,26 @@
 <glyph name="k" format="2">
   <advance width="582"/>
   <unicode hex="006B"/>
-  <anchor x="118" y="765" name="top"/>
-  <anchor x="318" y="0" name="bottom"/>
+  <anchor x="114" y="765" name="top"/>
+  <anchor x="316" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="60" y="0" type="line"/>
-      <point x="172" y="0" type="line"/>
-      <point x="172" y="765" type="line"/>
-      <point x="60" y="765" type="line"/>
+      <point x="47" y="0" type="line"/>
+      <point x="175" y="0" type="line"/>
+      <point x="175" y="765" type="line"/>
+      <point x="47" y="765" type="line"/>
     </contour>
     <contour>
-      <point x="116" y="90" type="line"/>
-      <point x="566" y="540" type="line"/>
-      <point x="425" y="540" type="line"/>
-      <point x="116" y="231" type="line"/>
+      <point x="111" y="77" type="line"/>
+      <point x="574" y="540" type="line"/>
+      <point x="414" y="540" type="line"/>
+      <point x="111" y="237" type="line"/>
     </contour>
     <contour>
-      <point x="428" y="0" type="line"/>
-      <point x="576" y="0" type="line"/>
-      <point x="273" y="303" type="line"/>
-      <point x="199" y="229" type="line"/>
+      <point x="422" y="0" type="line"/>
+      <point x="584" y="0" type="line"/>
+      <point x="277" y="307" type="line"/>
+      <point x="197" y="227" type="line"/>
     </contour>
   </outline>
 </glyph>

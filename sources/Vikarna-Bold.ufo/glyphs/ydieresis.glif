@@ -2,9 +2,9 @@
 <glyph name="ydieresis" format="2">
   <advance width="540"/>
   <unicode hex="00FF"/>
-  <anchor x="393" y="0" name="dot"/>
-  <anchor x="271" y="-185" name="bottom"/>
-  <anchor x="271" y="714" name="top"/>
+  <anchor x="395" y="0" name="dot"/>
+  <anchor x="271" y="-187" name="bottom"/>
+  <anchor x="271" y="720" name="top"/>
   <outline>
     <component base="y"/>
     <component base="uni0308" xOffset="471"/>

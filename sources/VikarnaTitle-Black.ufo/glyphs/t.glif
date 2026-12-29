@@ -4,20 +4,21 @@
   <unicode hex="0074"/>
   <anchor x="198" y="693" name="top"/>
   <anchor x="201" y="0" name="bottom"/>
+  <anchor x="315" y="560" name="topright"/>
   <outline>
     <contour>
       <point x="237" y="725" type="line"/>
       <point x="76" y="564" type="line"/>
-      <point x="76" y="150" type="line" smooth="yes"/>
+      <point x="76" y="200" type="line" smooth="yes"/>
       <point x="76" y="67"/>
-      <point x="151" y="0"/>
-      <point x="243" y="0" type="curve" smooth="yes"/>
+      <point x="138" y="0"/>
+      <point x="286" y="0" type="curve" smooth="yes"/>
       <point x="338" y="0" type="line"/>
       <point x="338" y="113" type="line"/>
-      <point x="281" y="113" type="line" smooth="yes"/>
-      <point x="257" y="113"/>
-      <point x="237" y="131"/>
-      <point x="237" y="153" type="curve" smooth="yes"/>
+      <point x="293" y="113" type="line" smooth="yes"/>
+      <point x="255" y="113"/>
+      <point x="237" y="129"/>
+      <point x="237" y="172" type="curve" smooth="yes"/>
     </contour>
     <contour>
       <point x="27" y="419" type="line"/>

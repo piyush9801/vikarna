@@ -2,26 +2,26 @@
 <glyph name="Lslash" format="2">
   <advance width="498"/>
   <unicode hex="0141"/>
-  <anchor x="251" y="720" name="top"/>
-  <anchor x="251" y="0" name="bottom"/>
+  <anchor x="248" y="720" name="top"/>
+  <anchor x="248" y="0" name="bottom"/>
   <outline>
     <contour>
-      <point x="90" y="0" type="line"/>
-      <point x="207" y="0" type="line"/>
-      <point x="207" y="720" type="line"/>
-      <point x="90" y="720" type="line"/>
+      <point x="84" y="0" type="line"/>
+      <point x="216" y="0" type="line"/>
+      <point x="216" y="720" type="line"/>
+      <point x="84" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="148" y="0" type="line"/>
+      <point x="150" y="0" type="line"/>
       <point x="498" y="0" type="line"/>
-      <point x="498" y="96" type="line"/>
-      <point x="148" y="96" type="line"/>
+      <point x="498" y="105" type="line"/>
+      <point x="150" y="105" type="line"/>
     </contour>
     <contour>
-      <point x="51" y="216" type="line"/>
-      <point x="292" y="457" type="line"/>
-      <point x="245" y="504" type="line"/>
-      <point x="5" y="263" type="line"/>
+      <point x="49" y="208" type="line"/>
+      <point x="301" y="461" type="line"/>
+      <point x="250" y="512" type="line"/>
+      <point x="-2" y="259" type="line"/>
     </contour>
   </outline>
 </glyph>

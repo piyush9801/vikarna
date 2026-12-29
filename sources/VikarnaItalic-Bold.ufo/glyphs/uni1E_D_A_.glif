@@ -3,11 +3,11 @@
   <advance width="810"/>
   <unicode hex="1EDA"/>
   <anchor x="350" y="0" name="bottom"/>
-  <anchor x="401" y="6" name="ogonek"/>
-  <anchor x="505" y="932" name="top"/>
+  <anchor x="407" y="9" name="ogonek"/>
+  <anchor x="508" y="945" name="top"/>
   <outline>
     <component base="O"/>
-    <component base="uni031B" xOffset="881" yOffset="163"/>
+    <component base="uni031B" xOffset="877" yOffset="162"/>
     <component base="acutecomb" xOffset="625" yOffset="180"/>
   </outline>
 </glyph>

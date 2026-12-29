@@ -2,10 +2,10 @@
 <glyph name="uni1E11" format="2">
   <advance width="666"/>
   <unicode hex="1E11"/>
-  <anchor x="391" y="765" name="top"/>
-  <anchor x="236" y="-223" name="bottom"/>
+  <anchor x="392" y="765" name="top"/>
+  <anchor x="236" y="-234" name="bottom"/>
   <outline>
     <component base="d"/>
-    <component base="uni0327" xOffset="518"/>
+    <component base="uni0327" xOffset="520"/>
   </outline>
 </glyph>

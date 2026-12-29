@@ -41,15 +41,16 @@ def more(W, T, G, M, k, S, wave, ar, L):
     kw = mix(410, 456, 522, 420, 472, 532); g(u(0x199), st, dg+14, *high(0, vh), box(0, 0, vh, m+40), *k.kay(vh, X, kw, k.u1, k.d1))
     g(u(0x138), st, dg+14, box(0, 0, vh, X), *k.kay(vh, X, kw, k.u1, k.d1))
     rq = mix(112, 120, 136)
-    def curl(x, y, v, t, s=1, run=30, rq=rq, up=None):
-        """a quarter circle that leaves a stroke level at the top and arrives upright: right for s = 1, left for -1"""
-        q = 0 if s > 0 else 1; a, b = arc(x, y-rq, rq, rq, q), roomy([arc(x, y-rq, rq-v, rq-t, q)]*(q+1), q, to=.68)[q]
+    def curl(x, y, v, t, s=1, run=30, rq=rq, up=None, on=0):
+        """a quarter circle that leaves a stroke level at the top and arrives upright: right for s = 1, left for -1. on: it first runs on level past the arm it
+        leaves, so the arm ends inside the ink and the softened start of the curve (pen.eased) never shows the arm's corner"""
+        x += on; run += on; up = None if up is None else up+on; q = 0 if s > 0 else 1; a, b = arc(x, y-rq, rq, rq, q), roomy([arc(x, y-rq, rq-v, rq-t, q)]*(q+1), q, to=.68)[q]
         return Path().b(a).l(x-(run if up is None else up), y, x-run, y-t).b(rev(b)) if s > 0 else Path(x+run, y-t).l(x+run, y).b(a).b(rev(b))
     cv, ct = mix(20, 66, 104, 26, 74, 106), hc*mix(1, 1, .92)
     for n, b in ((0x181, 'B'), (0x18A, 'D')): g(u(n), op-20, {'B': rC-8, 'D': rC}[b], *raw(b), curl(-16, H, cv, ct, -1))
     def aw(n): xs = [t[-1][0] for q in raw(n) for t in q.p if abs(t[-1][1]-H) < 1]; m = max(xs); return m-max(x for x in xs if x < m-1)          # how wide the sloping arm is where it is cut at the top
-    Kw = bounds(raw('K'))[2]; Ka = max(x for q in raw('K') for s_ in q.p for x, y in s_[1:] if y > H-1); g(u(0x198), sC, op-20, *raw('K'), curl(Ka, H, cv, ct, run=ct, up=min(ct, aw('K')-1))); g(u(0x1B3), dg, op-20, *raw('Y'), curl(k.Yw, H, cv, ct, run=ct, up=min(ct, aw('Y')-1)))
-    g(u(0x1B4), dg, op-20, *raw('y'), curl(k.vw, X, mix(20, 60, 96, 26, 66, 98), hs, run=hs*.5))
+    Kw = bounds(raw('K'))[2]; Ka = max(x for q in raw('K') for s_ in q.p for x, y in s_[1:] if y > H-1); g(u(0x198), sC, op-20, *raw('K'), curl(Ka, H, cv, ct, run=ct, up=min(ct, aw('K')-1), on=.28*rq)); g(u(0x1B3), dg, op-20, *raw('Y'), curl(k.Yw, H, cv, ct, run=ct, up=min(ct, aw('Y')-1), on=.28*rq))
+    g(u(0x1B4), dg, op-20, *raw('y'), curl(k.vw, X, mix(20, 60, 96, 26, 66, 98), hs, run=hs*.5, on=.28*rq))
     g(u(0x186), op-14, rC, *flip(raw('C'), 0)); g(u(0x254), op-14, rd, *flip(raw('c'), 0))
     def eps(top, v, t, xw):
         """the open e: two bowls, one above the other, each three quarters of a round"""
@@ -62,7 +63,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     Tw = k.Tw; g(u(0x166), op-10, op-10, *raw('T'), bar(Tw/2-Tw*.33, Tw/2+Tw*.33, M_-20)); t_ = raw('t'); tx = k.tl+vh/2; g(u(0x167), op-20, op-20, *t_, bar(tx-mix(120, 120, 128), tx+mix(150, 150, 150), 250), w=(0, k.tl+vh+k.tb_+6))
     g(u(0x13F), sC, op-16, *raw('L'), dot(VC+(k.Lw-VC)*.56, M_, pr)); g(u(0x140), st, op, *raw('l'), dot(vh+mix(70, 60, 40)+pd, 300, pr))
     for n, a, b in ((0x132, 'I', 'J'), (0x133, 'i', 'j')): g(u(n), 0, 0, *G[a]['p'], *shift(G[b]['p'], G[a]['w']-10), w=(0, G[a]['w']+G[b]['w']-10))
-    g(u(0x2BB), 0, 0, *G['quoteleft']['p'], w=(0, G['quoteleft']['w'])); g(u(0x2BC), 0, 0, *G['quoteright']['p'], w=(0, G['quoteright']['w'])); g(u(0xB5), st, st-10, *k.U, box(0, DE, V, m)); g(u(0x3C0), op, op, box(0, X-hs, mix(500, 510, 550), X), box(mix(90, 80, 60), 0, mix(90, 80, 60)+V, X), box(mix(410, 430, 490)-V, 0, mix(410, 430, 490), X))
+    g(u(0x2BB), 0, 0, *G['quoteleft']['p'], w=(0, G['quoteleft']['w'])); g(u(0x2BC), 0, 0, *G['quoteright']['p'], w=(0, G['quoteright']['w'])); g(u(0xB5), st, st-10, *k.U, box(0, DE, V, X)); g(u(0x3C0), op, op, box(0, X-hs, mix(500, 510, 550), X), box(mix(90, 80, 60), 0, mix(90, 80, 60)+V, X), box(mix(410, 430, 490)-V, 0, mix(410, 430, 490), X))
     def ohm(n):
         R, Ry = k.Rc, H*.46; cx, cy = R, H+o-Ry; q, ft = R*mix(.40, .36, .26), R*mix(.98, .98, 1); O, I = el(cx, cy, R, Ry), el(cx, cy, R-VC, Ry-hC)
         a, b, c, d = upright(O[3], cx+q+VC*.9), upright(O[2], cx-q-VC*.9), upright(I[2], cx-q), upright(I[3], cx+q)
@@ -80,7 +81,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     def frac(a, b):
         na, nb = mini(a, f, up), mini(b, f); x = lean_(na)[2]+rm+by*(a == 'seven'); return [*na, fs(x), *shift(nb, x+fv+rm+by*(b == 'four')-lean_(nb)[0])]          # a slope beside the bar looks closer than it is
     for c, a, b in ((0xBC, 'one', 'four'), (0xBD, 'one', 'two'), (0xBE, 'three', 'four'), (0x2153, 'one', 'three'), (0x2154, 'two', 'three')): g(u(c), sb+4, sb+4, *frac(a, b))
-    z = raw('zero'); zw = wid(z); zi = mix(66, 58, 44); zs = mix(18, 40, 50); za, zb, zc, zd = zw-vN-zi*.2-zs, vN+zi*.2, H-hN-zi*1.5, hN+zi*1.5; zt = mix(13, 34, 52, 18, 34, 52)+(18 if k.HV else 0); ze = zt*(za-zb)/(zc-zd); g('zero.zero', rd, rd, *z, leg(za+ze, zs, zc+zt, zb-ze, zs, zd-zt))          # the slash runs on into the ring, so its cut ends never show
+    z = raw('zero'); zw = wid(z); zi = mix(66, 58, 44); zs = mix(18, 40, 50); za, zb, zc, zd = zw-vN-zi*.2-zs, vN+zi*.2, H-hN-zi*1.5, hN+zi*1.5; zt = mix(8, 30, 50, 6, 30, 50)+(18 if k.HV else 0); ze = zt*(za-zb)/(zc-zd); g('zero.zero', rd, rd, *z, leg(za+ze, zs, zc+zt, zb-ze, zs, zd-zt))          # the slash runs on into the ring, so its cut ends never show
 
     # ---- maths
     pL, pc, eq = k.pL, k.pc, mix(84, 84, 90); g(u(0xB1), op+8, op+8, *shift(raw('plus'), 0, 76), box(0, 30, pL, 30+T_(k))); t = T_(k)
@@ -129,7 +130,7 @@ def more(W, T, G, M, k, S, wave, ar, L):
     w = wid(s_); g(u(0x20B4), op-20, op-20, *s_, bar(-40, w+40, y2, hy*mix(.9, .9, .82)), bar(-40, w+40, y3, hy*mix(.9, .9, .82)))
     y = H-mix(130, 134, 160); g(u(0x20B8), op-10, op-10, box(0, H-hc, Tw, H), box(0, y-hc, Tw, y), box(Tw/2-VC/2, 0, Tw/2+VC/2, y))
     lx, lr = mix(110, 106, 96), mix(290, 296, 310); O, I = arc(lx+vN+6, lr, lr-vN*.6, lr, 3), arc(lx+vN+6, lr, lr-vN*1.6, lr-hN, 3)
-    sb_ = lambda y: Path(lx-106, y).l(lx+vN+130, y+126, lx+vN+130, y+126+hy, lx-106, y+hy); g(u(0x20BA), op-20, op-6, box(lx, 0, lx+vN, H), Path(lx+vN*.5, 0).b(O).b(rev(I)).l(lx+vN*.5, hN), sb_(mix(330, 326, 310)), sb_(mix(450, 452, 460)))
+    sb_ = lambda y: Path(lx-106, y).l(lx+vN+130, y+126, lx+vN+130, y+126+hy, lx-106, y+hy); g(u(0x20BA), op-20, op-6, box(lx, hN*.5, lx+vN, H), Path(lx, 0).b(O).b(rev(I)).l(lx, hN), sb_(mix(330, 326, 310)), sb_(mix(450, 452, 460)))
     r = mix(290, 296, 316); cy = mix(320, 320, 316); O, I = el(r, cy, r), el(r, cy, r-vN, r-hN); g(u(0x20BC), st-10, st-10, Path(2*r-vN, 0).l(2*r, 0).b(O[0]).b(O[1]).l(0, 0, vN, 0).b(rev(I[1])).b(rev(I[0])), nub(r, 60, H+10))
     r = mix(296, 300, 316); cy = r-o; O, I = el(r, cy, r), inn(r, cy, r-vN, r-hN, 0); g(u(0x20BE), rd, rd, Path().b(O[0]).b(O[1]).b(O[2]).l(2*r, -o, 2*r, hN-o, r, hN-o).b(rev(I[2])).b(rev(I[1])).b(rev(I[0])), nub(r-mix(58, 58, 66)-(5 if k.HV else 0), cy, H+30), nub(r+mix(58, 58, 66)+(5 if k.HV else 0), cy, H+30))
     B = raw('B'); bx = VC+mix(56, 40, 24); g(u(0x20BF), sC, rC-8, *B, nub(bx, H-hc*.5, H+86), nub(bx+mix(130, 134, 144), H-hc*.5, H+86), nub(bx, -86, hc*.5), nub(bx+mix(130, 134, 144), -86, hc*.5)); g(u(0xE3F), sC, rC-8, *B, nub(bx+70, H-hc*.5, H+90), nub(bx+70, -90, hc*.5))

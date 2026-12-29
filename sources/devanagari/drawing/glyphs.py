@@ -70,7 +70,7 @@ def level(G):
         """the top of the level stroke of a letter, x units from its left edge"""
         r = [y0+(x-x0)*(y1-y0)/(x1-x0) for p in G[n]['p'][:-1] for (x0, y0), (x1, y1) in lines(p) if min(x0, x1) <= x < max(x0, x1)]; return r
     R_ = ROW['now']
-    for b, k, forms in (('na', 'n', ['sa.n.h', 'ja.n.h', 'ja_n.n.h', 'ma.o.h']+[n+'.n.h' for n in ('ca', 'pa', 'ssa', 'gha', 'dha', 'ya', 'tha')]), ('sha', 'n', [n for n in G if n.endswith('.s.h')]), ('sa', 'n', ['ma.n.h', 'bha.n.h']), ('ya', 'y', ['ma.y.h', 'bha.y.h', 'sa.y.h', 'ja.h', 'ja_n.h']), ('tha', 'y', ['sa.s.h', 'na.s.h', 'na_n.s.h', 'ja.s.h', 'ja_n.s.h', 'jha.s.h'])):
+    for b, k, forms in (('na', 'n', ['sa.n.h', 'ja.n.h', 'ja_n.n.h', 'ma.o.h']+[n+'.n.h' for n in ('ca', 'pa', 'ssa', 'gha', 'dha', 'ya', 'tha')]), ('sha', 'n', [n for n in G if n.endswith('.s.h') and n != 'jha.s.h']), ('sa', 'n', ['ma.n.h', 'bha.n.h']), ('ya', 'y', ['ma.y.h', 'bha.y.h', 'sa.y.h', 'ja.h', 'ja_n.h']), ('tha', 'y', ['sa.s.h', 'na.s.h', 'na_n.s.h', 'ja.s.h', 'ja_n.s.h'])):          # not half jha: its arm keeps the thickness it has at the body, or a step shows where it begins
         r = top(b, G[b]['dx']+R_['at'][b]); hh = R_['h']*G[b]['c']; hi = min(r, key=lambda v: abs(v-R_[k]-hh/2)); lo = hi-hh
         if b in ('ya', 'tha'):          # the underside of the arm runs into the point at the left of the letter
             q = [z for p in G[b]['p'][:-1] for l in lines(p) for z in l if abs(z[1]-lo) < 16]; x_ = min(z[0] for z in q); lo = min(z[1] for z in q if z[0] < x_+2)
@@ -80,7 +80,7 @@ def level(G):
             y0, y1 = sorted(v for _, v in e); g = G[a]; mv = lambda q: (q[0], hi) if abs(q[1]-y1) < .6 else (q[0], lo) if abs(q[1]-y0) < .6 else q; out = []
             for p in g['p']:
                 z = Path(); z.hole = p.hole; ys = [q[1] for c in p.p for q in c[1:]]; y_ = min(ys)
-                if a[:2] == 'ja' and len(p.p) > 9: f = lambda q: (q[0], y_+(q[1]-y_)+(hi-y1)*max(0, (q[1]-y_)/(y1-y_))**1.4)          # the hook of ja hangs on the bar: it follows as a whole
+                if a[:2] == 'ja' and len(p.p) > 6: f = lambda q: (q[0], y_+(q[1]-y_)+(hi-y1)*max(0, (q[1]-y_)/(y1-y_))**1.4)          # the hook of ja hangs on the bar: it follows as a whole
                 else: f = mv
                 z.p = [(c[0], *map(f, c[1:])) for c in p.p]; out.append(z)
             G[a] = dict(g, p=out, end=[mv(q) for q in e]); SET[a] = b
@@ -160,8 +160,8 @@ def joins(G, T, wt, full, halves):
                     free = max(float((Rn-L)[rows].max())+.55*u-w, up+.62*u-w if not is_open(b) else -9e3); out[b] = (hi, lo, free, L, A, B, ex)
                 return out, R, w, (x0, y0, x1, y1)
             F_, R, w, E4 = fit()
-            if level_:                                                    # an arm that would stop short of the letters it meets in Hindi is drawn longer
-                need = sorted(((f[2]-f[0]-.12*u, COUNT[h.replace('_n', ''), b]) for b, f in F_.items() if f[2]-f[0] > .12*u), reverse=True); all_ = sum(COUNT[h.replace('_n', ''), b] for b in some) or 1; must = max([F_[b][2]-F_[b][0]+2 for b in some if a in SET and b.split('_')[0].split('.')[0] == SET[a]], default=0); seen = 0; ext = 0
+            if level_:                                                    # an arm that would stop short of the letters it meets in Hindi is drawn longer, but never for a pair that stands apart anyway
+                need = sorted(((f[2]-f[0]-.12*u, COUNT[h.replace('_n', ''), b]) for b, f in F_.items() if f[2]-f[0] > .12*u), reverse=True); all_ = sum(COUNT[h.replace('_n', ''), b] for b in some) or 1; must = max([F_[b][2]-F_[b][0]+2 for b in some if a in SET and b.split('_')[0].split('.')[0] == SET[a] and (h, b) not in APART], default=0); seen = 0; ext = 0
                 for n_, c_ in need:
                     seen += c_
                     if seen > .02*all_: ext = n_; break

@@ -2,10 +2,10 @@
 <glyph name="Lacute" format="2">
   <advance width="518"/>
   <unicode hex="0139"/>
-  <anchor x="241" y="0" name="bottom"/>
-  <anchor x="264" y="932" name="top"/>
+  <anchor x="238" y="0" name="bottom"/>
+  <anchor x="269" y="945" name="top"/>
   <outline>
     <component base="L"/>
-    <component base="acutecomb" xOffset="384" yOffset="180"/>
+    <component base="acutecomb" xOffset="386" yOffset="180"/>
   </outline>
 </glyph>

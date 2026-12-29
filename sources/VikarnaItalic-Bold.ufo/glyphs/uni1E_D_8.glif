@@ -2,10 +2,10 @@
 <glyph name="uni1ED8" format="2">
   <advance width="790"/>
   <unicode hex="1ED8"/>
-  <anchor x="710" y="606" name="horn"/>
-  <anchor x="401" y="6" name="ogonek"/>
-  <anchor x="317" y="-198" name="bottom"/>
-  <anchor x="511" y="966" name="top"/>
+  <anchor x="705" y="603" name="horn"/>
+  <anchor x="407" y="9" name="ogonek"/>
+  <anchor x="315" y="-206" name="bottom"/>
+  <anchor x="513" y="982" name="top"/>
   <outline>
     <component base="O"/>
     <component base="dotbelowcomb" xOffset="595"/>

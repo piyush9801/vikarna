@@ -2,7 +2,7 @@
 
 Vikarna was designed by Piyush Kumar and Aayush Kumar. Piyush Kumar gave the brief, chose the references, asked for a geometric drawing on a grid with a full range of weights and italics, and sent letters back for correction. Aayush Kumar helped direct the design.
 
-It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The Devanagari was drawn from 23 to 26 December, and the Latin was kerned again. On 28 December the difference between thick and thin was made smaller in both scripts, and Hindi letters that were built differently from established typefaces were drawn again. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
+It was made on 22 and 23 December 2026. On 24 December the Black was made stronger and the curves were refined. The Devanagari was drawn from 23 to 26 December, and the Latin was kerned again. On 28 December the difference between thick and thin was made smaller in both scripts, and Hindi letters that were built differently from established typefaces were drawn again. On 29 December the curves were eased into their stems, a g s and S were drawn again, and the steps between the English weights were made even. The drawing code defines the outlines geometrically. The designers used AI tools to assist with documentation, build scripts and technical checks. The brief was a sans in the direction of Inter, or of the typeface the airline IndiGo uses, with more character of its own.
 
 ## In short
 

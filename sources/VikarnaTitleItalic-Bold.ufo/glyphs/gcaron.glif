@@ -2,10 +2,10 @@
 <glyph name="gcaron" format="2">
   <advance width="652"/>
   <unicode hex="01E7"/>
-  <anchor x="462" y="-214" name="bottom"/>
-  <anchor x="400" y="786" name="top"/>
+  <anchor x="455" y="-220" name="bottom"/>
+  <anchor x="403" y="796" name="top"/>
   <outline>
     <component base="g"/>
-    <component base="uni030C" xOffset="514"/>
+    <component base="uni030C" xOffset="515"/>
   </outline>
 </glyph>

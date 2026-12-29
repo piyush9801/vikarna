@@ -4,13 +4,13 @@
   <unicode hex="0131"/>
   <anchor x="122" y="540" name="top"/>
   <anchor x="120" y="0" name="bottom"/>
-  <anchor x="89" y="0" name="ogonek"/>
+  <anchor x="81" y="0" name="ogonek"/>
   <outline>
     <contour>
-      <point x="62" y="0" type="line"/>
-      <point x="178" y="0" type="line"/>
-      <point x="178" y="540" type="line"/>
-      <point x="62" y="540" type="line"/>
+      <point x="53" y="0" type="line"/>
+      <point x="187" y="0" type="line"/>
+      <point x="187" y="540" type="line"/>
+      <point x="53" y="540" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -31,12 +31,12 @@
       <point x="681" y="325"/>
       <point x="555" y="306"/>
       <point x="483" y="306" type="curve" smooth="yes"/>
-      <point x="381" y="306"/>
-      <point x="310" y="345"/>
-      <point x="234" y="407" type="curve"/>
-      <point x="116" y="264" type="line"/>
-      <point x="224" y="184"/>
-      <point x="359" y="140"/>
+      <point x="388" y="306"/>
+      <point x="314" y="342"/>
+      <point x="241" y="401" type="curve"/>
+      <point x="109" y="269" type="line"/>
+      <point x="218" y="186"/>
+      <point x="357" y="140"/>
       <point x="494" y="140" type="curve" smooth="yes"/>
       <point x="654" y="140"/>
       <point x="912" y="210"/>
@@ -60,10 +60,10 @@
       <point x="532" y="815"/>
     </contour>
     <contour>
-      <point x="118" y="264" type="line"/>
+      <point x="110" y="270" type="line"/>
       <point x="642" y="-164" type="line"/>
       <point x="775" y="-33" type="line"/>
-      <point x="234" y="409" type="line"/>
+      <point x="242" y="403" type="line"/>
     </contour>
     <contour>
       <point x="-10" y="1079" type="line"/>
@@ -73,9 +73,9 @@
     </contour>
     <contour>
       <point x="716" y="1260" type="line"/>
-      <point x="636" y="1260" type="line" smooth="yes"/>
-      <point x="574" y="1260"/>
-      <point x="525" y="1301"/>
+      <point x="649" y="1260" type="line" smooth="yes"/>
+      <point x="563" y="1260"/>
+      <point x="525" y="1311"/>
       <point x="525" y="1367" type="curve" smooth="yes"/>
       <point x="525" y="1442"/>
       <point x="591" y="1503"/>
@@ -90,9 +90,9 @@
       <point x="499" y="1651"/>
       <point x="335" y="1546"/>
       <point x="335" y="1382" type="curve" smooth="yes"/>
-      <point x="335" y="1216"/>
-      <point x="499" y="1113"/>
-      <point x="651" y="1113" type="curve" smooth="yes"/>
+      <point x="335" y="1247"/>
+      <point x="452" y="1113"/>
+      <point x="685" y="1113" type="curve" smooth="yes"/>
       <point x="716" y="1113" type="line"/>
     </contour>
   </outline>

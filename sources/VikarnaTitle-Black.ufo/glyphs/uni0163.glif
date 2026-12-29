@@ -3,9 +3,9 @@
   <advance width="378"/>
   <unicode hex="0163"/>
   <anchor x="198" y="693" name="top"/>
-  <anchor x="251" y="-236" name="bottom"/>
+  <anchor x="251" y="-232" name="bottom"/>
   <outline>
     <component base="t"/>
-    <component base="uni0327" xOffset="473"/>
+    <component base="uni0327" xOffset="473" yOffset="4"/>
   </outline>
 </glyph>

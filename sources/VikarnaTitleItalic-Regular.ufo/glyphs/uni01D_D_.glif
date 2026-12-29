@@ -7,9 +7,9 @@
   <outline>
     <contour>
       <point x="14" y="298" type="line"/>
-      <point x="9" y="270" type="line" smooth="yes"/>
-      <point x="-17" y="114"/>
-      <point x="88" y="-12"/>
+      <point x="12" y="290" type="line"/>
+      <point x="-20" y="99"/>
+      <point x="103" y="-12"/>
       <point x="244" y="-12" type="curve" smooth="yes"/>
       <point x="418" y="-12"/>
       <point x="577" y="144"/>
@@ -17,28 +17,28 @@
       <point x="577" y="450"/>
       <point x="478" y="552"/>
       <point x="338" y="552" type="curve" smooth="yes"/>
-      <point x="258" y="552"/>
-      <point x="180" y="519"/>
-      <point x="120" y="465" type="curve"/>
-      <point x="157" y="420" type="line"/>
-      <point x="206" y="464"/>
-      <point x="265" y="487"/>
+      <point x="259" y="552"/>
+      <point x="182" y="519"/>
+      <point x="122" y="467" type="curve"/>
+      <point x="160" y="421" type="line"/>
+      <point x="207" y="465"/>
+      <point x="266" y="487"/>
       <point x="321" y="487" type="curve" smooth="yes"/>
-      <point x="428" y="487"/>
-      <point x="505" y="404"/>
-      <point x="503" y="298" type="curve"/>
+      <point x="427" y="487"/>
+      <point x="503" y="404"/>
+      <point x="501" y="298" type="curve"/>
     </contour>
     <contour>
-      <point x="495" y="241" type="line"/>
-      <point x="487" y="210"/>
-      <point x="473" y="182"/>
-      <point x="454" y="156" type="curve" smooth="yes"/>
-      <point x="409" y="94"/>
+      <point x="493" y="241" type="line"/>
+      <point x="485" y="210"/>
+      <point x="471" y="182"/>
+      <point x="452" y="156" type="curve" smooth="yes"/>
+      <point x="407" y="94"/>
       <point x="336" y="53"/>
       <point x="261" y="53" type="curve" smooth="yes"/>
-      <point x="154" y="53"/>
-      <point x="78" y="135"/>
-      <point x="79" y="241" type="curve"/>
+      <point x="155" y="53"/>
+      <point x="80" y="135"/>
+      <point x="81" y="241" type="curve"/>
     </contour>
   </outline>
 </glyph>

@@ -9,22 +9,22 @@
   <outline>
     <contour>
       <point x="101" y="540" type="line"/>
-      <point x="45" y="206" type="line" smooth="yes"/>
-      <point x="25" y="86"/>
-      <point x="107" y="-12"/>
+      <point x="55" y="263" type="line" smooth="yes"/>
+      <point x="22" y="65"/>
+      <point x="127" y="-12"/>
       <point x="227" y="-12" type="curve" smooth="yes"/>
-      <point x="339" y="-12"/>
-      <point x="459" y="73"/>
-      <point x="481" y="206" type="curve" smooth="yes"/>
+      <point x="336" y="-12"/>
+      <point x="458" y="67"/>
+      <point x="491" y="263" type="curve" smooth="yes"/>
       <point x="537" y="540" type="line"/>
       <point x="465" y="540" type="line"/>
-      <point x="409" y="203" type="line" smooth="yes"/>
-      <point x="394" y="114"/>
-      <point x="317" y="53"/>
+      <point x="417" y="253" type="line" smooth="yes"/>
+      <point x="392" y="105"/>
+      <point x="310" y="53"/>
       <point x="240" y="53" type="curve" smooth="yes"/>
-      <point x="159" y="53"/>
-      <point x="104" y="123"/>
-      <point x="118" y="209" type="curve" smooth="yes"/>
+      <point x="175" y="53"/>
+      <point x="100" y="105"/>
+      <point x="126" y="258" type="curve" smooth="yes"/>
       <point x="173" y="540" type="line"/>
     </contour>
   </outline>

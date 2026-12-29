@@ -13,14 +13,14 @@
       <point x="704" y="1195"/>
       <point x="757" y="1121"/>
       <point x="757" y="1034" type="curve" smooth="yes"/>
-      <point x="757" y="909"/>
-      <point x="643" y="777"/>
-      <point x="516" y="777" type="curve" smooth="yes"/>
+      <point x="757" y="911"/>
+      <point x="657" y="778"/>
+      <point x="490" y="777" type="curve" smooth="yes"/>
       <point x="306" y="777" type="line"/>
       <point x="132" y="628" type="line"/>
-      <point x="505" y="628" type="line" smooth="yes"/>
-      <point x="727" y="629"/>
-      <point x="936" y="822"/>
+      <point x="458" y="628" type="line" smooth="yes"/>
+      <point x="757" y="629"/>
+      <point x="936" y="837"/>
       <point x="936" y="1044" type="curve" smooth="yes"/>
       <point x="936" y="1217"/>
       <point x="802" y="1344"/>
@@ -40,14 +40,14 @@
       <point x="124" y="300"/>
       <point x="376" y="163"/>
       <point x="613" y="163" type="curve" smooth="yes"/>
-      <point x="863" y="163"/>
-      <point x="1191" y="323"/>
-      <point x="1239" y="605" type="curve" smooth="yes"/>
+      <point x="866" y="163"/>
+      <point x="1188" y="308"/>
+      <point x="1258" y="720" type="curve" smooth="yes"/>
       <point x="1277" y="833" type="line"/>
       <point x="1098" y="833" type="line"/>
-      <point x="1064" y="629" type="line" smooth="yes"/>
-      <point x="1030" y="430"/>
-      <point x="792" y="312"/>
+      <point x="1080" y="728" type="line" smooth="yes"/>
+      <point x="1028" y="418"/>
+      <point x="794" y="312"/>
       <point x="614" y="312" type="curve" smooth="yes"/>
       <point x="464" y="312"/>
       <point x="301" y="389"/>
@@ -70,10 +70,10 @@
       <point x="1092" y="1344" type="line"/>
     </contour>
     <contour>
-      <point x="1025" y="232" type="line"/>
+      <point x="1022" y="230" type="line"/>
       <point x="590" y="-149" type="line"/>
       <point x="682" y="-255" type="line"/>
-      <point x="1134" y="141" type="line"/>
+      <point x="1131" y="139" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -2,10 +2,10 @@
 <glyph name="reph.m" format="2">
   <outline>
     <contour>
-      <point x="119" y="1191" type="line"/>
-      <point x="147" y="1353" type="line" smooth="yes"/>
-      <point x="159" y="1422"/>
-      <point x="222" y="1493"/>
+      <point x="120" y="1191" type="line"/>
+      <point x="136" y="1285" type="line" smooth="yes"/>
+      <point x="164" y="1451"/>
+      <point x="240" y="1493"/>
       <point x="294" y="1493" type="curve" smooth="yes"/>
       <point x="336" y="1493"/>
       <point x="354" y="1473"/>
@@ -14,9 +14,9 @@
       <point x="431" y="1571"/>
       <point x="370" y="1596"/>
       <point x="304" y="1596" type="curve" smooth="yes"/>
-      <point x="173" y="1596"/>
-      <point x="38" y="1497"/>
-      <point x="15" y="1361" type="curve" smooth="yes"/>
+      <point x="183" y="1596"/>
+      <point x="41" y="1513"/>
+      <point x="-1" y="1267" type="curve" smooth="yes"/>
       <point x="-13" y="1191" type="line"/>
     </contour>
   </outline>

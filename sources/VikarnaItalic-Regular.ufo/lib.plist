@@ -1032,6 +1032,10 @@
       <string>exclamdown.case</string>
       <string>questiondown.case</string>
       <string>at.case</string>
+      <string>periodcentered.loclCAT</string>
+      <string>periodcentered.loclCAT.case</string>
+      <string>uni030C.alt</string>
+      <string>i.loclTRK</string>
     </array>
     <key>public.openTypeCategories</key>
     <dict>
@@ -1617,6 +1621,8 @@
       <string>base</string>
       <key>i</key>
       <string>base</string>
+      <key>i.loclTRK</key>
+      <string>base</string>
       <key>iacute</key>
       <string>base</string>
       <key>ibreve</key>
@@ -1790,6 +1796,10 @@
       <key>periodcentered</key>
       <string>base</string>
       <key>periodcentered.case</key>
+      <string>base</string>
+      <key>periodcentered.loclCAT</key>
+      <string>base</string>
+      <key>periodcentered.loclCAT.case</key>
       <string>base</string>
       <key>perthousand</key>
       <string>base</string>
@@ -2198,6 +2208,8 @@
       <key>uni030B</key>
       <string>mark</string>
       <key>uni030C</key>
+      <string>mark</string>
+      <key>uni030C.alt</key>
       <string>mark</string>
       <key>uni030C.narrow</key>
       <string>mark</string>

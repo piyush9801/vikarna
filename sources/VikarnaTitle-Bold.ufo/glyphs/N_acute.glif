@@ -2,10 +2,10 @@
 <glyph name="Nacute" format="2">
   <advance width="736"/>
   <unicode hex="0143"/>
-  <anchor x="369" y="0" name="bottom"/>
-  <anchor x="369" y="932" name="top"/>
+  <anchor x="370" y="0" name="bottom"/>
+  <anchor x="370" y="940" name="top"/>
   <outline>
     <component base="N"/>
-    <component base="acutecomb" xOffset="569" yOffset="180"/>
+    <component base="acutecomb" xOffset="570" yOffset="180"/>
   </outline>
 </glyph>

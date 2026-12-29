@@ -3,7 +3,7 @@ Nine weights, each in a reading cut (size 14) and a headline cut (size 48). Ever
 All drawings are made at once, because each glyph needs the same points in all of them"""
 import sys, os, re, math, json, shutil, numpy as np; from multiprocessing import Pool; from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.normpath(HERE+'/../../../tools/devanagari'))
-import space, grid; from grid import seat, kept, bend; from tidy import best; from whole import plain; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
+import space, grid; from grid import seat, kept, bend; from tidy import best; from ease import eased; from whole import plain; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
 import ufoLib2; from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 C = [(T, w) for T in (1, 0) for w in range(100, 1000, 100)]; HOME = C.index((1, 400)); SIZE = {1: 14, 0: 48}
 BEND = {'opsz': {14: 14, 20: 16, 32: 32, 48: 48}, 'wght': {100: 20, 200: 33, 300: 50, 400: 70, 500: 80, 600: 91, 700: 104, 800: 137, 900: 170}}          # how the axes run, the same as in the Latin (sources/Vikarna.designspace), so that both can live in one font
@@ -77,6 +77,7 @@ def clean(q):
     import hashlib, pickle; f = f"{d}/{hashlib.sha1(repr(q).encode()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tidy.py'), 'rb').read()).hexdigest()}"
     if os.path.exists(f): return pickle.load(open(f, 'rb'))
     r = best(q)[0]; pickle.dump(r, open(f'{f}.{os.getpid()}', 'wb')); os.replace(f'{f}.{os.getpid()}', f); return r
+def drawn_(q): return eased(clean(q))          # the fewest points, then every curve grows out of its straight (ease.py)
 def finish(a):
     """one letter as points: hidden ends made plain (whole.py), then whole units"""
     n, P = a; return n, [contour(*q) for q in (plain(P)[0] if P else [])]
@@ -93,7 +94,7 @@ CUT = {1: 'Text', 0: 'Headline'}; IT = 'Italic' if SLOPE else ''; FAMILY = 'Vika
 def master(a):
     """one drawing as an editable font source"""
     out, (T, w), order, codes, glyphs, rules = a; u = ufoLib2.Font(); i = u.info
-    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 103
+    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 202
     i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1080*K; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -480*K; i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0; i.openTypeOS2WeightClass = w
     if IT: i.italicAngle = -9.46
     i.copyright = 'Copyright 2026 The Vikarna Project Authors (https://github.com/piyush9801/vikarna)'; i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'; i.openTypeNameLicenseURL = 'https://openfontlicense.org'
@@ -124,7 +125,7 @@ def main(out):
         U = {}; at_ = {}
         for n, ps in S.items():
             for i, (h, q) in enumerate(ps): at_[n, i] = k = same(q); U.setdefault(k, q)
-        tidy_ = dict(zip(U, pool.map(clean, list(U.values()), 1))); S = dict(pool.map(finish, [(n, [(h, tidy_[at_[n, i]], [w[0][1][0]-u[0][1][0] for w, u in zip(q, U[at_[n, i]])]) for i, (h, q) in enumerate(ps)]) for n, ps in S.items()], 8))
+        tidy_ = dict(zip(U, pool.map(drawn_, list(U.values()), 1))); S = dict(pool.map(finish, [(n, [(h, tidy_[at_[n, i]], [w[0][1][0]-u[0][1][0] for w, u in zip(q, U[at_[n, i]])]) for i, (h, q) in enumerate(ps)]) for n, ps in S.items()], 8))
     order = ['.notdef', 'space', 'zwj', *G0]
     F, HW = defaultdict(list), defaultdict(lambda: defaultdict(list)); I_ = ['['+' '.join(f'iMatra.{k}{x}' for k in range(len(gs)))+']' for x in ('', '.s', '.t')]
     short = ''.join(f"  sub {I_[0]}' {h}@ALL reph{t} by {to};\n" for t, to in ((' [anusvara candrabindu]', I_[2]), ('', I_[1])) for h in ('@HALVES ', '')); short = f"  @ALL = [{' '.join(full)}]; @HALVES = [{' '.join(halves)}];\n  lookup shorter {{\n{short}  }} shorter;\n"

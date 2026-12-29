@@ -34,9 +34,9 @@
     </contour>
     <contour>
       <point x="836" y="469" type="line"/>
-      <point x="855" y="579" type="line" smooth="yes"/>
-      <point x="874" y="693"/>
-      <point x="1018" y="772"/>
+      <point x="841" y="499" type="line" smooth="yes"/>
+      <point x="876" y="701"/>
+      <point x="1016" y="772"/>
       <point x="1122" y="772" type="curve" smooth="yes"/>
       <point x="1208" y="772"/>
       <point x="1258" y="725"/>
@@ -53,9 +53,9 @@
       <point x="1453" y="814"/>
       <point x="1279" y="919"/>
       <point x="1107" y="919" type="curve" smooth="yes"/>
-      <point x="928" y="919"/>
-      <point x="695" y="802"/>
-      <point x="660" y="602" type="curve" smooth="yes"/>
+      <point x="927" y="919"/>
+      <point x="697" y="814"/>
+      <point x="644" y="506" type="curve" smooth="yes"/>
       <point x="638" y="469" type="line"/>
     </contour>
     <contour>
@@ -71,10 +71,10 @@
       <point x="110" y="1260" type="line"/>
     </contour>
     <contour>
-      <point x="1221" y="252" type="line"/>
+      <point x="1218" y="249" type="line"/>
       <point x="800" y="-109" type="line"/>
       <point x="899" y="-225" type="line"/>
-      <point x="1353" y="165" type="line"/>
+      <point x="1350" y="162" type="line"/>
     </contour>
   </outline>
 </glyph>

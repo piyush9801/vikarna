@@ -10,7 +10,7 @@ SRC = {'': 'fonts/.parts/Vikarna[opsz,wght].ttf', 'Italic': 'fonts/.parts/Vikarn
 OUT = os.environ.get('DISPLAY_DIR', 'fonts/display'); WEB = 'fonts/webfonts'; FAM = os.environ.get('DISPLAY_NAME', 'Vikarna Title'); PSN = FAM.replace(' ', '')          # the only place the family name is written
 W = dict(Thin=100, ExtraLight=200, Light=300, Regular=400, Medium=500, SemiBold=600, Bold=700, ExtraBold=800, Black=900)
 
-def bake(f):          # the round b d p q become the letters themselves, not a swap made by a feature: copied text stays whole and apps that ignore the feature still draw them
+def bake(f):          # a letter that the designspace swaps at large sizes becomes the letter itself, not a swap made by a feature. No letter is swapped at present
     g = f['GSUB'].table; sw = {}
     for r in g.FeatureList.FeatureRecord:
         if r.FeatureTag != 'rvrn': continue
@@ -23,7 +23,6 @@ def bake(f):          # the round b d p q become the letters themselves, not a s
     for s in g.ScriptList.ScriptRecord:
         for l in [s.Script.DefaultLangSys]+[r.LangSys for r in s.Script.LangSysRecord]:
             if l: l.FeatureIndex = [new[i] for i in l.FeatureIndex if i in new]; l.FeatureCount = len(l.FeatureIndex)
-    assert len(sw) == 9, sw
 
 def clean(f):          # no part lies over another any more: the mark that says so goes
     for n in f.getGlyphOrder():

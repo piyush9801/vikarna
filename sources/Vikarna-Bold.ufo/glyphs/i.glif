@@ -2,21 +2,21 @@
 <glyph name="i" format="2">
   <advance width="248"/>
   <unicode hex="0069"/>
-  <anchor x="124" y="743" name="top"/>
+  <anchor x="124" y="750" name="top"/>
   <anchor x="124" y="0" name="bottom"/>
-  <anchor x="91" y="0" name="ogonek"/>
+  <anchor x="83" y="0" name="ogonek"/>
   <outline>
     <contour>
-      <point x="66" y="0" type="line"/>
-      <point x="182" y="0" type="line"/>
-      <point x="182" y="540" type="line"/>
-      <point x="66" y="540" type="line"/>
+      <point x="57" y="0" type="line"/>
+      <point x="191" y="0" type="line"/>
+      <point x="191" y="540" type="line"/>
+      <point x="57" y="540" type="line"/>
     </contour>
     <contour>
-      <point x="124" y="589" type="line"/>
-      <point x="201" y="666" type="line"/>
-      <point x="124" y="743" type="line"/>
-      <point x="47" y="666" type="line"/>
+      <point x="124" y="582" type="line"/>
+      <point x="208" y="666" type="line"/>
+      <point x="124" y="750" type="line"/>
+      <point x="40" y="666" type="line"/>
     </contour>
   </outline>
 </glyph>

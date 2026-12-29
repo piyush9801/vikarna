@@ -2,7 +2,7 @@
 <glyph name="Wgrave.ss01" format="2">
   <advance width="884"/>
   <anchor x="442" y="0" name="bottom"/>
-  <anchor x="442" y="932" name="top"/>
+  <anchor x="442" y="940" name="top"/>
   <outline>
     <component base="W.ss01"/>
     <component base="gravecomb" xOffset="642" yOffset="180"/>

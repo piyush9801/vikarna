@@ -2,10 +2,10 @@
 <glyph name="Ntilde" format="2">
   <advance width="736"/>
   <unicode hex="00D1"/>
-  <anchor x="324" y="0" name="bottom"/>
-  <anchor x="472" y="889" name="top"/>
+  <anchor x="325" y="0" name="bottom"/>
+  <anchor x="474" y="895" name="top"/>
   <outline>
     <component base="N"/>
-    <component base="tildecomb" xOffset="599" yOffset="180"/>
+    <component base="tildecomb" xOffset="600" yOffset="180"/>
   </outline>
 </glyph>

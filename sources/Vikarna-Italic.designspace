@@ -19,22 +19,6 @@
       <map input="900" output="170"/>
     </axis>
   </axes>
-  <rules>
-    <rule name="round stems">
-      <conditionset>
-        <condition name="Optical Size" minimum="24" maximum="48"/>
-      </conditionset>
-      <sub name="b" with="b.round"/>
-      <sub name="d" with="d.round"/>
-      <sub name="p" with="p.round"/>
-      <sub name="q" with="q.round"/>
-      <sub name="dcroat" with="dcroat.round"/>
-      <sub name="dcaron" with="dcaron.round"/>
-      <sub name="uni0253" with="uni0253.round"/>
-      <sub name="uni0257" with="uni0257.round"/>
-      <sub name="uni0256" with="uni0256.round"/>
-    </rule>
-  </rules>
   <sources>
     <source filename="VikarnaItalic-Thin.ufo" name="VikarnaItalic-Thin" familyname="Vikarna" stylename="Thin Italic">
       <location>

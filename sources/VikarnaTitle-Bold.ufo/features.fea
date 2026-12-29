@@ -2,6 +2,12 @@ languagesystem DFLT dflt;
 languagesystem latn dflt;
 languagesystem latn ROM;
 languagesystem latn MOL;
+languagesystem latn CAT;
+languagesystem latn TRK;
+languagesystem latn AZE;
+languagesystem latn CRT;
+languagesystem latn KAZ;
+languagesystem latn TAT;
 
 @TOPMARK = [acutecomb gravecomb uni0302 uni030C tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni0312 hookabovecomb];
 @LOWMARK = [uni0326 uni0327 uni0328 dotbelowcomb uni0329 uni0331 uni0330 uni032D uni032E uni0324 uni0325 uni031B];
@@ -27,6 +33,7 @@ feature ccmp {
     sub uni1ECB' @LOWMARK @TOPMARK by dotlessi dotbelowcomb;
     sub iogonek' @LOWMARK @TOPMARK by dotlessi uni0328;
   } softdot;
+  lookup besideletter { sub [d d.round l L t] uni030C' by uni030C.alt; sub [d d.round l L t] @LOWMARK uni030C' by uni030C.alt; } besideletter;
 } ccmp;
 
 feature locl {
@@ -35,6 +42,18 @@ feature locl {
     lookup commabelow { sub [Scedilla scedilla uni0162 uni0163] by [uni0218 uni0219 uni021A uni021B]; } commabelow;
   language MOL;
     lookup commabelow;
+  language CAT;
+    lookup middledot { sub l periodcentered' l by periodcentered.loclCAT; sub L periodcentered' L by periodcentered.loclCAT.case; } middledot;
+  language TRK;
+    lookup dotted { sub i by i.loclTRK; } dotted;
+  language AZE;
+    lookup dotted;
+  language CRT;
+    lookup dotted;
+  language KAZ;
+    lookup dotted;
+  language TAT;
+    lookup dotted;
 } locl;
 
 feature sups { sub [zero one two three four five six seven eight nine plus minus equal parenleft parenright n] by [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079 uni207A uni207B uni207C uni207D uni207E uni207F]; } sups;

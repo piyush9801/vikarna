@@ -3,8 +3,8 @@
   <advance width="694"/>
   <unicode hex="1EA6"/>
   <anchor x="302" y="0" name="bottom"/>
-  <anchor x="526" y="0" name="ogonek"/>
-  <anchor x="464" y="972" name="top"/>
+  <anchor x="514" y="0" name="ogonek"/>
+  <anchor x="466" y="982" name="top"/>
   <outline>
     <component base="A"/>
     <component base="circumflex_grave" xOffset="577" yOffset="180"/>

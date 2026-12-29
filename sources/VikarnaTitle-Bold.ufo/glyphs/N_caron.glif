@@ -2,10 +2,10 @@
 <glyph name="Ncaron" format="2">
   <advance width="736"/>
   <unicode hex="0147"/>
-  <anchor x="369" y="0" name="bottom"/>
-  <anchor x="369" y="966" name="top"/>
+  <anchor x="370" y="0" name="bottom"/>
+  <anchor x="370" y="976" name="top"/>
   <outline>
     <component base="N"/>
-    <component base="uni030C" xOffset="569" yOffset="180"/>
+    <component base="uni030C" xOffset="570" yOffset="180"/>
   </outline>
 </glyph>

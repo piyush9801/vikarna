@@ -2,19 +2,19 @@
 <glyph name="uni0324" format="2">
   <unicode hex="0324"/>
   <anchor x="-245" y="0" name="_bottom"/>
-  <anchor x="-271" y="-156" name="bottom"/>
+  <anchor x="-272" y="-159" name="bottom"/>
   <outline>
     <contour>
-      <point x="-357" y="-156" type="line"/>
+      <point x="-359" y="-159" type="line"/>
       <point x="-298" y="-97" type="line"/>
-      <point x="-357" y="-39" type="line"/>
-      <point x="-415" y="-97" type="line"/>
+      <point x="-359" y="-37" type="line"/>
+      <point x="-420" y="-97" type="line"/>
     </contour>
     <contour>
-      <point x="-166" y="-156" type="line"/>
-      <point x="-107" y="-97" type="line"/>
-      <point x="-166" y="-39" type="line"/>
-      <point x="-224" y="-97" type="line"/>
+      <point x="-164" y="-159" type="line"/>
+      <point x="-102" y="-97" type="line"/>
+      <point x="-164" y="-37" type="line"/>
+      <point x="-225" y="-97" type="line"/>
     </contour>
   </outline>
 </glyph>

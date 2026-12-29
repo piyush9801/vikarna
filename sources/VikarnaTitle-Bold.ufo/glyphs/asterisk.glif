@@ -4,22 +4,22 @@
   <unicode hex="002A"/>
   <outline>
     <contour>
-      <point x="141" y="412" type="line"/>
-      <point x="205" y="412" type="line"/>
-      <point x="205" y="720" type="line"/>
-      <point x="141" y="720" type="line"/>
+      <point x="138" y="406" type="line"/>
+      <point x="208" y="406" type="line"/>
+      <point x="208" y="720" type="line"/>
+      <point x="138" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="290" y="461" type="line"/>
-      <point x="322" y="517" type="line"/>
-      <point x="56" y="671" type="line"/>
-      <point x="24" y="615" type="line"/>
+      <point x="292" y="454" type="line"/>
+      <point x="327" y="515" type="line"/>
+      <point x="54" y="672" type="line"/>
+      <point x="19" y="611" type="line"/>
     </contour>
     <contour>
-      <point x="322" y="615" type="line"/>
-      <point x="290" y="671" type="line"/>
-      <point x="24" y="517" type="line"/>
-      <point x="56" y="461" type="line"/>
+      <point x="327" y="611" type="line"/>
+      <point x="292" y="672" type="line"/>
+      <point x="19" y="515" type="line"/>
+      <point x="54" y="454" type="line"/>
     </contour>
   </outline>
 </glyph>

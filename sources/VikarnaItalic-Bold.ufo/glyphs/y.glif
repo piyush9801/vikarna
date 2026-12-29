@@ -3,18 +3,18 @@
   <advance width="540"/>
   <unicode hex="0079"/>
   <anchor x="316" y="540" name="top"/>
-  <anchor x="348" y="0" name="dot"/>
-  <anchor x="195" y="-185" name="bottom"/>
+  <anchor x="350" y="0" name="dot"/>
+  <anchor x="195" y="-187" name="bottom"/>
   <outline>
     <contour>
-      <point x="63" y="-180" type="line"/>
-      <point x="184" y="-180" type="line"/>
-      <point x="570" y="540" type="line"/>
-      <point x="449" y="540" type="line"/>
-      <point x="249" y="150" type="line"/>
-      <point x="180" y="540" type="line"/>
-      <point x="62" y="540" type="line"/>
-      <point x="175" y="30" type="line"/>
+      <point x="52" y="-180" type="line"/>
+      <point x="193" y="-180" type="line"/>
+      <point x="573" y="540" type="line"/>
+      <point x="433" y="540" type="line"/>
+      <point x="251" y="172" type="line"/>
+      <point x="195" y="540" type="line"/>
+      <point x="59" y="540" type="line"/>
+      <point x="169" y="40" type="line"/>
     </contour>
   </outline>
 </glyph>

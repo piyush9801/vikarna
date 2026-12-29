@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ca.h.a1" format="2">
+  <advance width="1312"/>
+  <outline>
+    <contour>
+      <point x="90" y="759" type="line"/>
+      <point x="726" y="759" type="line"/>
+      <point x="726" y="930" type="line"/>
+      <point x="90" y="930" type="line"/>
+    </contour>
+    <contour>
+      <point x="735" y="930" type="line"/>
+      <point x="679" y="930" type="line" smooth="yes"/>
+      <point x="382" y="929"/>
+      <point x="255" y="674"/>
+      <point x="255" y="439" type="curve" smooth="yes"/>
+      <point x="255" y="247"/>
+      <point x="471" y="144"/>
+      <point x="639" y="144" type="curve" smooth="yes"/>
+      <point x="857" y="144"/>
+      <point x="1112" y="271"/>
+      <point x="1318" y="413" type="curve"/>
+      <point x="1171" y="579" type="line"/>
+      <point x="959" y="404"/>
+      <point x="891" y="315"/>
+      <point x="628" y="315" type="curve" smooth="yes"/>
+      <point x="561" y="315"/>
+      <point x="471" y="349"/>
+      <point x="471" y="429" type="curve" smooth="yes"/>
+      <point x="471" y="567"/>
+      <point x="527" y="759"/>
+      <point x="669" y="759" type="curve" smooth="yes"/>
+      <point x="735" y="759" type="line"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1169" type="line"/>
+      <point x="1322" y="1169" type="line"/>
+      <point x="1322" y="1344" type="line"/>
+      <point x="-10" y="1344" type="line"/>
+    </contour>
+  </outline>
+</glyph>

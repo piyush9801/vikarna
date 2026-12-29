@@ -7,9 +7,9 @@
       <point x="348.0" y="0.0" type="line"/>
       <point x="362.0" y="85.0" type="line"/>
       <point x="215.0" y="85.0" type="line"/>
-      <point x="336.0" y="188.0" type="line" smooth="yes"/>
-      <point x="376.0" y="222.0"/>
-      <point x="404.0" y="260.0"/>
+      <point x="328.0" y="182.0" type="line" smooth="yes"/>
+      <point x="376.0" y="223.0"/>
+      <point x="404.0" y="261.0"/>
       <point x="404.0" y="310.0" type="curve" smooth="yes"/>
       <point x="404.0" y="375.0"/>
       <point x="351.0" y="425.0"/>
@@ -22,11 +22,11 @@
       <point x="250" y="350"/>
       <point x="264.0" y="350.0" type="curve" smooth="yes"/>
       <point x="287" y="350"/>
-      <point x="297" y="331"/>
+      <point x="296.0" y="331.0"/>
       <point x="296.0" y="305.0" type="curve" smooth="yes"/>
-      <point x="294" y="268"/>
-      <point x="271.0" y="244.0"/>
-      <point x="248.0" y="224.0" type="curve" smooth="yes"/>
+      <point x="296.0" y="273.0"/>
+      <point x="280.0" y="251.0"/>
+      <point x="243.0" y="219.0" type="curve" smooth="yes"/>
     </contour>
   </outline>
 </glyph>

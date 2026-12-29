@@ -83,7 +83,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
             z = abs(c1-.3*b/a**2)
             if best is None or z < best[0]: best = (z, k1, X, Z)
         _, k1, X, Z = best; return f'C {x+k1} {y} {X} {Z} {xe} {ye}'
-    def over(x, c, a, b, row, y0, st=None, e=36): q = math.radians(e); X, Z = x+a+a*math.cos(q), c+b*math.sin(q); d = max(.12, (Z-row)/(b*math.cos(q))); return P(f'M {x} {y0} L {x} {c} A {x+a} {c} {a} {b} 180 90 '+glide(x+a, c+b, a, b, X+a*math.sin(q)*d, Z-b*math.cos(q)*d, e), st, 45, .45*lean)       # an arch that leans over and falls to the next letter
+    def over(x, c, a, b, row, y0, st=None, e=36, t=None): q = math.radians(e); X, Z = x+a+a*math.cos(q), c+b*math.sin(q); d = max(.12, (Z-row)/(b*math.cos(q))); return P((f'T 1 {t} {c-y0-4} {c-y0+.785*(a+b)+2} ' if t is not None else '')+f'M {x} {y0} L {x} {c} A {x+a} {c} {a} {b} 180 90 '+glide(x+a, c+b, a, b, X+a*math.sin(q)*d, Z-b*math.cos(q)*d, e), st, 45, .45*lean)       # an arch that leans over and falls to the next letter
     # ---- letters written as strokes of the hand (hand.py). wx_, wy_: where a place of the Regular letter stands in this weight: the outside of a round keeps its height, a low arm makes room under a heavy headline
     tk_ = D/11.45; arm_t = min(79.1-h/2, 100-hd-10.2-h/2); wx_ = lambda x, K=1.: r+(x-6)*(1+(K-1)*tk_)
     def wy_(y):
@@ -95,11 +95,12 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     circle = ring(cx, cy, rx, ry); xs = 2*R-r; K = dict(top=xs); sl_ = P(f'M {cx-rx*.728} {cy+ry*.686} L {cx+rx*(.749+.05*hv)} {cy-ry*(.666+.016*hv)}', None, None, .05, N(.84, .69))
     g('va', 2*R, circle, S(xs), **K); half('va.h', circle, L_(2*R-r*1.2, cy, 2*R+short)); bare('va.o.h', 2*R, circle)
     g('ba', 2*R, circle, sl_, S(xs), **K); half('ba.h', circle, sl_, L_(2*R-r*1.2, cy, 2*R+short)); bare('ba.o.h', 2*R, circle, sl_)
-    ax = N(25.8, 26.2); arm = lambda x: P(f'M {x} 38 L {x} {cy} A {x+ax} {cy} {ax} {ry} 180 -78', None, 90, .62*lean); ao = max(17.5, r+6)+.2*D; an = U-Y(58)
+    ax = N(25.8, 26.2); thin_ = .32*(1-min(1, D/11.45)); arm = lambda x: P(f'T 1 {thin_} {cy-42} {cy+8} M {x} 38 L {x} {cy} A {x+ax} {cy} {ax} {ry} 180 -78', None, 90, .62*lean); q_ = math.pi*(rx+ry)/2; kring = P(f'T -1 {thin_} 0 {q_*.467} A {cx} {cy} {rx} {ry} 0 360', *circle[2:])          # ka, pha: ring, upright and arm meet in one place. Just there the outer edge of ring and arm dips by up to a third of its half, or the joint is the darkest spot of the letter; the inside stays a clean round. Heavy weights do not need it
+    ao = max(17.5, r+6)+.2*D; an = U-Y(58)
     EJ, EL = N(41, 52), N(47, 57)
     FORM = (('.h', U, Y(49)), ('.s.h', Y(66), Y(N(45.5, 48))), ('.n.h', U, Y(64)), ('.j.h', U, Y(66.5)+N(3.4, 5.4)))          # the arm before most letters, before an open loop, before dda and ha, before ja
-    g('ka', xs+2*ax+r, circle, S(xs), arm(xs), rr=8, **K)
-    for f, u, row in FORM: half('ka'+f, circle, S(xs), over(xs, u-an, ao, an, row, 38, None, EJ if f == '.j.h' else 36))
+    g('ka', xs+2*ax+r, kring, S(xs), arm(xs), rr=8, **K)
+    for f, u, row in FORM: half('ka'+f, kring, S(xs), over(xs, u-an, ao, an, row, 38, None, EJ if f == '.j.h' else 36, thin_))
     dh = h*(1-vs/v)/2; PB = N(31.4, 30.6)+dh; ucup = lambda x0, x1, y1=99: P(f'M {x0} 99 L {x0} {PB+(x1-x0)/2} A {(x0+x1)/2} {PB+(x1-x0)/2} {(x1-x0)/2} {(x1-x0)/2} 180 360 L {x1} {y1}', 0, 0)
     def hcup(hw, y, full=0):
         if not full: x1 = hw-r; a = (x1-r)/2*.92; b = a*1.04; return P(f'M {r} 99 L {r} {PB+b} A {r+a} {PB+b} {a} {b} 180 270 '+rise(r+a, PB, x1, y), 0, 90)
@@ -110,7 +111,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     g('ssa', w+1, ucup(r, w+1-r, 62), P(f'M {r+min(1, .12*r)} {N(86, 75)} L {w-r} {N(44.5, 38.5)+2*dh}', None, None, .05, N(.84, .69)), S(w+1-r), l=11, top=w+1-r); hw += 2
     for f, y in (('.h', yp), ('.s.h', yp), ('.n.h', rN)): bx, by = (hw-r+cc*.134, max(y, PB+cc+N(11, 10))-.5*cc) if f == '.n.h' else on_(r+(hw-2*r)*.46, PB, hw-r, y, N(.76, .56)); half('ssa'+f, P(f'M {r+min(1, .12*r)} {N(84, 74)} L {bx} {by}', None, None, .05, N(.84, .69)), hcup(hw, y, f == '.n.h'))
     g('pha', w-r+2*ax+r, ucup(r, w-r, 62), S(w-r), arm(w-r), l=11, rr=8, top=w-r)
-    for f, u, row in FORM: half('pha'+f, ucup(r, w-r, 62), S(w-r), over(w-r, u-an, ao, an, row, 38, None, EJ if f == '.j.h' else 36))
+    for f, u, row in FORM: half('pha'+f, ucup(r, w-r, 62), S(w-r), over(w-r, u-an, ao, an, row, 38, None, EJ if f == '.j.h' else 36, thin_))
     c2 = 2*r+N(40.7, 43); w = 2*r+N(78, 85); g('nna', w, ucup(r, c2-r), S(w-r), l=11, top=w-r); bare('nna.h', c2, ucup(r, c2-r))
     # ---- ra, sa, sha, kha
     x = N(43.5, 49); g('ra', N(57, 64), bend(x, rN, 9), legs(rN, N(52, 56.5)), l=5, rr=8, top=x+1)
@@ -129,7 +130,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     m = 48+.6*D; w = 97+1.3*D; yl = Y(53); l1 = lambda u: P(f'M {m} {yl-18+u-U} L {m} {yl+u-U} A {(m+r)/2} {yl+u-U} {(m-r)/2} {U-yl} 0 180 C {r} {Y(40)+u-U} 12 {24+(u-U)*.4} 30.5 13', 0, 45, .6*lean)
     g('la', w, l1(U), P(f'M {m} {yl-10} L {m} {yl} A {(m+w-r)/2} {yl} {(w-r-m)/2} {U-yl} 180 0 L {w-r} 40', 0, 0), S(w-r), top=w-r)
     for f, u, row in FORM: half('la'+f, l1(u), over(m, u-U+yl, ao, U-yl, row, yl-15+u-U, 0, EL if f == '.j.h' else 36))
-    y2 = Y(42.5); w = N(62, 69); xn = r+N(42.6, 36); hb = N(-8.6, -9.4); hc = r+N(18.6, 17.5); ha_ = N(15.2, 13.6); q0 = q = lambda k=1, y2=y2: P(f'M {r+N(28.4, 31)} {y2} L {r+N(26, 28.8)} {y2} C {r+N(11, 12.6)} {y2} {r} {y2-9} {r} {(y2+hb)/2} C {r} {hb+9} {r+12} {hb} {r+27} {hb} C {r+36} {hb} {r+43} {hb+N(2.4, 1)} {r+49} {hb+N(7.6, 5)}', 90, 135, .45*lean, k)
+    y2 = Y(42.5); w = N(62, 69); xn = r+N(42.6, 36); hb = N(-8.6, -9.4); hc = r+N(18.6, 17.5); ha_ = N(15.2, 13.6); q0 = q = lambda k=1, y2=y2: P(f'M {r+N(28.4, 31)} {y2} L {r+N(26, 28.8)} {y2} C {r+N(11, 12.6)} {y2} {r} {y2-9} {r} {(y2+hb)/2} C {r} {hb+9} {r+12} {hb} {r+27} {hb} C {r+36} {hb} {r+43} {hb+N(2.4, 1)} {r+49} {hb+N(7.6, 5)}', N(122, 131), 135, .45*lean, k)
     g('ha', w, danda(xn, ysd, AL), P(hang(xn, ysd, AL, hc, ha_, y2)[0]+f'270 L {r+29} {y2} A {r+29} {y2-N(15.6, 14.5)} {w-2*r-29} {N(15.6, 14.5)} 90 {N(-40, -36)}', 90, 135), q(), rr=6, top=xn, bot=(r+27, hb-h/2))
     # ---- tta, ttha, da, ddha: one bowl under a short upright
     xt = r+N(42.2, 38.5); yst = ys_(N(75.8, 71.6), TT[0]); xc = r+N(31.8, 28.4); qh, cyt, ryt = hang(xt, yst, TT[0], xc, xc-r, N(11.4, 13.2)+dh); g('tta', xc+xc, danda(xt, yst, TT[0]), P(qh+'332', 90, 135), rr=2, top=xt, bot=(xc, N(11.4, 13.2)+dh-h/2)); xc = r+N(30.5, 27.4); g('ttha', 2*xc, ring(xc, N(40.8, 39.2)+dh/2, xc-r, N(29.4, 26)-dh/2), s_(xc, N(70.2, 65.2)-min(2, .4*h)), top=xc, bot=(xc, N(11.4, 13.2)+dh-h/2))
@@ -149,11 +150,11 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     fc = min(20., max(r+7.5, (yn-Y(49))*.9)); fe = math.radians(36); fx_ = r+N(2.0, 2.25)*na_; fX, fZ = fx_+fc*math.cos(fe), yn-fc+fc*math.sin(fe); fd = max(1.5, (fZ-Y(49))/math.cos(fe)); fall = P(f'M {r+N(1, 1.85)*na_} {yn} L {fx_} {yn} '+glide(fx_, yn, fc, fc, fX+fd*math.sin(fe), fZ-fd*math.cos(fe)), 90, 45, .55*lean)          # before sa, ya and kha the bar of half na falls into the next letter, with the arm of ta
     for f in ('.n.h', '.y.h'): half('na'+f, no, L_(r+na_, yn+(1-thn)*h/2, r+N(1.05, 1.9)*na_, thn), fall)
     half('na.o.h', kr, *barl(c1-la_, c1, yb, c1+r+6+.4*v))          # half na before ma: the loop of ma, so that one bar runs through both
-    ha = N(17.6, 18.2); w = 2*r+N(72, 84.4); q = (P(f'A {c1-ha} {hi-15.7} {ha} 15.7 190 0 L {c1} 60', 0, None), pm, *drop_(c1, (yb+lb)/2, yb, hi-17), kr); g('bha', w, *q, *barl(c1-la_, c1, yb, w-r), S(w-r), l=5, head=(c1+r+7, None), top=w-r)
+    ha = N(17.6, 18.2); w = 2*r+N(72, 84.4); q = (P(f'A {c1-ha} {hi-15.7} {ha} 15.7 190 0 L {c1} 60', 0, None), pm, *drop_(c1, (yb+lb)/2, yb, 66), kr); g('bha', w, *q, *barl(c1-la_, c1, yb, w-r), S(w-r), l=5, head=(c1+r+7, None), top=w-r)
     for f, e in (('.h', 13), ('.s.h', 24)): half('bha'+f, *q, *barl(c1-la_, c1, yb, c1+r+e+.4*v), headline=f == '.h')
-    for f, y in (('.n.h', rN), ('.y.h', rY)): half('bha'+f, q[0], low[f][0][0], *drop_(c1, (y+lb)/2, y, hi-17), low[f][0][3], *low[f][1:], headline=f not in ('.y.h', '.n.h'))
+    for f, y in (('.n.h', rN), ('.y.h', rY)): half('bha'+f, q[0], low[f][0][0], *drop_(c1, (y+lb)/2, y, 66), low[f][0][3], *low[f][1:], headline=f not in ('.y.h', '.n.h'))
     # ---- a, dda, nga, i, jha, u, uu, e
-    y2 = rN+h/2-.8-.13*D; w = 2*r+N(80.4, 82.6); x1 = r+N(25.4, 24); a1 = N(22.6, 22); x2 = r+N(27.6, 27.4); a2 = N(22.8, 21.6); ab = N(11, 13.4); by_ = y2+.8+.13*D-h/2; b2 = (y2-ab)/2; low3 = lambda x2, a2, ab, y2: f'A {x2} {(y2+ab)/2} {a2} {(y2-ab)/2} 90 -90 C {x2-.56*(x2-r-1)} {ab} {r+1} {ab+N(8.6, 8.4)} {r+1} {ab+N(18.6, 19.5)}'; g('a', w, P(f'A {x1} {(hi+y2)/2} {a1} {(hi-y2)/2} 172 -90 L {N(22.5, 23.5)} {y2}', 0, 90), P(f'M {N(22.5, 23.5)} {y2} L {x2} {y2} '+low3(x2, a2, ab, y2), 90, 0), P(f'M {x2+a2*math.sqrt(max(0, 1-((by_-(y2+ab)/2)/b2)**2))+N(1.8, 2.6)} {by_} L {w-r} {by_}', None, 90, 0), S(w-r), l=5, head=(w-v-N(15, 7.5), None), top=w-r)
+    y2 = rN+h/2-.8-.13*D; w = 2*r+N(80.4, 82.6); x1 = r+N(25.4, 24); a1 = N(22.6, 22); x2 = r+N(27.6, 27.4); a2 = N(22.8, 21.6); ab = N(11, 13.4); by_ = y2+.8+.13*D-h/2; b2 = (y2-ab)/2; low3 = lambda x2, a2, ab, y2: f'A {x2} {(y2+ab)/2} {a2} {(y2-ab)/2} 90 -90 C {x2-.56*(x2-r-1)} {ab} {r+1} {ab+N(8.6, 8.4)} {r+1} {ab+N(18.6, 19.5)}'; g('a', w, P(f'A {x1} {(hi+y2)/2} {a1} {(hi-y2)/2} 172 -90 L {N(22.5, 23.5)} {y2}', 0, 90), P(f'M {N(22.5, 23.5)} {y2} L {x2} {y2} '+low3(x2, a2, ab, y2), 90, 0), P(f'M {x2+a2*math.sqrt(max(0, 1-((by_-(y2+ab)/2)/b2)**2))+N(1.8, 2.6)-min(1, max(0, (6-v)/1.5))} {by_} L {w-r} {by_}', None, 90, 0), S(w-r), l=5, head=(w-v-N(15, 7.5), None), top=w-r)
     xd = r+N(46.2, 45); w = 2*r+N(54.6, 54); a2 = N(21, 20); a1 = N(13.6, 12.6); qd, ym, b2 = ess(xd, ysd, r+N(7, 10)+a1, a1, N(14.2, 13.2), w-r-a2, a2, N(3.6, 6), AL, DD[1]+5*max(0, D-4)/7.45, r-.4, N(.98, .94), N(DD[7], 34)); dda = (danda(xd, ysd, AL), P(qd, 90, 45)); g('dda', w, *dda, l=8, rr=6, top=xd, bot=(w-r-a2, 0)); xg = r+N(70.5, 78); g('nga', xg+gd, *dda, ('gem', xg, N(53, 50), gd*.95), l=8, rr=5, top=xd, bot=(w-r-a2, 0))
     y2 = Y(42.5); b = N(11.4, 10.8); cr = r+N(29, 25); qx = N(19, 18); qy = (y2-b)/2; ci = curl(cr-1, b, N(20, 20.4), N(18, 12.6), N(45, 50), N(-12.5, -10.5), N(-152, -150)); up = hung(r+N(40.4, 35), r+N(15.6, 15), N(15.6, 15), y2, f'270 L {cr} {y2} A {cr} {b+qy} {qx} {qy} 90 -90 '+ci[0], 'sq', .2*lean); dr = ci[1]
     g('i', cr+qx+r, *up, dr, l=4, rr=6, top=r+N(40.4, 35), bot=(N(45, 50), -12)); w = 2*r+N(78.2, 77); g('jha', w, *up, dr, L_(cr-2, y2, w-r), S(w-r), l=4, top=w-r); half('jha.h', *up, dr, L_(cr-2, y2, cr+qx+r+reach)); half('jha.s.h', *up, dr, L_(cr-2, y2, cr+qx+r+reach))
@@ -177,7 +178,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     for f, y in (('.h', yq), ('.s.h', yq), ('.n.h', rN)): half('ya'+f, q, hh(hw, rY, y))
     w = N(78, 93); q = loop(rY, N(27, 28.5), N(20.5, 20.8), h/2/fx); g('tha', w, q, half_(w, rY), S(w-r), head=(w-v-N(7, 6), None), top=w-r); hw = 53+.55*v+.4*D
     for f, y in (('.h', yq), ('.s.h', yq), ('.n.h', rN)): half('tha'+f, q, hh(hw, rY, y), headline=False)
-    w = N(104, 114); oa = N(23.4, 21.2); ob = N(22.8, 19.4); oy = N(46, 42.6); ck = w-r-oa; kb_ = N(5.2, 8.4); tk = h/2-.485*v; kx = 9+tk/fx; q = (bend(N(31.5, 37), rN, kx-r*.94+h/2/fx),); kz = kx+min(.0325*v, .115+.0237*v); kl = P(f'M {kz} {rN-h/2+.05} C {kz+N(.2, .6)} 28 {N(17, 20)} {kb_} {N(37, 40)} {kb_} C {N(50, 52)} {kb_} {ck-oa*.66} {kb_+6} {ck-oa*.48} {oy-ob*.955}', 0, None, None, 1); o2 = ring(ck, oy, oa, ob, .96)
+    w = N(104, 114); oa = N(23.4, 21.2); ob = N(22.8, 19.4); oy = N(46, 42.6); ck = w-r-oa; kb_ = N(5.2, 8.4); tk = h/2-.485*v; kx = 9+tk/fx; q = (bend(N(31.5, 37), rN, kx-r*.94+h/2/fx),); kz = kx+min(.0325*v, .115+.0237*v); dk = .15; kl = P(f'M {kz} {rN-h/2+.05+dk} C {kz+N(.2, .6)} 28 {N(17, 20)} {kb_} {N(37, 40)} {kb_} C {N(50, 52)} {kb_} {ck-oa*.66} {kb_+6} {ck-oa*.48} {oy-ob*.955}', math.degrees(math.atan2(2*dk, v*fx)), None, None, 1); o2 = ring(ck, oy, oa, ob, .96)
     g('kha', w, *q, kl, o2, S(w-r), l=5, top=w-r); half('kha.h', *q, kl, o2, L_(ck+oa, oy, ck+oa+r+reach+.8)); G['kha.s.h'] = G['kha.h']
     yc = Y(71); w = 2*r+N(68.4, 66.4); g('ca', w, L_(0, yc, 49), P(f'M 52 {yc} L {(12+w)/2} {yc} A {(12+w)/2} {(yc+F)/2} {(w-r-12-r)/2} {(yc-F)/2} 90 360 L {w-r} 60', 90, 0, .8*lean), S(w-r), l=5, top=w-r); hw = 56+.55*v+.4*D; a = (hw-r-12-r)/2
     cb = lambda x, y: P(f'M {x+a+7} {yc} L {x+a} {yc} A {x+a} {y-cc} {a} {yc-y+cc} 90 180 A {x+a} {y-cc} {a} {y-cc-F} '+(f'180 360 '+hand(x+2*a, y) if y == rN else '180 270 '+rise(x+a, F, x+2*a, y)), 90, 90, .35*lean)
@@ -228,7 +229,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     g('ha_ma', dx+wm, *arm_(dx+r-1.2), q0(), *drop_(dx+c1, (yb+lb)/2, yb), plug(dx+c1, yb, (4.2, 5.3, 6.7, 8.5), (-.5, -.5, -.5, -.5)), knob(dx+c1-la_, (yb+lb)/2, la_, (yb-lb)/2), *barl(dx+c1-la_, dx+c1, yb, dx+wm-r), S(dx+wm-r), top=dx+wm-r)
     g('ha_na', dx+wn, *arm_(dx+r-1.2), q0(), open_(dx+r+na_, (yn+nb)/2, na_, (yn-nb)/2), *barl(dx+r+na_, dx+r+2*na_-2, yn, dx+wn-r), S(dx+wn-r), top=dx+wn-r)
     q0r = P(f'M {r+N(28.4, 32)} {y1} L {r+N(26, 29.8)} {y1} C {r+N(11, 13)} {y1} {r} {y1-9} {r} {(y1+hb)/2} C {r} {hb+9} {r+12} {hb-N(0, 3.4)} {r+27} {hb-N(0, 3.4)} C {r+N(36, 35)} {hb-N(0, 3.4)} {r+N(43, 43)} {hb+N(2.4, -2.4)} {r+N(49, 49)} {hb+N(7.6, 1.2)}', 90, 135, .45*lean); ha2, hb_ = N(17, 20.4), N(13.5, 11.6); g('ha_ra', N(62, 72.4), danda(xn, ysd, AL), P(hang(xn, ysd, AL, hc, ha_, y1)[0]+f'270 L {r+30} {y1} A {r+30} {y1-hb_} {ha2} {hb_} 90 0 C {r+30+ha2} {y1-hb_*N(1.62, 1.44)} {r+30+ha2*N(.62, .78)} {y1-hb_*N(1.98, 1.76)} {r+30-ha2*N(.02, -.22)} {y1-hb_*N(2.2, 1.86)}', 90, 90), q0r, rr=6, top=xn, bot=(r+27, hb-h/2))
-    hq = lambda b0: P(f'M {r+34} {y1} L {r+27} {y1} C {r+11} {y1} {r} {y1-11} {r} {y1-30} C {r} {b0+20} {r+13} {b0+5} {r+N(34, 33)} {b0}', 90, 45, .45*lean)
+    hq = lambda b0: P(f'M {r+30.6} {y1} L {r+27} {y1} C {r+11} {y1} {r} {y1-11} {r} {y1-30} C {r} {b0+20} {r+13} {b0+5} {r+N(34, 33)} {b0}', 112, 45, .45*lean)
     yx, yr, kw, yy = r+N(49, 49), r+N(56.4, 62.4), N(12.5, 14), r+N(87.4, 95.4); ky, by_, kx = N(15, 11.6), N(-10.6, -15), N(11.4, 12.6); ka = yr-kw; w = yy+r; g('ha_ya', w, *hung(yx, hc, ha_, y1, f'270 L {ka} {y1} A {ka} {(y1+ky)/2} {kw} {(y1-ky)/2} 90 -90 A {ka} {(ky+by_)/2} {kx} {(ky-by_)/2} 90 270 C {ka+.62*(yy-ka)} {by_} {yy} {by_+8} {yy} {by_+25} L {yy} 40', 0, .5*lean), hq(N(-27, -30)), S(yy, N(-15, -21)), top=yy, bot=(yy, N(-15, -21)-3*min(1, max(0, (v-6)/4))))          # one stroke that turns twice, as the hand writes it
     vx = r+N(61, 65.6); va_ = N(16.8, 18.2); w = vx+r; g('ha_va', w, *hung(r+N(51, 48), hc, ha_, y1, f'270 L {vx-24} {y1} A {vx-24} {y1-24} 24 24 90 0 L {vx} {N(-10, -17.6)}', 0, .4*lean), hq(N(-24, -28)), ring(vx-va_, N(11.6, 6), va_, N(15, 13.8), N(.95, .88)), rr=8, top=r+N(51, 48), bot=(30, -20))
     # nna: one level stroke, one hook, the second hook hangs under the first
@@ -323,9 +324,9 @@ def small(d, z, dx, dy):
 def brushed(e):
     """i and jha come straight from the hand: one form for both, with the waist and the round belly of the written letter"""
     N, g, H, foot_, S, L_, r, rs, X, wy_, half, reach = (e[k] for k in 'N g H foot_ S L_ r rs wx_ wy_ half reach'.split()); up = X(80)+rs-r
-    q = (*foot_(43, 76, 14, '12,62 v 21,48.2 > 37.5,50.4 > 54,33.5 v 31,17 < 7,27 @140', 'sq', l=.3*e['lean']), H('7,27 @-40 50,-10/46.6,-7.2 @-41', 'sq', 45, .3*e['lean']))
+    q = (*foot_(43, 76, 14, '12,62 v 21,48.2 > 37.5,50.4 > 54,33.5 v 31,17 < 7,27 @140', 45, l=.3*e['lean']), H('7,27 @-40 50,-10/46.6,-7.2 @-41', 45, 45, .3*e['lean']))
     g('i', X(54), *q, l=6, rr=6, top=X(43), bot=(X(48), -12)); g('jha', up+rs, *q, L_(X(37.5), wy_(50.4), up), S(up), l=6, top=up); up2 = up+N(3.5, 11); g('jha.wide', up2+rs, *q, L_(X(37.5), wy_(50.4), up2), S(up2), l=6, top=up2)          # jhra: the small leg needs its own room beside the belly
-    y = wy_(N(56.5, 60.5)); hi = 100-e['h']/2; cx = X(27.5); D = e['D']; P = e['P']; e['n0']('three', 58+.5*D, P(f'A {cx} {(hi+y)/2} {20+.2*D} {(hi-y)/2} 145 -90 L {X(19)} {y}', 135, 90), H('19,56.5/19,60.5 > 29,56.5/29,60.5 > 52,35.5/53,37 v 30,14.5/30,14.5 < 8.5,26/8.5,26.5 @140', 90, 'sq', .3*e['lean']), H('8.5,26/8.5,26.5 @-40 51,-11 @-41', 'sq', 45, .3*e['lean']))
+    y = wy_(N(56.5, 60.5)); hi = 100-e['h']/2; cx = X(27.5); D = e['D']; P = e['P']; e['n0']('three', 58+.5*D, P(f'A {cx} {(hi+y)/2} {20+.2*D} {(hi-y)/2} 145 -90 L {X(19)} {y}', 135, 90), H('19,56.5/19,60.5 > 29,56.5/29,60.5 > 52,35.5/53,37 v 30,14.5/30,14.5 < 8.5,26/8.5,26.5 @140', 90, 45, .3*e['lean']), H('8.5,26/8.5,26.5 @-40 51,-11 @-41', 45, 45, .3*e['lean']))
     for f in ('jha.h', 'jha.s.h'): half(f, *q, L_(X(37.5), wy_(50.4), X(54)+r+reach))
 
 import math, numpy as np

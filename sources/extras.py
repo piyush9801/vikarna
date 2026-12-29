@@ -50,8 +50,8 @@ def build(W, T=0):
     # at: a circle around the round a
     s, Ro, cy = mix(18, 50, 78), mix(380, 380, 390), 230; O, I = el(Ro, cy, Ro), inn(Ro, cy, Ro-s, Ro-s, lc*mix(.5, .42, .2)); t, u = ends(O, I, 3, Ro, cy, mix(1, .95, .85))
     ri, vv = mix(165, 170, 180), mix(19, 54, 86); xs = Ro+ri+mix(4, 10, 8); yb = cy-ri; hh = s; rg = (2*Ro-s-xs)/2
-    lk = Path(xs, yb+hh).l(xs-ri, yb+hh, xs-ri, yb, xs+rg, yb).b(quarter('hv', (xs+rg, yb), (2*Ro, cy), .57)).b(O[0]).b(O[1]).b(O[2]).b(split(O[3], 0, t)).b(rev(split(I[3], 0, u))).b(rev(I[2])).b(rev(I[1])).b(rev(I[0])).b(quarter('vh', I[0][0], (xs+rg*.86, yb+hh), .56))
-    Oa = el(xs-ri, cy, ri); g('at', rd, rd, lk, loop(Oa[:3]).l(xs, yb), ring(xs-ri, cy, ri, vv, vv*.94)[1])          # a solid corner, as in the round a
+    lk = Path(xs, yb+hh).l(xs-vv*.9, yb+hh, xs-vv*.9, yb, xs+rg, yb).b(quarter('hv', (xs+rg, yb), (2*Ro, cy), .57)).b(O[0]).b(O[1]).b(O[2]).b(split(O[3], 0, t)).b(rev(split(I[3], 0, u))).b(rev(I[2])).b(rev(I[1])).b(rev(I[0])).b(quarter('vh', I[0][0], (xs+rg*.86, yb+hh), .56))
+    g('at', rd, rd, lk, *ring(xs-ri, cy, ri, vv, vv*.94), box(xs-vv*.9, yb+hh*.5, xs, cy))          # inside stands the round a: a ring and a full stem, as in d and q
     nw, ln_ = mix(548, 576, 640), 96; vn = mix(20, 58, 84); hr = mix(18, 50, 72); lg = lambda x: leg(x+ln_, vn, H, x, vn, 0); a0, a1 = mix(180, 170, 150), mix(430, 420, 420)
     g('numbersign', op, op, lg(mix(116, 104, 82)), lg(mix(320, 326, 338)), box(0, a0, nw-34, a0+hr), box(34, a1, nw, a1+hr))
     # percent: a square and its diagonal
@@ -104,8 +104,8 @@ def build(W, T=0):
 
     # ---- special letters
     U8, U1 = k.U8, k.U1; E1 = raw('E'); run = H/R8; e0 = run+U8-VC*.10; ab = k.by_
-    g('AE', dg-2, op, leg(run, U8, H, 0, U8, 0), box((ab+hc)/R8+U8*.5, ab, e0+VC*.5, ab+hc), *shift(E1, e0))
-    RC = k.Rc; eo = RC+mix(10, 20, 16); O, I = el(RC, H/2, RC, H/2), inn(RC, H/2, RC-VC, H/2-hC, lc); hl = Path().b(I[1]).b(split(I[2], 0, upright(I[2], eo))).l(eo, H-hC); hl.hole = True
+    g('AE', dg-2, op, leg(run, U8, H, 0, U8, 0), box((ab+k.hE)/R8+U8*.5, ab, e0+VC*.5, ab+k.hE), *shift(E1, e0))
+    RC = k.Rc; eo = RC+mix(10, 20, 16); O, I = el(RC, H/2, RC, H/2), inn(RC, H/2, RC-k.VCo, H/2-hC, lc); hl = Path().b(I[1]).b(split(I[2], 0, upright(I[2], eo))).l(eo, H-hC); hl.hole = True
     g('OE', rC, op, loop([O[1], O[2]]).l(eo+VC*.5, 0, eo+VC*.5, H), hl, *shift(E1, eo))
     g('ae', rd-2, rd-6, k.a1, k.a2, k.a3, *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.aw-V+mix(0, 4, 40)+(16 if k.HV else 0))); g('oe', rd, rd-6, *raw('o'), *shift(k.ee(k.R, k.m, V, h, hs, rx=Rx), k.ow-V))
     way = k.way; ins = mix(52, 50, 46)
@@ -147,7 +147,7 @@ def build(W, T=0):
     M['hungarumlautcomb'] = [*shift(acu, -mix(54, 62, 76)), *shift(acu, mix(76, 92, 114))]
     f = .84; cc = scale([com], f); cc = shift(cc, -(bounds(cc)[0]+bounds(cc)[2])/2); M['commaaccentcomb'] = shift(cc, 0, -mix(56, 46, 30)-bounds(cc)[3]); M['commaturnedabovecomb'] = up0(cc)
     tq, hq = Ta*mix(.94, .94, .86), Ta*mix(.80, .80, .74); ro = mix(70, 88, 104); y_ = -mix(40, 30, 28)-ro; O, I = el(0, y_, ro), roomy(el(0, y_, ro-tq, ro-hq), 0, 3, to=.95); xl = -mix(66, 66, 74)
-    M['cedillacomb'] = [Path(xl, y_-ro).b(O[3]).b(O[0]).l(-tq/2, y_+ro, -tq/2, y_+ro-hq).b(rev(I[0])).b(rev(I[3])).l(xl, y_-ro+hq), box(-tq/2, y_+ro-hq*.5, tq/2, 8)]
+    M['cedillacomb'] = [Path(xl, y_-ro).b(O[3]).b(O[0]).l(-tq/2, y_+ro, -tq/2, y_+ro-hq).b(rev(I[0])).b(rev(I[3])).l(xl, y_-ro+hq), box(-tq/2, y_+ro-hq*.5, tq/2, mix(6, 8, 8, 8, 8, 8))]          # its top hides in the stroke of the letter, also in the thinnest c
     # the ogonek grows out of the letter: both sides run up into it in one sweep, so there is no corner where the inside begins
     ro = mix(84, 98, 112); y_ = mix(4, 6, 6, 6, 6, 6)-ro; tq, hq = Ta*mix(.94, .94, .86), Ta*mix(.80, .80, .74); O, I = el(0, y_, ro), el(0, y_, ro-tq, ro-hq); xl = mix(48, 50, 60)
     out = O[1] if W >= 1 else None; inner = sweep(tq-ro, y_, mix(0, 40, 84), mix(0, 10, 22), (ro-tq)/(ro-hq)**2); xs = mix(26, 44, 92); ye, sl_ = hookend(xs, k.Rx*(letters.WIDE[1] if k.HV else 1), k.R); sl_ = math.degrees(math.atan(sl_)); soft = sweep(tq-ro, y_, xs, ye+1, (ro-tq)/(ro-hq)**2, sl_-1, sl_+1) if W >= 1 else None          # soft: under a round letter it arrives along the curve of the letter itself

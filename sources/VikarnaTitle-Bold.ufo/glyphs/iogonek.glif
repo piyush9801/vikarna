@@ -2,10 +2,10 @@
 <glyph name="iogonek" format="2">
   <advance width="212"/>
   <unicode hex="012F"/>
-  <anchor x="106" y="736" name="top"/>
+  <anchor x="106" y="742" name="top"/>
   <anchor x="106" y="0" name="bottom"/>
   <outline>
     <component base="i"/>
-    <component base="uni0328.flat" xOffset="278"/>
+    <component base="uni0328.flat" xOffset="271"/>
   </outline>
 </glyph>

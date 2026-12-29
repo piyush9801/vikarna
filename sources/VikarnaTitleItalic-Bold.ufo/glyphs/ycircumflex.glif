@@ -2,9 +2,9 @@
 <glyph name="ycircumflex" format="2">
   <advance width="507"/>
   <unicode hex="0177"/>
-  <anchor x="324" y="0" name="dot"/>
-  <anchor x="178" y="-185" name="bottom"/>
-  <anchor x="340" y="786" name="top"/>
+  <anchor x="325" y="0" name="dot"/>
+  <anchor x="178" y="-186" name="bottom"/>
+  <anchor x="342" y="796" name="top"/>
   <outline>
     <component base="y"/>
     <component base="uni0302" xOffset="454"/>

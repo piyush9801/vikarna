@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="amacron.ss02" format="2">
   <advance width="508"/>
-  <anchor x="194" y="0" name="bottom"/>
-  <anchor x="333" y="0" name="ogonek"/>
-  <anchor x="307" y="676" name="top"/>
+  <anchor x="195" y="0" name="bottom"/>
+  <anchor x="324" y="0" name="ogonek"/>
+  <anchor x="309" y="682" name="top"/>
   <outline>
     <component base="a.ss02"/>
-    <component base="uni0304" xOffset="439"/>
+    <component base="uni0304" xOffset="440"/>
   </outline>
 </glyph>

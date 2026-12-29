@@ -8,16 +8,16 @@
     <contour>
       <point x="186" y="666" type="line"/>
       <point x="102" y="581" type="line"/>
-      <point x="102" y="130" type="line" smooth="yes"/>
-      <point x="102" y="58"/>
-      <point x="160" y="0"/>
-      <point x="232" y="0" type="curve" smooth="yes"/>
+      <point x="102" y="179" type="line" smooth="yes"/>
+      <point x="102" y="48"/>
+      <point x="159" y="0"/>
+      <point x="265" y="0" type="curve" smooth="yes"/>
       <point x="298" y="0" type="line"/>
       <point x="298" y="73" type="line"/>
-      <point x="252" y="73" type="line" smooth="yes"/>
-      <point x="216" y="73"/>
-      <point x="186" y="103"/>
-      <point x="186" y="139" type="curve" smooth="yes"/>
+      <point x="270" y="73" type="line" smooth="yes"/>
+      <point x="218" y="73"/>
+      <point x="186" y="95"/>
+      <point x="186" y="172" type="curve" smooth="yes"/>
     </contour>
     <contour>
       <point x="26" y="462" type="line"/>

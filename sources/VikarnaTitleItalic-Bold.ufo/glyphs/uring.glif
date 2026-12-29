@@ -2,10 +2,10 @@
 <glyph name="uring" format="2">
   <advance width="548"/>
   <unicode hex="016F"/>
-  <anchor x="516" y="452" name="horn"/>
+  <anchor x="518" y="449" name="horn"/>
   <anchor x="229" y="0" name="bottom"/>
-  <anchor x="233" y="-3" name="ogonek"/>
-  <anchor x="363" y="804" name="top"/>
+  <anchor x="232" y="-4" name="ogonek"/>
+  <anchor x="364" y="810" name="top"/>
   <outline>
     <component base="u"/>
     <component base="uni030A" xOffset="474"/>

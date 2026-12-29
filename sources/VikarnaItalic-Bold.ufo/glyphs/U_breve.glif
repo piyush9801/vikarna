@@ -2,10 +2,10 @@
 <glyph name="Ubreve" format="2">
   <advance width="714"/>
   <unicode hex="016C"/>
-  <anchor x="693" y="632" name="horn"/>
+  <anchor x="696" y="627" name="horn"/>
   <anchor x="312" y="0" name="bottom"/>
-  <anchor x="351" y="4" name="ogonek"/>
-  <anchor x="464" y="913" name="top"/>
+  <anchor x="357" y="6" name="ogonek"/>
+  <anchor x="466" y="920" name="top"/>
   <outline>
     <component base="U"/>
     <component base="uni0306" xOffset="587" yOffset="180"/>

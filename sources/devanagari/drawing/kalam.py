@@ -132,10 +132,15 @@ def loops(E, d):
     return E, at
 
 
+def slim(q, t):
+    """how much of its weight one edge of a branch has along the way"""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; return (1-t[1]*np.sin(math.pi*np.clip((s-t[2])/(t[3]-t[2]), 0, 1))**2)[:, None]
 SPLIT = {}                                       # name of a stroke -> its piece -> in how many curves it is drawn, the same in every weight (data/splits.json)
 def trace(path, V, h, lean, k=1, a='sq', b='sq', fixed=None, fx=1, name=None):
     """one stroke as outlines. a, b: how the start and the end are cut: an angle, 'sq' square to the stroke, or None for a round end that is hidden in another stroke. fixed: one steady lean. fx: how much wider the squares are"""
     late = fixed[1:] if isinstance(fixed, tuple) else None; fixed = fixed[0] if late else fixed          # (lean, from, over[, before the end, over]): the pen starts upright and takes its lean only after so many units, or a level bar would turn into the round with a dent
+    thin = None
+    if path[0] == 'T': _, *z, path = path.split(' ', 5); thin = [float(x) for x in z]          # T side share from to: a branch is thinner where it leaves its upright. One edge (1 left, -1 right) gives way by up to this share, between two places along the path
     S = segs(path); parts = []; many = SPLIT.get(name, {}); own = []; way = []
     for i, s in enumerate(S):
         n = 1 if s[0] == 'L' else many.get(i, 1); q, v = walk(s); m = len(q)-1; own += [i]*n; tu = np.unwrap(np.arctan2(v[:, 1], v[:, 0])); g = math.degrees(tu[-1]-tu[0]); ok = s[0] == 'A' or s[0] == 'C' and abs(g) > 40 and np.ptp(tu) < abs(tu[-1]-tu[0])+.05; way += [0 if not TURN.get((name, i), ok) else 1 if g > 0 else -1]*n          # which side is the inside of the turn
@@ -157,7 +162,7 @@ def trace(path, V, h, lean, k=1, a='sq', b='sq', fixed=None, fx=1, name=None):
             else: x1 = len(t); q = np.concatenate([q, P+w*t]); d = np.concatenate([d, np.repeat(w[None], x1, 0)]); l = np.concatenate([l, np.full(x1, l[-1])])
     f = np.arctan2(d[:, 0], -d[:, 1]); N = side(f, V, h, l, k); B = B+x0; out = []
     for sg in (1, -1):          # the left edge and the right edge
-        E, at = loops(q+sg*N, d); v = np.gradient(E, axis=0); J = list(B); T = [None]*len(B); lo, hi = 0, len(E)-1; e0, e1 = E[0], E[-1]
+        E, at = loops(q+sg*N*(1 if thin is None or thin[0] not in (0, sg) else slim(q, thin)), d); v = np.gradient(E, axis=0); J = list(B); T = [None]*len(B); lo, hi = 0, len(E)-1; e0, e1 = E[0], E[-1]
         for e, c in enumerate(cut):
             if c is None: continue
             P, u = c; g = (E[:, 0]-P[0])*u[1]-(E[:, 1]-P[1])*u[0]; z = np.flatnonzero((g[:-1] > 0) != (g[1:] > 0))

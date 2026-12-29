@@ -2,10 +2,10 @@
 <glyph name="uni1ED7" format="2">
   <advance width="622"/>
   <unicode hex="1ED7"/>
-  <anchor x="550" y="443" name="horn"/>
+  <anchor x="548" y="442" name="horn"/>
   <anchor x="266" y="0" name="bottom"/>
   <anchor x="287" y="0" name="ogonek"/>
-  <anchor x="402" y="815" name="top"/>
+  <anchor x="402" y="816" name="top"/>
   <outline>
     <component base="o"/>
     <component base="circumflex_tilde" xOffset="511"/>

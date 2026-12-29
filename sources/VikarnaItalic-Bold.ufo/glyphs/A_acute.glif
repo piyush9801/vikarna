@@ -3,8 +3,8 @@
   <advance width="694"/>
   <unicode hex="00C1"/>
   <anchor x="302" y="0" name="bottom"/>
-  <anchor x="526" y="0" name="ogonek"/>
-  <anchor x="457" y="932" name="top"/>
+  <anchor x="514" y="0" name="ogonek"/>
+  <anchor x="460" y="945" name="top"/>
   <outline>
     <component base="A"/>
     <component base="acutecomb" xOffset="577" yOffset="180"/>

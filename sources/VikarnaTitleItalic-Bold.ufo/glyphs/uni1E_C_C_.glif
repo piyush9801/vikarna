@@ -3,9 +3,9 @@
   <advance width="790"/>
   <unicode hex="1ECC"/>
   <anchor x="470" y="720" name="top"/>
-  <anchor x="736" y="606" name="horn"/>
-  <anchor x="401" y="5" name="ogonek"/>
-  <anchor x="318" y="-191" name="bottom"/>
+  <anchor x="733" y="604" name="horn"/>
+  <anchor x="405" y="7" name="ogonek"/>
+  <anchor x="317" y="-197" name="bottom"/>
   <outline>
     <component base="O"/>
     <component base="dotbelowcomb" xOffset="595"/>

@@ -2,11 +2,11 @@
 <glyph name="Egrave" format="2">
   <advance width="574"/>
   <unicode hex="00C8"/>
-  <anchor x="256" y="0" name="bottom"/>
-  <anchor x="397" y="0" name="ogonek"/>
-  <anchor x="424" y="932" name="top"/>
+  <anchor x="253" y="0" name="bottom"/>
+  <anchor x="392" y="0" name="ogonek"/>
+  <anchor x="423" y="945" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="gravecomb" xOffset="543" yOffset="180"/>
+    <component base="gravecomb" xOffset="541" yOffset="180"/>
   </outline>
 </glyph>

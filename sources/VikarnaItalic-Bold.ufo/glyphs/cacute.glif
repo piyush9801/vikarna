@@ -2,10 +2,10 @@
 <glyph name="cacute" format="2">
   <advance width="522"/>
   <unicode hex="0107"/>
-  <anchor x="263" y="0" name="bottom"/>
-  <anchor x="388" y="752" name="top"/>
+  <anchor x="262" y="0" name="bottom"/>
+  <anchor x="390" y="765" name="top"/>
   <outline>
     <component base="c"/>
-    <component base="acutecomb" xOffset="508"/>
+    <component base="acutecomb" xOffset="507"/>
   </outline>
 </glyph>

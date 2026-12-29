@@ -2,10 +2,10 @@
 <glyph name="Uhungarumlaut" format="2">
   <advance width="714"/>
   <unicode hex="0170"/>
-  <anchor x="632" y="632" name="horn"/>
+  <anchor x="637" y="627" name="horn"/>
   <anchor x="357" y="0" name="bottom"/>
-  <anchor x="396" y="4" name="ogonek"/>
-  <anchor x="357" y="932" name="top"/>
+  <anchor x="401" y="6" name="ogonek"/>
+  <anchor x="357" y="945" name="top"/>
   <outline>
     <component base="U"/>
     <component base="uni030B" xOffset="557" yOffset="180"/>

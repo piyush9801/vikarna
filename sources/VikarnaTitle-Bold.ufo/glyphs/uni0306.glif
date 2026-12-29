@@ -2,23 +2,23 @@
 <glyph name="uni0306" format="2">
   <unicode hex="0306"/>
   <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="733" name="top"/>
+  <anchor x="-200" y="738" name="top"/>
   <outline>
     <contour>
-      <point x="-353" y="733" type="line"/>
-      <point x="-353" y="649"/>
-      <point x="-284" y="580"/>
+      <point x="-358" y="738" type="line"/>
+      <point x="-358" y="651"/>
+      <point x="-287" y="580"/>
       <point x="-200" y="580" type="curve" smooth="yes"/>
-      <point x="-116" y="580"/>
-      <point x="-47" y="649"/>
-      <point x="-47" y="733" type="curve"/>
-      <point x="-118" y="733" type="line"/>
-      <point x="-118" y="687"/>
-      <point x="-155" y="649"/>
-      <point x="-200" y="649" type="curve" smooth="yes"/>
-      <point x="-245" y="649"/>
-      <point x="-282" y="687"/>
-      <point x="-282" y="733" type="curve"/>
+      <point x="-113" y="580"/>
+      <point x="-42" y="651"/>
+      <point x="-42" y="738" type="curve"/>
+      <point x="-121" y="738" type="line"/>
+      <point x="-121" y="693"/>
+      <point x="-157" y="656"/>
+      <point x="-200" y="656" type="curve" smooth="yes"/>
+      <point x="-243" y="656"/>
+      <point x="-279" y="693"/>
+      <point x="-279" y="738" type="curve"/>
     </contour>
   </outline>
 </glyph>

@@ -2,11 +2,11 @@
 <glyph name="uni1EC2" format="2">
   <advance width="574"/>
   <unicode hex="1EC2"/>
-  <anchor x="301" y="0" name="bottom"/>
-  <anchor x="442" y="0" name="ogonek"/>
-  <anchor x="313" y="996" name="top"/>
+  <anchor x="298" y="0" name="bottom"/>
+  <anchor x="437" y="0" name="ogonek"/>
+  <anchor x="311" y="996" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="circumflex_hook" xOffset="513" yOffset="180"/>
+    <component base="circumflex_hook" xOffset="511" yOffset="180"/>
   </outline>
 </glyph>

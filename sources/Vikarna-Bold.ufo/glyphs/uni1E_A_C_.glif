@@ -2,9 +2,9 @@
 <glyph name="uni1EAC" format="2">
   <advance width="694"/>
   <unicode hex="1EAC"/>
-  <anchor x="563" y="0" name="ogonek"/>
-  <anchor x="347" y="-198" name="bottom"/>
-  <anchor x="347" y="966" name="top"/>
+  <anchor x="549" y="0" name="ogonek"/>
+  <anchor x="347" y="-206" name="bottom"/>
+  <anchor x="347" y="982" name="top"/>
   <outline>
     <component base="A"/>
     <component base="dotbelowcomb" xOffset="547"/>

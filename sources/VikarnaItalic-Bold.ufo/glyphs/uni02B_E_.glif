@@ -4,20 +4,20 @@
   <unicode hex="02BE"/>
   <outline>
     <contour>
-      <point x="80" y="512" type="line"/>
-      <point x="145" y="512"/>
-      <point x="203" y="569"/>
-      <point x="203" y="634" type="curve" smooth="yes"/>
-      <point x="203" y="683"/>
+      <point x="75" y="499" type="line"/>
+      <point x="143" y="499"/>
+      <point x="206" y="560"/>
+      <point x="206" y="628" type="curve" smooth="yes"/>
+      <point x="206" y="680"/>
       <point x="167" y="720"/>
-      <point x="115" y="720" type="curve"/>
-      <point x="106" y="667" type="line"/>
-      <point x="127" y="667"/>
-      <point x="142" y="649"/>
-      <point x="142" y="626" type="curve" smooth="yes"/>
-      <point x="142" y="594"/>
-      <point x="116" y="565"/>
-      <point x="89" y="565" type="curve"/>
+      <point x="112" y="720" type="curve"/>
+      <point x="102" y="661" type="line"/>
+      <point x="122" y="661"/>
+      <point x="136" y="643"/>
+      <point x="136" y="620" type="curve" smooth="yes"/>
+      <point x="136" y="587"/>
+      <point x="111" y="558"/>
+      <point x="85" y="558" type="curve"/>
     </contour>
   </outline>
 </glyph>

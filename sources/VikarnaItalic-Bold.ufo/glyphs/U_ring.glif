@@ -2,10 +2,10 @@
 <glyph name="Uring" format="2">
   <advance width="714"/>
   <unicode hex="016E"/>
-  <anchor x="693" y="632" name="horn"/>
+  <anchor x="696" y="627" name="horn"/>
   <anchor x="312" y="0" name="bottom"/>
-  <anchor x="351" y="4" name="ogonek"/>
-  <anchor x="476" y="984" name="top"/>
+  <anchor x="357" y="6" name="ogonek"/>
+  <anchor x="478" y="994" name="top"/>
   <outline>
     <component base="U"/>
     <component base="uni030A" xOffset="587" yOffset="180"/>

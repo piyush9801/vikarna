@@ -2,11 +2,11 @@
 <glyph name="Ecaron" format="2">
   <advance width="574"/>
   <unicode hex="011A"/>
-  <anchor x="256" y="0" name="bottom"/>
-  <anchor x="397" y="0" name="ogonek"/>
-  <anchor x="429" y="966" name="top"/>
+  <anchor x="253" y="0" name="bottom"/>
+  <anchor x="392" y="0" name="ogonek"/>
+  <anchor x="429" y="982" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="uni030C" xOffset="543" yOffset="180"/>
+    <component base="uni030C" xOffset="541" yOffset="180"/>
   </outline>
 </glyph>

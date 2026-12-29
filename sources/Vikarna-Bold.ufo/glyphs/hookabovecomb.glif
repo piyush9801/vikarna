@@ -2,37 +2,37 @@
 <glyph name="hookabovecomb" format="2">
   <unicode hex="0309"/>
   <anchor x="-200" y="540" name="_top"/>
-  <anchor x="-200" y="765" name="top"/>
+  <anchor x="-200" y="774" name="top"/>
   <outline>
     <contour>
-      <point x="-225" y="604" type="line"/>
-      <point x="-200" y="604" type="line" smooth="yes"/>
-      <point x="-155" y="604"/>
-      <point x="-120" y="640"/>
-      <point x="-120" y="685" type="curve" smooth="yes"/>
-      <point x="-120" y="729"/>
-      <point x="-155" y="765"/>
-      <point x="-200" y="765" type="curve" smooth="yes"/>
-      <point x="-222" y="765"/>
-      <point x="-242" y="756"/>
-      <point x="-256" y="741" type="curve"/>
-      <point x="-223" y="708" type="line"/>
-      <point x="-218" y="716"/>
-      <point x="-210" y="722"/>
-      <point x="-200" y="722" type="curve" smooth="yes"/>
-      <point x="-184" y="722"/>
-      <point x="-171" y="706"/>
-      <point x="-171" y="685" type="curve" smooth="yes"/>
-      <point x="-171" y="666"/>
-      <point x="-182" y="647"/>
-      <point x="-200" y="647" type="curve" smooth="yes"/>
-      <point x="-225" y="647" type="line"/>
+      <point x="-228" y="601" type="line"/>
+      <point x="-210" y="601" type="line" smooth="yes"/>
+      <point x="-146" y="601"/>
+      <point x="-113" y="644"/>
+      <point x="-113" y="687" type="curve" smooth="yes"/>
+      <point x="-113" y="736"/>
+      <point x="-152" y="774"/>
+      <point x="-200" y="774" type="curve" smooth="yes"/>
+      <point x="-224" y="774"/>
+      <point x="-245" y="764"/>
+      <point x="-261" y="748" type="curve"/>
+      <point x="-225" y="713" type="line"/>
+      <point x="-220" y="723"/>
+      <point x="-211" y="729"/>
+      <point x="-200" y="729" type="curve" smooth="yes"/>
+      <point x="-182" y="729"/>
+      <point x="-169" y="711"/>
+      <point x="-169" y="687" type="curve" smooth="yes"/>
+      <point x="-169" y="666"/>
+      <point x="-180" y="645"/>
+      <point x="-203" y="645" type="curve" smooth="yes"/>
+      <point x="-228" y="645" type="line"/>
     </contour>
     <contour>
-      <point x="-225" y="580" type="line"/>
-      <point x="-175" y="580" type="line"/>
-      <point x="-175" y="647" type="line"/>
-      <point x="-225" y="647" type="line"/>
+      <point x="-228" y="580" type="line"/>
+      <point x="-172" y="580" type="line"/>
+      <point x="-172" y="645" type="line"/>
+      <point x="-228" y="645" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni030C.narrow" format="2">
   <anchor x="-155" y="540" name="_top"/>
-  <anchor x="-114" y="786" name="top"/>
+  <anchor x="-112" y="796" name="top"/>
   <outline>
     <contour>
-      <point x="31" y="786" type="line"/>
-      <point x="-27" y="786" type="line"/>
-      <point x="-123" y="680" type="line"/>
-      <point x="-184" y="786" type="line"/>
-      <point x="-275" y="786" type="line"/>
-      <point x="-157" y="580" type="line"/>
+      <point x="38" y="796" type="line"/>
+      <point x="-24" y="796" type="line"/>
+      <point x="-120" y="691" type="line"/>
+      <point x="-180" y="796" type="line"/>
+      <point x="-282" y="796" type="line"/>
+      <point x="-158" y="580" type="line"/>
     </contour>
   </outline>
 </glyph>

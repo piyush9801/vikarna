@@ -33,23 +33,23 @@
     </contour>
     <contour>
       <point x="248" y="187" type="line"/>
-      <point x="350" y="187" type="line" smooth="yes"/>
-      <point x="467" y="187"/>
-      <point x="554" y="289"/>
+      <point x="327" y="187" type="line" smooth="yes"/>
+      <point x="472" y="187"/>
+      <point x="554" y="291"/>
       <point x="554" y="389" type="curve" smooth="yes"/>
-      <point x="554" y="470"/>
-      <point x="493" y="533"/>
-      <point x="407" y="533" type="curve" smooth="yes"/>
+      <point x="554" y="463"/>
+      <point x="502" y="533"/>
+      <point x="391" y="533" type="curve" smooth="yes"/>
       <point x="306" y="533" type="line"/>
     </contour>
     <contour>
       <point x="374" y="472" type="line"/>
       <point x="381" y="472" type="line" smooth="yes"/>
-      <point x="435" y="472"/>
-      <point x="474" y="431"/>
-      <point x="474" y="378" type="curve" smooth="yes"/>
-      <point x="474" y="310"/>
-      <point x="412" y="248"/>
+      <point x="434" y="472"/>
+      <point x="472" y="431"/>
+      <point x="472" y="379" type="curve" smooth="yes"/>
+      <point x="472" y="310"/>
+      <point x="411" y="248"/>
       <point x="344" y="248" type="curve" smooth="yes"/>
       <point x="337" y="248" type="line"/>
     </contour>

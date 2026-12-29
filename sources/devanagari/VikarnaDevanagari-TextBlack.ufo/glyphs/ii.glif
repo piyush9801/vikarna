@@ -31,12 +31,12 @@
       <point x="735" y="353"/>
       <point x="593" y="347"/>
       <point x="535" y="347" type="curve" smooth="yes"/>
-      <point x="423" y="347"/>
-      <point x="353" y="379"/>
-      <point x="267" y="447" type="curve"/>
-      <point x="127" y="270" type="line"/>
-      <point x="248" y="185"/>
-      <point x="398" y="145"/>
+      <point x="433" y="347"/>
+      <point x="357" y="376"/>
+      <point x="278" y="439" type="curve"/>
+      <point x="117" y="278" type="line"/>
+      <point x="239" y="188"/>
+      <point x="394" y="145"/>
       <point x="545" y="145" type="curve" smooth="yes"/>
       <point x="719" y="145"/>
       <point x="1014" y="210"/>
@@ -60,10 +60,10 @@
       <point x="600" y="830"/>
     </contour>
     <contour>
-      <point x="128" y="270" type="line"/>
+      <point x="118" y="279" type="line"/>
       <point x="687" y="-178" type="line"/>
       <point x="849" y="-16" type="line"/>
-      <point x="268" y="448" type="line"/>
+      <point x="279" y="440" type="line"/>
     </contour>
     <contour>
       <point x="-10" y="1129" type="line"/>
@@ -73,9 +73,9 @@
     </contour>
     <contour>
       <point x="788" y="1344" type="line"/>
-      <point x="703" y="1344" type="line" smooth="yes"/>
-      <point x="642" y="1344"/>
-      <point x="585" y="1378"/>
+      <point x="716" y="1344" type="line" smooth="yes"/>
+      <point x="621" y="1344"/>
+      <point x="585" y="1395"/>
       <point x="585" y="1445" type="curve" smooth="yes"/>
       <point x="585" y="1522"/>
       <point x="658" y="1575"/>
@@ -90,9 +90,9 @@
       <point x="546" y="1761"/>
       <point x="348" y="1649"/>
       <point x="348" y="1460" type="curve" smooth="yes"/>
-      <point x="348" y="1270"/>
-      <point x="546" y="1159"/>
-      <point x="717" y="1159" type="curve" smooth="yes"/>
+      <point x="348" y="1312"/>
+      <point x="479" y="1160"/>
+      <point x="758" y="1159" type="curve" smooth="yes"/>
       <point x="788" y="1159" type="line"/>
     </contour>
   </outline>

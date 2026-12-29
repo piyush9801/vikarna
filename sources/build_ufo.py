@@ -1,6 +1,6 @@
 """Writes eight masters, a reading cut and a headline cut at Thin, Regular, Bold and Black, and the designspace.
 
-The weight axis is measured in stem width: 20, 70, 104 and 170 units. Thin, Regular and Bold carry the same
+The weight axis counts from 20 to 170; Thin, Regular, Bold and Black stand at 20, 70, 104 and 170. Thin, Regular and Bold carry the same
 advance widths and the same kerning, so a line keeps its length from Thin to Bold. The Black is wider and has
 spacing and kerning of its own; ExtraBold lies halfway between Bold and Black."""
 import os, sys, copy, shutil, math, collections, unicodedata as ud
@@ -16,11 +16,12 @@ import letters
 from letters import FIT, FITB, ITAL, SLOPE, SWAP, WIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, VERSION = 'Vikarna', (1, 200)
+FAMILY, VERSION = 'Vikarna', (1, 202)
 REPO = 'https://github.com/piyush9801/vikarna'
 MAKER = 'Piyush Kumar'; DESIGNER = 'Piyush Kumar, Aayush Kumar'
 CUTS = [('', 1, 14), ('Title', 0, 48)]                    # the reading cut is the default
 MASTERS = [('Thin', 0, 100, 20), ('Regular', 1, 400, 70), ('Heavy', 2, 900, 130)]          # drawn by the rules; the heavy end is not a weight of its own, the Bold is taken from the way there
+BOLD_AT = (.92, .79)      # how far the Bold stands on the way from the Regular to the heavy end, reading cut and headline cut: every step from Regular to Black then adds the same share of weight
 BOLD, BLACK = 104, 170; OUT = [('Thin', 100, 20), ('Regular', 400, 70), ('Bold', 700, BOLD), ('Black', 900, BLACK)]
 WEIGHTS = [('Thin', 100, 20), ('ExtraLight', 200, 33), ('Light', 300, 50), ('Regular', 400, 70), ('Medium', 500, 80), ('SemiBold', 600, 91), ('Bold', 700, BOLD), ('ExtraBold', 800, 137), ('Black', 900, BLACK)]
 GAP = 40
@@ -253,7 +254,7 @@ def master(style, W, wght, T, wide=False):
         wide = {'dotlessi': 100, 'I': 160, 'i': 80}.get(base, 0)*(b in (0x302, 0x303, 0x304, 0x306, 0x308, 0x30C, 0x330)); extra = HORN[base[0]] if b == 0x31B else 90 if b == 0x323 and base == 'y.ss03' else 0        # room for an accent wider than its stem
         gl = new(n, f[base].width+wide+extra, u); laid(gl, base, wide/2); mk = pair or 'uni031B.u' if b == 0x31B and base in 'uU' else pair or mark[b]+('.narrow' if base in ('dotlessi', 'uni0237') and b in NARROW else '')
         flat = b == 0x328 and base in ('a', 'a.ss02', 'A', 'i', 'dotlessi', 'I', 'E'); mk = 'uni0328.flat' if flat else mk
-        (bx, by), (mx, my) = pos(base, an), pos(mk, '_'+an); by -= mix_(0, 0, 30)*(base == 'h' and b == 0x302); bx -= 45*(base == 'D' and b == 0x327); bx += mix_(70, 58, 45)*(base == 't' and b == 0x327);          # the cedilla of t hangs from the level part of its foot
+        (bx, by), (mx, my) = pos(base, an), pos(mk, '_'+an); by -= mix_(0, 0, 30)*(base == 'h' and b == 0x302); bx -= 45*(base == 'D' and b == 0x327); by += (5*(base == 'D')+4*(base == 't'))*(b == 0x327); bx += mix_(70, 58, 45)*(base == 't' and b == 0x327);          # the cedilla of t hangs from the level part of its foot
                   # D rises to the right: its cedilla hangs from the level part
         # the hook leaves at the left corner of the stem. In the two-storey a, where the bowl runs on to the left, it meets the right corner. In Thin the stem is hardly wider than the hook, so it sits in the middle
         if flat and base == ('a.ss02' if ITAL else 'a'): bx = mx+(foot_of(base)[1]-foot_of(mk)[-1])/F          # F: the Black is widened later
@@ -314,6 +315,12 @@ def master(style, W, wght, T, wide=False):
 languagesystem latn dflt;
 languagesystem latn ROM;
 languagesystem latn MOL;
+languagesystem latn CAT;
+languagesystem latn TRK;
+languagesystem latn AZE;
+languagesystem latn CRT;
+languagesystem latn KAZ;
+languagesystem latn TAT;
 
 @TOPMARK = [{J(tops)}];
 @LOWMARK = [{J(lows)}];
@@ -335,6 +342,7 @@ feature ccmp {{
     sub uni1ECB' @LOWMARK @TOPMARK by dotlessi {mark[0x323]};
     sub iogonek' @LOWMARK @TOPMARK by dotlessi uni0328;
   }} softdot;
+  lookup besideletter {{ sub [d d.round l L t] uni030C' by uni030C.alt; sub [d d.round l L t] @LOWMARK uni030C' by uni030C.alt; }} besideletter;
 }} ccmp;
 
 feature locl {{
@@ -343,6 +351,18 @@ feature locl {{
     lookup commabelow {{ sub [Scedilla scedilla {name_of(0x162)} {name_of(0x163)}] by [{name_of(0x218)} {name_of(0x219)} {name_of(0x21A)} {name_of(0x21B)}]; }} commabelow;
   language MOL;
     lookup commabelow;
+  language CAT;
+    lookup middledot {{ sub l periodcentered' l by periodcentered.loclCAT; sub L periodcentered' L by periodcentered.loclCAT.case; }} middledot;
+  language TRK;
+    lookup dotted {{ sub i by i.loclTRK; }} dotted;
+  language AZE;
+    lookup dotted;
+  language CRT;
+    lookup dotted;
+  language KAZ;
+    lookup dotted;
+  language TAT;
+    lookup dotted;
 }} locl;
 
 feature sups {{ sub [{J(FIGS+SG_)} n] by [{J(SUP+[name_of(0x207A+q) for q in range(6)])}]; }} sups;
@@ -600,6 +620,12 @@ def halfway(a, b, t, style, wght):
     return f
 
 
+def tail(f, by=8):
+    """the headline Bold: the top edge of the tail of Q a little lower, along its own sides, so its corner ends inside the ring and leaves no notch"""
+    c = next(c for c in f['Q'].contours if len(c) == 4); P = list(c); top = max(p.y for p in P); at = [i for i, p in enumerate(P) if p.y == top]; assert len(at) == 2
+    for i in at: p = P[i]; q = next(P[k] for k in ((i+1)%4, i-1) if P[k].y != top); p.x, p.y = round(p.x+(q.x-p.x)*by/(p.y-q.y)), p.y-by
+
+
 def clear(fonts, per=3, FLOOR=((26, 24, 14), (22, 18, 10)), RARELY=((14, 12, 8), (12, 10, 7))):
     """No two characters may touch. Every pair that can meet in real text is measured in Thin, Regular and Black, accents and punctuation included;
     the few that come too close get their own value, the same in every weight"""
@@ -655,13 +681,58 @@ def clear(fonts, per=3, FLOOR=((26, 24, 14), (22, 18, 10)), RARELY=((14, 12, 8),
     return made
 
 
+def catalan(f):
+    """The dot between two l. It stands in the middle of the white between the two stems, in the ready-made letters (one code for l and dot) and in the pair of l
+    and dot that people type: periodcentered.loclCAT and its capital form bring the next l to the same place, so both ways of writing look the same"""
+    def stem(gl, y, last):
+        xs = []
+        for c in gl.contours:
+            if c in dots: continue
+            for p, q in zip(c, [*c[1:], c[0]]):
+                if min(p.y, q.y) <= y <= max(p.y, q.y) and p.y != q.y: xs.append(p.x+(q.x-p.x)*(y-p.y)/(q.y-p.y))
+        return max(xs) if last else min(xs)
+    d0 = f['periodcentered']; x0, y0 = (min(q[i] for q in ((p.x, p.y) for p in d0.contours[0])) for i in (0, 1)); cats = f.lib['public.openTypeCategories']
+    for one, l, n in (('ldot', 'l', 'periodcentered.loclCAT'), ('Ldot', 'L', 'periodcentered.loclCAT.case')):
+        gl = f[one]; dots = [gl.contours[-1]]; dot_ = gl.contours[-1]; a, b = min(p.x for p in dot_), max(p.x for p in dot_); y = (min(p.y for p in dot_)+max(p.y for p in dot_))/2; low = min(p.y for p in dot_)
+        assert len(dot_) == len(d0.contours[0]) and abs((b-a)-(max(p.x for p in d0.contours[0])-x0)) <= 2, one          # the same dot as the plain sign
+        go = round((stem(gl, y, True)+gl.width+stem(f[l], y, False)-a-b)/2)
+        for p in dot_: p.x += go
+        off = min(p.x for p in gl.contours[0])-min(p.x for p in f[l].contours[0]); wide = gl.width-off-f[l].width; w_ = max(wide, 20)          # a width of its own, kerning takes back what is too much
+        g = f.newGlyph(n); g.width = w_; g.getPointPen().addComponent('periodcentered', (1, 0, 0, 1, round(a+go-off-f[l].width-x0), round(low-y0))); f.kerning[n, l] = wide-w_; cats[n] = 'base'
+        f.lib['public.glyphOrder'].append(n)
+
+
+def upright_caron(f):
+    """The caron of d l L t is a small stroke beside the letter. uni030C.alt is that stroke as a mark of its own, for a caron that is typed after the letter and not joined to it by the app"""
+    n = 'uni030C.alt'; g = f.newGlyph(n); g.width = 0; mx, my = -200, round(f.info.xHeight)
+    ap = lambda gl: next(q for q in gl.components if q.baseGlyph == 'apostrophemod').transformation; ay = ap(f['lcaron'])[5]
+    g.getPointPen().addComponent('apostrophemod', (1, 0, 0, 1, mx, ay)); g.appendAnchor(dict(name='_topright', x=mx, y=my))
+    for done, base in (('dcaron', 'd'), ('dcaron.round', 'd.round'), ('lcaron', 'l'), ('Lcaron', 'L'), ('tcaron', 't')):
+        t, b = ap(f[done]), f[done].components[0].transformation; assert f[done].components[0].baseGlyph == base
+        f[base].appendAnchor(dict(name='topright', x=round(t[4]-b[4]), y=round(my+t[5]-ay)))
+    f.lib['public.openTypeCategories'][n] = 'mark'; f.lib['public.glyphOrder'].append(n)
+
+
+def turkish_i(f):
+    """i.loclTRK: the i of Turkish and its relatives, which keeps its dot. It is our i, with the same room and the same kerning"""
+    n = 'i.loclTRK'; i = f['i']; g = f.newGlyph(n); g.width = i.width; g.getPointPen().addComponent('i', (1, 0, 0, 1, 0, 0))
+    for q in i.anchors: g.appendAnchor(dict(name=q.name, x=q.x, y=q.y))
+    for ms in f.groups.values():
+        if 'i' in ms: ms.append(n)
+    for (a, b), v in list(f.kerning.items()):
+        if 'i' in (a, b): f.kerning[n if a == 'i' else a, n if b == 'i' else b] = v
+        if (a, b) == ('i', 'i'): f.kerning['i', n] = f.kerning[n, 'i'] = v
+    f.lib['public.openTypeCategories'][n] = 'base'; f.lib['public.glyphOrder'].append(n)
+
+
 if __name__ == '__main__':
     refit = '--fit' in sys.argv; built = [master(s, W, w, T) for _, T, _ in CUTS for s, W, w, _ in MASTERS]; light = [b[0] for b in built]; kerning(light, [b[1] for b in built], refit and '--black' not in sys.argv)
     made = [master('Black', 2, 900, T, wide=True) for _, T, _ in CUTS]; wide = [b[0] for b in made]; kerning_black(wide, [b[1] for b in made], light[0], built[1][1], refit)
     if refit: sys.exit()
-    touch(light, 0); touch(wide, 1); clear(light); clear(wide, 1, ((14,), (10,)), ((8,), (7,))); fonts = []; t = (BOLD-MASTERS[1][3])/(MASTERS[2][3]-MASTERS[1][3])
-    for c in (0, 1): thin, reg, end = light[c*3:c*3+3]; fonts += [thin, reg, halfway(reg, end, t, 'Bold', 700), wide[c]]
+    touch(light, 0); touch(wide, 1); clear(light); clear(wide, 1, ((14,), (10,)), ((8,), (7,))); fonts = []
+    for c in (0, 1): thin, reg, end = light[c*3:c*3+3]; fonts += [thin, reg, halfway(reg, end, BOLD_AT[c], 'Bold', 700), wide[c]]; c and tail(fonts[-2])
     for i, f in enumerate(fonts): lend(f, CUTS[i//4][1], int(i%4 == 3))
+    for f in fonts: catalan(f); upright_caron(f); turkish_i(f)
     every = {q for f in fonts for q in f.kerning}; back = [{m: g for g, ms in light[0].groups.items() if g.startswith(f'public.kern{z}') for m in ms} for z in (1, 2)]
     for f in fonts:                                            # every weight lists the same pairs, a pair it does not need with the value it has anyway
         kr = dict(f.kerning); val = lambda a, b: next((kr[q] for q in ((a, b), (a, back[1].get(b)), (back[0].get(a), b), (back[0].get(a), back[1].get(b))) if q in kr), 0); f.kerning.update({q: val(*q) for q in every if q not in kr})
@@ -680,7 +751,6 @@ if __name__ == '__main__':
     ds = DesignSpaceDocument()
     op = AxisDescriptor(tag='opsz', name='Optical Size', minimum=14, default=14, maximum=48); op.map = [(14, 14), (20, 16), (32, 32), (48, 48)]; ds.addAxis(op)
     ax = AxisDescriptor(tag='wght', name='Weight', minimum=100, default=400, maximum=900); ax.map = [(w, d) for _, w, d in WEIGHTS]; ds.addAxis(ax)
-    ds.addRule(RuleDescriptor(name='round stems', conditionSets=[[dict(name='Optical Size', minimum=24, maximum=48)]], subs=[(n, n+'.round') for n in ROUNDS]))
     for i, f in enumerate(fonts):
         (cut, _, z), (s, w, d) = CUTS[i//4], OUT[i%4]; main = i == 1; nm = f'Vikarna{cut}{IT}-{s}'
         f.info.openTypeOS2WinAscent, f.info.openTypeOS2WinDescent = max(1110, int(max(ys))), max(610, int(-min(ys))); p = os.path.join(HERE, nm+'.ufo')
