@@ -178,7 +178,7 @@ The design process began with visual research, defining the proportions, typogra
 
 The letterforms were developed through geometric construction, with careful refinement of Bézier curves, anchor points, spacing and kerning to ensure visual consistency and typographic balance across all weights and styles. The Latin letterforms do not borrow outlines from existing typefaces.
 
-**Devanagari.** We used [Poppins](https://github.com/itfoundry/Poppins) as a visual reference alongside Mukta and Anek Devanagari when studying proportions and spacing. We drew the letterforms for Vikarna, including the stroke endings, joins, numerals and the forms of ल and ळ.
+**Devanagari.** We drew the letterforms for Vikarna, including the stroke endings, joins, numerals and the forms of ल and ळ.
 
 Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist with documentation, build scripts and technical checks.
 
@@ -231,5 +231,3 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 ## Licence
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1. The licence is in [OFL.txt](OFL.txt), and is also available with a FAQ at https://openfontlicense.org
-
-Reference credit for Poppins Devanagari (Indian Type Foundry, designed by Ninad Kale) — Copyright 2020 The Poppins Project Authors, SIL Open Font License 1.1.

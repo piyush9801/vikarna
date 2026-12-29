@@ -56,9 +56,7 @@ These numbers were found by drawing the letters, measuring them and looking at t
 
 ## Where it comes from
 
-[Poppins](https://github.com/itfoundry/Poppins) was a visual reference for Devanagari proportions. The designers also looked at Mukta and Anek Devanagari when considering spacing. The drawing process uses the paths in `akshar.py` and the pen defined in `kalam.py`. `draw.py` does not load a Poppins font file. `signs.py` measures the built Vikarna font.
-
-Poppins reference credit — Copyright 2020 The Poppins Project Authors, SIL Open Font License 1.1.
+The drawing process uses the paths in `akshar.py` and the pen defined in `kalam.py`. `signs.py` measures the built Vikarna font.
 
 Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist with documentation, build scripts and technical checks.
 
