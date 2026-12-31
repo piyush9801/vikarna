@@ -23,6 +23,7 @@ Drawn again with the versions in `requirements.txt`, all thirty-six masters come
 | File | What it holds |
 |---|---|
 | `akshar.py` | Every letter and sign as the path of a hand, in hundredths of the height |
+| `joined.py` | Letters without an upright joined to the letter after them, such as ट्य, द्घ and ङ्क, and the short ra of Marathi and Nepali |
 | `kalam.py` | The pen: how thick a stroke is in each direction, and how strokes end and meet |
 | `hand.py` | Strokes that turn and change their weight along the way, as in ज, झ and इ |
 | `ease.py` | Lets a curve grow slowly out of a straight stroke, so that no corner shows where they meet |

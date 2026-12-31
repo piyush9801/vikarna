@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rra.h" format="2">
+  <advance width="460"/>
+  <outline>
+    <contour>
+      <point x="72" y="813" type="line"/>
+      <point x="112" y="701"/>
+      <point x="213" y="580"/>
+      <point x="447" y="580" type="curve" smooth="yes"/>
+      <point x="592" y="580" type="line"/>
+      <point x="592" y="721" type="line"/>
+      <point x="422" y="721" type="line" smooth="yes"/>
+      <point x="314" y="721"/>
+      <point x="271" y="769"/>
+      <point x="240" y="867" type="curve"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1121" type="line"/>
+      <point x="470" y="1121" type="line"/>
+      <point x="470" y="1260" type="line"/>
+      <point x="-10" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

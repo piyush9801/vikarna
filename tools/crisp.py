@@ -6,10 +6,19 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib.tables import _g_l_y_f as G
 Z = 64; SMALL = 1.7          # finer grid; the shortest edge that counts as drawn, in units
 
+def joined(val, k):          # the parts as one path. k > 0: each part moved by one or two hundredths of a unit
+    p = pathops.Path(); pen = p.getPen(); i = -1
+    for o, a in val:
+        i += o == 'moveTo'; u, v = ((i*k) % 5-2)*.01*(k > 0), ((i*k*2+1) % 5-2)*.01*(k > 0)
+        getattr(pen, o)(*(((x+u)*Z, (y+v)*Z) for x, y in a)) if o not in ('closePath', 'endPath') else pen.closePath()
+    p.simplify(fix_winding=True, keep_starting_points=True); return p
+
 def union(val):
-    p = pathops.Path(); pen = p.getPen(); s = lambda a: tuple((x*Z, y*Z) for x, y in a)
-    for o, a in val: getattr(pen, o)(*s(a)) if o not in ('closePath', 'endPath') else pen.closePath()
-    p.simplify(fix_winding=True, keep_starting_points=True); out = []; V = pathops.PathVerb
+    for k in range(9):          # where three edges meet in one point the join can fail: then once more with the parts moved by less than can be seen
+        try: p = joined(val, k); break
+        except pathops.PathOpsError:
+            if k == 8: raise
+    out = []; V = pathops.PathVerb
     for v, a in p:
         a = [(x/Z, y/Z) for x, y in a]
         if v == V.MOVE: at = first = a[0]; segs = []
@@ -70,6 +79,15 @@ def tidy(c):
         i += 1
     return c
 
+def nospur(q):          # where the outline runs out by a few units and straight back again: the tip goes
+    i = 0
+    while len(q) > 3 and i < len(q):
+        (a, fa), (b, fb), (c, fc) = q[i-1], q[i], q[(i+1) % len(q)]; u, v = (b[0]-a[0], b[1]-a[1]), (c[0]-b[0], c[1]-b[1])
+        short = (fa and fb and math.hypot(*u) < 8) or (fb and fc and math.hypot(*v) < 8)
+        if short and abs(math.degrees(math.atan2(u[0]*v[1]-u[1]*v[0], u[0]*v[0]+u[1]*v[1]))) > 168: q.pop(i); i = max(i-2, 0); continue
+        i += 1
+    return [z for i, z in enumerate(q) if z != q[i-1]]
+
 def outline(val):
     """a compiled glyph from the exact outline, or None when it has no ink"""
     P, F, E = [], [], []; r = lambda p: (math.floor(p[0]+.5), math.floor(p[1]+.5))
@@ -84,6 +102,7 @@ def outline(val):
             if x: pts.append((x, 1))
             if H[i]: pts.append((H[i], 0))
         q = [z for i, z in enumerate(pts) if not (z == pts[i-1])]          # no point twice
+        q = nospur(q)
         if len(q) < 3: continue
         if not any(f for _, f in q):          # a round of handles only gets one real point, where that is a whole unit
             k = next((i for i in range(len(q)) if all((q[i-1][0][j]+q[i][0][j]) % 2 == 0 for j in (0, 1))), 0); m = tuple(math.floor((q[k-1][0][j]+q[k][0][j])/2+.5) for j in (0, 1)); q = [(m, 1)]+q[k:]+q[:k]

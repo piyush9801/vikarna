@@ -2,26 +2,26 @@
 <glyph name="uMatra.r" format="2">
   <outline>
     <contour>
-      <point x="-88" y="10" type="line"/>
-      <point x="-9" y="-5"/>
-      <point x="62" y="-103"/>
-      <point x="62" y="-188" type="curve" smooth="yes"/>
-      <point x="62" y="-289"/>
-      <point x="-43" y="-417"/>
-      <point x="-171" y="-417" type="curve" smooth="yes"/>
-      <point x="-303" y="-417"/>
-      <point x="-429" y="-366"/>
-      <point x="-509" y="-275" type="curve"/>
-      <point x="-630" y="-379" type="line"/>
-      <point x="-525" y="-492"/>
-      <point x="-349" y="-557"/>
+      <point x="-90" y="3" type="line"/>
+      <point x="-16" y="-13"/>
+      <point x="50" y="-105"/>
+      <point x="50" y="-185" type="curve" smooth="yes"/>
+      <point x="50" y="-279"/>
+      <point x="-49" y="-400"/>
+      <point x="-170" y="-400" type="curve" smooth="yes"/>
+      <point x="-313" y="-400"/>
+      <point x="-463" y="-345"/>
+      <point x="-554" y="-248" type="curve"/>
+      <point x="-688" y="-363" type="line"/>
+      <point x="-569" y="-486"/>
+      <point x="-367" y="-557"/>
       <point x="-182" y="-557" type="curve" smooth="yes"/>
-      <point x="31" y="-557"/>
-      <point x="228" y="-374"/>
-      <point x="228" y="-174" type="curve" smooth="yes"/>
-      <point x="228" y="-9"/>
-      <point x="88" y="126"/>
-      <point x="-64" y="153" type="curve"/>
+      <point x="34" y="-557"/>
+      <point x="233" y="-372"/>
+      <point x="233" y="-169" type="curve" smooth="yes"/>
+      <point x="233" y="-2"/>
+      <point x="91" y="132"/>
+      <point x="-63" y="160" type="curve"/>
     </contour>
   </outline>
 </glyph>

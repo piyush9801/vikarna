@@ -94,7 +94,7 @@ CUT = {1: 'Text', 0: 'Headline'}; IT = 'Italic' if SLOPE else ''; FAMILY = 'Vika
 def master(a):
     """one drawing as an editable font source"""
     out, (T, w), order, codes, glyphs, rules = a; u = ufoLib2.Font(); i = u.info
-    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 202
+    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 203
     i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1080*K; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -480*K; i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0; i.openTypeOS2WeightClass = w
     if IT: i.italicAngle = -9.46
     i.copyright = 'Copyright 2026 The Vikarna Project Authors (https://github.com/piyush9801/vikarna)'; i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'; i.openTypeNameLicenseURL = 'https://openfontlicense.org'

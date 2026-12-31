@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="la.n.h.a1" format="2">
-  <advance width="1016"/>
+  <advance width="1024"/>
   <outline>
     <contour>
       <point x="808" y="430" type="line"/>
@@ -47,8 +47,8 @@
     </contour>
     <contour>
       <point x="-10" y="1271" type="line"/>
-      <point x="1026" y="1271" type="line"/>
-      <point x="1026" y="1344" type="line"/>
+      <point x="1034" y="1271" type="line"/>
+      <point x="1034" y="1344" type="line"/>
       <point x="-10" y="1344" type="line"/>
     </contour>
   </outline>

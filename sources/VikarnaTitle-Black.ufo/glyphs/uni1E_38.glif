@@ -3,10 +3,10 @@
   <advance width="534"/>
   <unicode hex="1E38"/>
   <anchor x="286" y="-217" name="bottom"/>
-  <anchor x="169" y="873" name="top"/>
+  <anchor x="167" y="873" name="top"/>
   <outline>
     <component base="L"/>
     <component base="dotbelowcomb" xOffset="508"/>
-    <component base="uni0304" xOffset="391" yOffset="180"/>
+    <component base="uni0304" xOffset="389" yOffset="180"/>
   </outline>
 </glyph>

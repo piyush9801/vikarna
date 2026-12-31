@@ -2,22 +2,22 @@
 <glyph name="reph.n" format="2">
   <outline>
     <contour>
-      <point x="95" y="1222" type="line"/>
-      <point x="95" y="1320" type="line" smooth="yes"/>
-      <point x="96" y="1562"/>
-      <point x="215" y="1640"/>
-      <point x="316" y="1640" type="curve" smooth="yes"/>
-      <point x="368" y="1640"/>
-      <point x="406" y="1624"/>
-      <point x="446" y="1592" type="curve"/>
-      <point x="559" y="1704" type="line"/>
-      <point x="487" y="1759"/>
-      <point x="395" y="1788"/>
-      <point x="305" y="1788" type="curve" smooth="yes"/>
-      <point x="106" y="1788"/>
-      <point x="-94" y="1651"/>
-      <point x="-95" y="1330" type="curve" smooth="yes"/>
-      <point x="-95" y="1222" type="line"/>
+      <point x="107" y="1222" type="line"/>
+      <point x="107" y="1333" type="line" smooth="yes"/>
+      <point x="108" y="1586"/>
+      <point x="237" y="1671"/>
+      <point x="347" y="1671" type="curve" smooth="yes"/>
+      <point x="402" y="1671"/>
+      <point x="445" y="1654"/>
+      <point x="487" y="1620" type="curve"/>
+      <point x="615" y="1748" type="line"/>
+      <point x="534" y="1808"/>
+      <point x="434" y="1840"/>
+      <point x="334" y="1840" type="curve" smooth="yes"/>
+      <point x="114" y="1840"/>
+      <point x="-106" y="1686"/>
+      <point x="-107" y="1339" type="curve" smooth="yes"/>
+      <point x="-107" y="1222" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -8,11 +8,13 @@ STEMS = {0: {100: 20, 200: 34, 300: 50, 400: 66, 500: 78, 600: 92, 700: 108, 800
 WIDE = {500: 1.008, 600: 1.017, 700: 1.03, 800: 1.047, 900: 1.07}                 # the heavier weights stand on wider squares: the strokes grow and the openings stay open
 LEAN = {0: {100: -.30, 200: -.32, 300: -.34, 400: -.35, 500: -.34, 600: -.32, 700: -.30, 800: -.28, 900: -.26}, 1: {100: -.24, 200: -.26, 300: -.28, 400: -.28, 500: -.28, 600: -.27, 700: -.26, 800: -.24, 900: -.22}}   # how much thick and thin. Below 0: the pen of Hindi is cut the other way than the pen of English, so a round is thickest at the top left and the bottom right
 THIN = {500: .025, 600: .055, 700: .085, 800: .12, 900: .155}                  # letters with many strokes are a little lighter inside as the weight grows; their main upright is not
-MANY = 'da a sa e ya bha la kha gha dha da_ya cha ddha jha dda nga u uu ja_nya ta_ra sha_ra ra_u ra_uu sha tha lla nya ja ca pha seven om avagraha ta_ra.j ca_ca da_ma na_na aCandra'.split()
-MOST = 'ha ba ssa ka_ssa ri rri li lli i jha om one three four six nine da_va da_dha tta_tta tta_ttha dda_dda dda_ddha da_da ha_ma ha_ya ha_na ha_va ha_ra ra_uu'.split()
+MANY = 'da a sa e ya bha la kha gha dha da_ya cha ddha jha dda nga u uu ja_nya ta_ra sha_ra ra_u ra_uu sha tha lla nya ja ca pha seven om avagraha ta_ra.j ca_ca da_ma na_na aCandra tta_ya ttha_ya dda_ya ddha_ya cha_ya'.split()
+MOST = 'ha ba ssa ka_ssa ri rri li lli i jha om one three four six nine da_va da_dha tta_tta tta_ttha dda_dda dda_ddha da_da ha_ma ha_ya ha_na ha_va ha_ra ra_uu da_ba da_gha da_bha da_ga tta_va dda_va cha_va ttha_ttha ha_la nga_ga nga_ka'.split()
 # how much lighter the pen of a letter is than the main uprights, in steps of THIN; below 0: heavier. Measured, so that no letter of a thick weight is a dark patch or a pale one
 EVEN = json.load(open(DATA+'even.json'))
-def lighter(b): return EVEN['k'].get(b, 1.75 if b in MOST else 1 if b in MANY else 0)
+def lighter(b):
+    if b not in EVEN['k'] and b[:3] == 'da_' and b.endswith(('_u', '_uu', '_ri')): b = b.rsplit('_', 1)[0]          # with a sign below, a letter keeps its own pen
+    return EVEN['k'].get(b, 1.75 if b in MOST else 1 if b in MANY else 0)
 _s = json.load(open(DATA+'splits.json'))          # in how many curves each piece of a stroke is drawn, the same in every weight
 kalam.TURN.update({(k, int(i)): False for k, v in _s.pop('_flat', {}).items() for i in v}); kalam.SPLIT.update({k: {int(i): n for i, n in v.items()} for k, v in _s.items()})
 

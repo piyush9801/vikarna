@@ -52,12 +52,13 @@ def core(W, T=0, F=None):
         if t and T: a, b, c = t
         if HV and 14 <= a <= 32 and 35 <= b and c >= 1.05*b: c *= HV[0]          # a stroke, not a width: heavier in the Black
         return a+(b-a)*W if W <= 1 else b+(c-b)*(W-1)
+    up = lambda k: 1+(k-1)*(W-1) if HV else 1                              # the wide Black is stretched sideways, so its uprights gain and its level strokes do not: they are drawn heavier by k
     X, H, A, DE, o = 12*SQR, 16*SQR, 17*SQR, -4*SQR, 12
     snap = lambda v, n=5: max(n, round(v/n)*n)
     V, h, hs = mix(20, 72, 134, 28, 87, 138), mix(19, 65, 105, 26, 78, 109), mix(19, 57, 75, 25, 66, 78)               # stems, level strokes, level strokes stacked three high
-    VC, hC, hc = mix(20, 80, 146, 29, 94, 150), mix(19, 72, 114, 27, 84, 118), mix(19, 63, 93, 26, 74, 96)             # capitals
+    VC, hC, hc = mix(20, 80, 146, 29, 94, 150)*up(.98), mix(19, 72, 114, 27, 84, 118)*up(1.12), mix(19, 63, 93, 26, 74, 96)*up(1.12)             # capitals
     # a round is a little thicker at its side than a stem, or it looks thinner. One bar alone is thicker than one of three
-    ro_ = mix(1, 1.03, 1.03); Vo, VCo = V*ro_, VC*ro_; hH, hE = mix(19, 63, 108, 26, 74, 112), mix(19, 63, 100, 26, 74, 104)
+    ro_ = mix(1, 1.03, 1.03); Vo, VCo = V*ro_, VC*ro_; hH, hE = mix(19, 63, 108, 26, 74, 112)*up(1.1), mix(19, 63, 100, 26, 74, 104)*up(1.16)
     st, rd, dg, op = mix(72, 60, 38, 84, 74, 48), mix(42, 36, 22, 54, 45, 28), mix(18, 11, 4, 28, 20, 8), mix(38, 30, 18, 50, 40, 26)
     fx = 1-.07*T                                                          # the reading cut narrows its circles
     sx = mix(0, 10, 30)                                                   # how far a stem stands outside its circle
@@ -197,7 +198,7 @@ def core(W, T=0, F=None):
         """a stem with its right edge at x that turns left on a circle around (x-r, cy). nk: how far it steps back inside the ink at the height yk, where a bowl touches it"""
         q = rx or r; O, I = el(x-q, cy, q, r), inn(x-q, cy, q-v, r-ht, ln*op_); t, u = ends(O, I, 2, x-q, cy)
         return Path().b(split(O[2], t, 1)).b(O[3]).l(x, top, x-v, top, *((x-v, yk+44, x-v+nk, yk+44, x-v+nk, yk-44, x-v, yk-44) if nk else ())).b(rev(I[3])).b(rev(split(I[2], u, 1)))
-    vh = mix(20, 72, 126, 28, 85, 132); hh_ = mix(19, 62, 98, 25, 73, 102); hk = (mix(120, 130, 150), mix(180, 196, 236), mix(100, 66, 40)); hj = (hk[0], mix(180, 196, 244), hk[2])
+    vh = mix(20, 72, 130, 28, 86, 137); hh_ = mix(19, 62, 98, 25, 73, 102); hk = (mix(120, 130, 150), mix(180, 196, 236), mix(100, 66, 40)); hj = (hk[0], mix(180, 196, 244), hk[2])
     g('l', st, op-10, foot(0, A, vh, hh_, *hk))
     tb_ = mix(140, 136, 118); tl = mix(56, 54, 44, 80, 76, 56)                 # the head of t is cut at 45
     tt = foot(0, X, vh, hh_, *hk); th_t = mix(120, 120, 150, 120, 126, 156); th_t = max(th_t, vh*F+24) if HV else th_t; tt.p[0] = ('M', (vh, X+th_t)); tt.p[1] = ('L', (0, X+th_t-vh*F))          # above the bar the stem always shows before it is cut
@@ -240,7 +241,7 @@ def core(W, T=0, F=None):
         if not stop[1]: p.b(rev(split(Il[2], u2, 1))).b(split(Ol[2], t2, 1))
         p.b(Ol[3]).c(w, yl+a, l+v, yi-b, l+v, yi).b(rev(Iu[1]))
         return p if stop[0] else p.b(rev(split(Iu[0], u, 1)))
-    g('s', op+3, op+1, ess(mix(350, 366, 404, 364, 394, 430), X, mix(20, 71, 129, 27, 82, 131), hs*mix(1, 1.05, 1.03), mix(142, 147, 154), mix(21, 78, 112, 27, 85, 112), mix(284, 294, 330), mix(11, 13, 14), s=ln*.45))
+    g('s', op+3, op+1, ess(mix(350, 366, 404, 364, 394, 430), X, mix(20, 71, 129, 27, 82, 131), hs*mix(1, 1.05, 1.03)*up(1.1), mix(142, 147, 154), mix(21, 68, 118, 27, 83, 119)*up(1.08), mix(284, 294, 330), mix(11, 13, 14), s=ln*.45))
 
     # ------------------------------------------------------------ straight letters
     def vee(w, top, f, e, j, dp=0):
@@ -249,7 +250,7 @@ def core(W, T=0, F=None):
         ft = j; l0 = (w-ft)/2; r0 = l0+ft; k = cross((f, top), (l0+f, 0), (w-e, top), (r0-e, 0))
         lx, rx = (lambda y: l0*(1-y/top)), (lambda y: r0+(w-r0)*y/top); q = (k[0]-lx(k[1]))/(rx(k[1])-lx(k[1])); y_ = k[1]-dp; k = (lx(y_)+q*(rx(y_)-lx(y_)), y_); return dict(l0=l0, r0=r0, k=k, p=Path(l0, 0).l(r0, 0, w, top, w-e, top, *k, f, top, 0, top))
     dv, tv = mix(0, 14, 56, 0, 14, 50), mix(1, 1, .97)
-    vw, vf = mix(446, 470, 486, 460, 498, 516), mix(20, 78, 124, 28, 84, 128); g('v', dg, dg, vee(vw, X, d8*tv, u8*tv, vf, dv)['p'])
+    vw, vf = mix(446, 470, 486, 460, 498, 516), mix(20, 78, 124, 28, 84, 128); g('v', dg, dg, vee(vw, X, d8*tv*mix(1, 1, .98), u8*tv*mix(1, 1.02, 1.08), vf, dv)['p'])
     def double(w, top, f, e, j, ap, dp=0):
         hw = (w+ap)/2; a = vee(hw, top, f, e, j, dp); dx = w-hw; m_ = cross((a['r0'], 0), (hw, top), (a['l0']+dx, 0), (dx, top)); m_ = (m_[0]+((dx+hw)/2-m_[0])*dp*.7/(top-m_[1]), m_[1]+dp*.7); k1 = a['k']
         return Path(a['l0'], 0).l(a['r0'], 0, *m_, a['l0']+dx, 0, a['r0']+dx, 0, w, top, w-e, top, k1[0]+dx, k1[1], dx+f, top, hw-e, top, *k1, f, top, 0, top)
@@ -301,7 +302,7 @@ def core(W, T=0, F=None):
     # the leg falls at 52 degrees in every weight and is as thick as the strokes at 45 degrees in K, Q and M
     g('R', sC, dg-6, box(0, 0, VC, H), *bowl, leg(xl-k_r*hc*.5, cR, ry, Rr-cR, cR, 0))
     r1 = mix(182, 190, 200); r2 = (H+hc)/2-r1; g('B', sC, rC-8, *dee(mix(420, 434, 474, 426, 454, 490), H-2*r1, H, vb, hc), *dee(mix(444, 460, 500, 450, 482, 516), 0, 2*r2, vb, hc))
-    g('S', op+8, op+6, ess(mix(440, 456, 500, 446, 484, 520), H, mix(20, 82, 143, 28, 91, 143), mix(19, 63, 85, 26, 74, 88)*mix(1, 1.04, 1.03), mix(180, 190, 197), mix(22, 85, 124, 28, 94, 124), mix(358, 368, 405), mix(15, 17, 19), out=mix(1.23, 1.24, 1.14)))
+    g('S', op+8, op+6, ess(mix(440, 456, 500, 446, 484, 520), H, mix(20, 82, 143, 28, 91, 143), mix(19, 63, 85, 26, 74, 88)*mix(1, 1.04, 1.03)*up(1.1), mix(180, 190, 197), mix(22, 70, 124, 28, 86, 126)*up(1.13), mix(358, 368, 405), mix(15, 17, 19), out=mix(1.23, 1.24, 1.14)))
     Dw = mix(530, 546, 572, 530, 566, 592); g('D', sC, rC, *dee(Dw, 0, H, VCo, hC))
     way = M_-hc/2+10; wE, wH = M_-hE/2+10, M_-hH/2+10; Lw = mix(384, 392, 420, 392, 416, 440)
     g('F', sC, op-14, box(0, 0, VC, H), box(VC*.5, H-hC, Lw, H), box(VC*.5, wE, Lw-40, wE+hE)); g('L', sC, op-16, box(0, 0, VC, H), box(VC*.5, 0, Lw, hC))
@@ -318,7 +319,7 @@ def core(W, T=0, F=None):
     Yw = mix(560, 586, 630, 570, 610, 644); yl_ = Yw/2-VC/2; yv = H-yl_*F; g('Y', dg, dg, Path(yl_, 0).l(yl_+VC, 0, yl_+VC, yv, Yw, H, Yw-U1, H, (Yw-U1+c1)/2, H-(Yw-U1-c1)/2*F, c1, H, 0, H, yl_, yv))
 
     # ------------------------------------------------------------ figures
-    vN, hN, hn = mix(20, 76, 142, 27, 86, 146), mix(19, 68, 109, 26, 77, 112), mix(19, 61, 84, 26, 72, 87)
+    vN, hN, hn = mix(20, 76, 142, 27, 86, 146), mix(19, 68, 109, 26, 77, 112), mix(19, 61, 90, 26, 72, 93)*up(1.06)
     r0 = mix(212, 220, 240, 216, 234, 248); O, P, I, Q = el(r0, H+o-r0, r0), el(r0, r0-o, r0), inn(r0, H+o-r0, r0-vN, r0-hN), inn(r0, r0-o, r0-vN, r0-hN)
     g('zero', rd, rd, loop([O[0], O[1], P[2], P[3]]).l(2*r0, H+o-r0), loop([I[0], I[1], Q[2], Q[3]], True).l(*I[0][0]))
     f1 = mix(146, 156, 150, 160, 190, 184); q = snap(u1/2*mix(1, 1.15, 1.1)); g('one', op+6, st-10, Path(f1, 0).l(f1+vN, 0, f1+vN, H, f1, H, 0, H-f1*F, q/F, H-f1*F-q, f1, H-2*q))
@@ -355,8 +356,8 @@ def core(W, T=0, F=None):
     g('six', rd, rd-6, *six); g('nine', rd-6, rd, *spin(six, 2*r6, H))
     w7 = mix(410, 424, 466, 412, 444, 478); f7 = U8; g('seven', op+(4-6*T), op-(4+4*T), Path(w7-230-f7, 0).l(w7-230, 0, w7, H-hN, w7, H, 0, H, 0, H-hN, w7-f7, H-hN))
     xw = mix(1, 1.02, 1.12, 1, 1.08, 1.15)
-    def oval(cx, cy, rx, ry, v, ht): return [loop(el(cx, cy, rx, ry)), loop(inn(cx, cy, rx-v, ry-ht), True)]
-    g('eight', rd, rd, *oval(r2*xw, -o+r2, r2*xw, r2, vN, hn), *oval(r2*xw, H+o-r1, r1*xw, r1, vN*.96, hn))
+    def oval(cx, cy, rx, ry, v, ht, dw=0): return [loop(el(cx, cy, rx, ry)), loop(inn(cx, cy+dw, rx-v, ry-ht), True)]          # dw: the inside moves away from the waist, which carries both rings
+    wst = mix(0, 0, 5)*up(1.5); g('eight', rd, rd, *oval(r2*xw, -o+r2, r2*xw, r2, vN, hn, -wst), *oval(r2*xw, H+o-r1, r1*xw, r1, vN*.96, hn, wst))
 
     # ------------------------------------------------------------ punctuation, from one 45 degree stroke and the dot
     tk, th_, tx_ = mix(24, 78, 134, 32, 90, 138), mix(150, 178, 206, 156, 186, 208), mix(54, 58, 62, 50, 54, 58)

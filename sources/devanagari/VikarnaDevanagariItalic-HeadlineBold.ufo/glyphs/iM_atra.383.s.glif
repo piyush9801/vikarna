@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iMatra.383.s" format="2">
+  <advance width="512"/>
+  <outline>
+    <contour>
+      <point x="57" y="0" type="line"/>
+      <point x="274" y="0" type="line"/>
+      <point x="482" y="1247" type="line"/>
+      <point x="265" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="460" y="1223" type="line"/>
+      <point x="470" y="1277" type="line" smooth="yes"/>
+      <point x="509" y="1503"/>
+      <point x="818" y="1671"/>
+      <point x="1936" y="1671" type="curve" smooth="yes"/>
+      <point x="2393" y="1671"/>
+      <point x="3274" y="1636"/>
+      <point x="3650" y="1450" type="curve"/>
+      <point x="3779" y="1561" type="line"/>
+      <point x="3373" y="1779"/>
+      <point x="2449" y="1819"/>
+      <point x="1946" y="1819" type="curve" smooth="yes"/>
+      <point x="695" y="1819"/>
+      <point x="342" y="1586"/>
+      <point x="290" y="1289" type="curve"/>
+      <point x="281" y="1243" type="line"/>
+    </contour>
+    <contour>
+      <point x="83" y="1101" type="line"/>
+      <point x="615" y="1101" type="line"/>
+      <point x="642" y="1260" type="line"/>
+      <point x="110" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

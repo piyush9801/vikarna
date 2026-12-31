@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ssa.n.h" format="2">
-  <advance width="792"/>
+  <advance width="802"/>
   <outline>
     <contour>
       <point x="155" y="1040" type="line"/>
@@ -44,8 +44,8 @@
     </contour>
     <contour>
       <point x="-10" y="1205" type="line"/>
-      <point x="802" y="1205" type="line"/>
-      <point x="802" y="1260" type="line"/>
+      <point x="812" y="1205" type="line"/>
+      <point x="812" y="1260" type="line"/>
       <point x="-10" y="1260" type="line"/>
     </contour>
   </outline>

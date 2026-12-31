@@ -4,27 +4,27 @@
   <unicode hex="0074"/>
   <anchor x="161" y="660" name="top"/>
   <anchor x="163" y="0" name="bottom"/>
-  <anchor x="254" y="560" name="topright"/>
+  <anchor x="255" y="560" name="topright"/>
   <outline>
     <contour>
-      <point x="180" y="684" type="line"/>
-      <point x="66" y="569" type="line"/>
-      <point x="66" y="196" type="line" smooth="yes"/>
-      <point x="66" y="55"/>
-      <point x="129" y="0"/>
-      <point x="250" y="0" type="curve" smooth="yes"/>
-      <point x="293" y="0" type="line"/>
-      <point x="293" y="90" type="line"/>
-      <point x="237" y="90" type="line" smooth="yes"/>
-      <point x="202" y="90"/>
-      <point x="180" y="106"/>
-      <point x="180" y="159" type="curve" smooth="yes"/>
+      <point x="182" y="684" type="line"/>
+      <point x="64" y="566" type="line"/>
+      <point x="64" y="196" type="line" smooth="yes"/>
+      <point x="64" y="55"/>
+      <point x="127" y="0"/>
+      <point x="248" y="0" type="curve" smooth="yes"/>
+      <point x="292" y="0" type="line"/>
+      <point x="292" y="90" type="line"/>
+      <point x="239" y="90" type="line" smooth="yes"/>
+      <point x="204" y="90"/>
+      <point x="182" y="106"/>
+      <point x="182" y="159" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="20" y="443" type="line"/>
-      <point x="302" y="443" type="line"/>
-      <point x="302" y="540" type="line"/>
-      <point x="20" y="540" type="line"/>
+      <point x="18" y="443" type="line"/>
+      <point x="304" y="443" type="line"/>
+      <point x="304" y="540" type="line"/>
+      <point x="18" y="540" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -12,9 +12,10 @@ OVER = {'ii': (0x908, 'i', 'reph'), 'ai': (0x910, 'e', 'eMatra'), 'eCandra': (0x
 DOTS = 'dda ddha ka kha ga ja pha ya na'.split()                             # letters with a dot whose dot makes room for a sign under the letter
 NUKTA = dict(ka=0x958, kha=0x959, ga=0x95A, ja=0x95B, dda=0x95C, ddha=0x95D, pha=0x95E, ya=0x95F, na=0x929, ra=0x931, lla=0x934)
 CJCT = {'na_na': 'na na', 'ca_ca': 'ca ca', 'ka_ssa': 'ka ssa', 'ja_nya': 'ja nya', 'da_ya': 'da ya', 'da_va': 'da va', 'da_dha': 'da dha', 'tta_tta': 'tta tta', 'ta_ra': 'ta ra', 'sha_ra': 'sha ra', 'da_ra': 'da ra',
-    'tta_ttha': 'tta ttha', 'dda_dda': 'dda dda', 'dda_ddha': 'dda ddha', 'da_da': 'da da', 'da_ma': 'da ma', 'ha_ma': 'ha ma', 'ha_na': 'ha na', 'ha_ya': 'ha ya', 'ha_va': 'ha va'}
+    'tta_ttha': 'tta ttha', 'dda_dda': 'dda dda', 'dda_ddha': 'dda ddha', 'da_da': 'da da', 'da_ma': 'da ma', 'ha_ma': 'ha ma', 'ha_na': 'ha na', 'ha_ya': 'ha ya', 'ha_va': 'ha va',
+    **{n: n.replace('_', ' ') for n in 'tta_ya ttha_ya dda_ya ddha_ya cha_ya da_ba da_gha da_bha da_ga tta_va dda_va cha_va ttha_ttha ha_la nga_ga nga_ka'.split()}}
 ROOM = json.load(open(DATA+'room.json'))['pieces']          # pieces of headline for places where two syllables would run into each other
-UNDER = 'da da_da da_dha da_va da_ra'.split()          # letters whose tail runs on into the sign under them
+UNDER = 'da da_da da_dha da_va da_ra da_ba da_gha da_bha da_ga'.split()          # letters whose tail runs on into the sign under them
 ABOVE = ['eMatra', 'aiMatra', 'reph', 'reph.i', 'reph.ii', 'reph.k', 'reph.m', 'reph.n', 'reph.p', 'candra', 'candrabindu', 'anusvara', 'anusvara.e', 'anusvara.m', 'anusvara.r', 'anusvara.k', 'anusvara.i', 'anusvara.a', 'anusvara.c', 'candrabindu.e', 'candrabindu.r', 'candrabindu.q', 'candrabindu.k', 'candrabindu.c', 'udatta']; BELOW = ['uMatra', 'uuMatra', 'uMatra.r', 'uuMatra.r', 'riMatra', 'riMatra.r', 'uMatra.d', 'uuMatra.d', 'riMatra.d', 'rriMatra', 'liMatra', 'lliMatra', 'halant', 'halant.d', 'nukta', 'anudatta']
 
 
@@ -42,10 +43,11 @@ def floor_at(ps, x0, x1):
             pts = [(z[0]+(c[1][0]-z[0])*t/12, z[1]+(c[1][1]-z[1])*t/12) for t in range(13)] if c[0] == 'L' and z else [at((z, *c[1:]), t/16)[0] for t in range(17)] if c[0] == 'C' else [c[1]]
             lo = min([lo]+[y for x, y in pts if x0 <= x <= x1]); z = c[-1]
     return lo
+EYELASH = {'rra.h': 'ra_n'}          # the short ra of Marathi and Nepali belongs to the letter rra
 JA = 'ja ja_n ja_ra ja_n_ra'.split()              # the level stroke of ja stands higher than the arms: before it ja has a form .o
-DDA = 'dda dda_ra dda_n dda_n_ra dda_dda dda_ddha'.split(); NA = ['na', 'na_ra', 'na.h']; SHA = ['sha', 'sha.h']
+DDA = 'dda dda_ra dda_n dda_n_ra dda_dda dda_ddha dda_ya dda_va'.split(); NA = ['na', 'na_ra', 'na.h']; SHA = ['sha', 'sha.h']
 ALT = {'va': DDA, 'ba': DDA, 'ja': JA, 'ma': NA, 'na': ['ma', 'ma_ra', 'ma.h', 'bha', 'bha_ra', 'bha.h']}                                     # the letters before which a half letter takes its form .o: without arm, or with the arm on the row of that letter
-HA = 'ha ha_ra ha.h ha_ma ha_na ha_ya ha_va'.split()
+HA = 'ha ha_ra ha.h ha_ma ha_na ha_ya ha_va ha_la'.split()
 MID = {**{n: NA+DDA for n in 'ca pa ssa gha dha ya tha'.split()}, 'sa': NA, 'ja': NA, **{n: ['sa', 'sa_ra', 'sa.h']+(['kha', 'kha_n', 'kha_ra', 'kha.h', 'kha_n.h'] if n == 'na' else ['sha', 'sha_ra', 'sha_n', 'sha.h']) for n in ('na', 'ma', 'bha')}, **{n: DDA+HA+['ma', 'ma_ra', 'ma.h'] for n in 'la ka pha ta'.split()}}        # and those before which it takes its form .n
 JB = dict.fromkeys('ka la ta pha na'.split(), JA)
 YA = {n: ['ya', 'ya_n', 'ya_ra', 'ya.h']+['tha', 'tha_ra', 'tha.h']*(n in ('ma', 'bha')) for n in ('na', 'sa', 'ma', 'bha')}                                       # .y: the arm on the shoulder of ya
@@ -246,7 +248,7 @@ def features(G, order, full, halves, F, HW, arch, short, usual, top, low, kern):
     f += feat('nukt', ''.join(sub(f'{n} nukta', n+'_n') for n in NUKTA))
     f += feat('akhn', ''.join(sub(CJCT[c].replace(' ', ' halant '), c) for c in ('ka_ssa', 'ja_nya', 'na_na', 'ca_ca')))+feat('rphf', sub('ra halant', 'reph'))
     f += feat('rkrf', ''.join(sub(f'{n[:-3]} halant ra', n) for n in G if n.endswith('_ra')))
-    f += feat('half', ''.join(sub(f'{n[:-2]} halant', n) for n in halves))
+    f += feat('half', ''.join(sub(f'{EYELASH.get(n, n[:-2])} halant', n) for n in halves)+sub('ra halant', 'rra.h'))          # ra and halant are still there only where a joiner has kept the hook of ra away: then ra is the short wave of Marathi
     f += feat('cjct', ''.join(sub(v.replace(' ', ' halant '), c) for c, v in CJCT.items() if c not in ('ka_ssa', 'ja_nya', 'na_na', 'ca_ca') and not c.endswith('_ra')))
     k = lambda d, v: '['+' '.join(d[v])+']'
     plain = lambda: ''.join(f"  sub iMatra' {a} {k(HW[a], v)} by {arch(v)};\n" for a in HW for v in sorted(HW[a]))+''.join(f"  sub iMatra' {k(F, v)} by {arch(v)};\n" for v in sorted(F) if v != usual)

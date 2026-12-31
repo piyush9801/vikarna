@@ -58,9 +58,9 @@ Small text gets stronger strokes and more air by itself. Headlines get a finer d
 
 ![Three pairs of Hindi letters and the joined letter each pair becomes](documentation/page/10-one.png)
 
-### Fifty common joined letters
+### Sixty common joined letters
 
-![Fifty joined Hindi letters](documentation/page/11-joined.png)
+![Sixty joined Hindi letters](documentation/page/11-joined.png)
 
 ### The short i reaches the letter it belongs to
 
@@ -155,8 +155,9 @@ The Devanagari takes the weight of its stems and its thin strokes from the Latin
 - For Hindi and mixed paragraphs, use automatic line spacing or a line height of 1.56. A fixed value of 1.2 can make vowel marks touch across lines.
 - Devanagari must not be letterspaced: any added space breaks the headline.
 - PowerPoint on the Mac shows the variable files in Thin only. Use the files in `ttf` there.
-- The rare pairs ख्च, भ्च, म्च, च्झ, थ्झ and ध्झ show a small step or a thin line of white where they join, in some weights.
-- The variable files are 2.0 to 3.7 MB, because the short i has many lengths in every weight. As web fonts they are 0.5 to 0.9 MB; subset by script to make them smaller.
+- The rare pairs ख्च, भ्च, म्च, च्झ, थ्झ and ध्झ show a small step or a thin line of white where they join, in some weights. In Black, ट्वु and छ्वु show a very thin line of white.
+- Rare groups of three letters, such as ट्ट्य, ङ्ग्र, द्ध्य and ग्र्य, are written with a visible halant.
+- The variable files are 2.2 to 4.2 MB, because the short i has many lengths in every weight. As web fonts they are 0.5 to 1 MB; subset by script to make them smaller.
 
 </details>
 
@@ -192,6 +193,19 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 ## Changelog
 
+**Version 1.203, 31 December 2026**
+- Eighteen more Hindi letters join: छ्य ट्य ठ्य ड्य ढ्य ळ्य, ट्व ड्व छ्व, द्ग द्घ द्ब द्भ, ङ्क ङ्ग, ठ्ठ ळ्ळ and ह्ल, as in नाट्य, उद्घाटन and अद्भुत. Before, they showed a halant
+- The short र of Marathi and Nepali, as in वाऱ्या and गर्‍यो
+- A new १ with a small ring and its own leg, so that it is not taken for २
+- Larger and stronger signs: the र above a letter, ि ी े ै, the dots, the moon and the halant
+- इ, ई and झ are wider, with rounder bowls. The stem of ळ stands on its right ring
+- Heavy English weights are more even: the level bars of E, the middle of S, the waist of 8, the right stroke of v, and capitals beside small letters
+- Small faults repaired: hair-thin cuts in ख and ८ of Vikarna Title, the hook under द्वु, and the tail of ू under ह in Black
+- Lines keep their length, except where a word has इ, ई, झ, १ or one of the new joined letters
+
+<details>
+<summary><b>Earlier versions</b></summary>
+
 **Version 1.202, 29 December 2026**
 - Curves leave their stems more softly, as in n h m and u, and in the Hindi letters
 - New drawings of a g s and S. The a is less thin where it joins, and the s stands upright
@@ -202,9 +216,6 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 - Small faults repaired in क ख इ झ ३ क्य, in half ज, in Q, and in the hook under Ḑ and ţ
 - The raised dot of Catalan, as in col·legi, and the dotted i of Turkish have their own forms
 - Lines of English run about 0.3 percent longer than in 1.200. Hindi lines keep their length
-
-<details>
-<summary><b>Earlier versions</b></summary>
 
 **Version 1.200, 28 December 2026**
 - Calmer letters. The difference between thick and thin is smaller, in Hindi and in English, most of all in headlines

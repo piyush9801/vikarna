@@ -6,6 +6,8 @@ Poppins reference credit: Copyright 2020 The Poppins Project Authors (https://gi
 under the SIL Open Font License 1.1."""
 import math
 from hand import places, soft
+from joined import meet
+DEEP = ('da_va', 'da_dha', 'da_ba', 'da_gha', 'da_bha', 'da_ga')          # da with a letter at its lower left: the leg is the third stroke
 R2 = 2**.5
 NINE = [.1, .97]          # how far inside the ring the tail of the nine starts, and how much lighter it is than the ring
 TT = [9, 76.8, 15]          # tta: how steeply the stroke falls from the foot of the upright, where its top edge sits in the light weights, how much of the upright shows under the headline
@@ -195,8 +197,8 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     for f, y in (('.h', yq), ('.s.h', yq), ('.n.h', rN)): half('dha'+f, q, lowh(hw, y), headline=False)
     w = 2*r+N(83.4, 86.6); qa = N(19.2, 19.4); qb = N(19.4, 18.4); xr = w-r-qa; yq_ = N(51.6, 47.8); cb_ = N(8.6, 11.4); rk = N(.95, .94); rv = rh*rk; g('cha', w, P(f'M {r+1.5} 99 C {r-.5} 86 {r+1} {yg} {r+21} {yg} L {r+N(31, 26)} {yg}', 0, 90, .1*lean), P(f'M {max(31, r+N(31, 26)-2)} {yg-gb} L 30 {yg-gb} C {N(14, 18)} {yg-gb} {rv} {N(47, 45)} {rv} {N(33, 32.5)} C {rv} {N(17, 18)} 22 {cb_-gb} {w/2-2} {cb_-gb} C {w-rv-15} {cb_-gb} {w-rv} {yq_-N(20, 18)} {w-rv} {yq_} A {xr} {yq_} {qa+r-rv} {qb+gb} 0 360', 90, None, .85*lean, (thn*rk, thn)), s_(xr, yq_+qb-min(2.3, .4*h)), rr=6, top=xr, bot=(w/2, cb_-h/2))
     w = 2*r+N(80, 84); nx = r+N(28, 27.4); q = P(f'A {nx} {Y(47)} {nx-r} {Y(47)-F} 146 -146', 135, 45, .72*lean); g('nya', w, q, L_(2*nx-r, Y(47), w-r), S(w-r), l=6, top=w-r); half('nya.h', q, L_(2*nx-r-min(3, .7*r), Y(47), 2*nx+reach-2)); half('nya.s.h', q, L_(2*nx-r-min(3, .7*r), Y(47), 2*nx+reach-2))
-    # ---- lla: two rounds that meet under one upright
-    a = N(26.2, 26.6); g('lla', 4*a+v, ring(a+r, (U+F)/2, a, (U-F)/2), ring(3*a+r, (U+F)/2, a, (U-F)/2), s_(2*a+r, Y(43)), rr=8.5, top=2*a+r, bot=(2*a+r, bot))
+    # ---- lla: two rounds side by side; the short upright stands on the right one (in the middle it would read as ka), and the signs below hang from there
+    a = N(26.2, 26.6); g('lla', 4*a+v, ring(a+r, (U+F)/2, a, (U-F)/2), ring(3*a+r, (U+F)/2, a, (U-F)/2), s_(3*a+r, U-min(2, .4*h)), rr=8.5, top=3*a+r, bot=(3*a+r, F-h/2))
     # ---- ksha, tra, jnya, shra
     w = 2*r+N(72.7, 77); qk = N(20.2, 18.6); ck = r+N(23.4, 22); fk = N(11, 12.2); qy = (hi-Y(59))/2; yc_ = hi-qy; y2 = yc_-qy; bw = ck-r; hks = hook(ck, ck+N(17, 18.6), fk, N(16, 14), ck+N(28, 30), -5); kb = lambda a, k: P(f'M {a} {y2} L {ck} {y2} A {ck} {(y2+fk)/2} {bw} {(y2-fk)/2} 90 270 '+hks[0], 90, 0, .4*lean); q = (ring(ck, yc_+.025*h, qk, qy, .96), hks[2])
     g('ka_ssa', w, *q, kb(w-r, 1), S(w-r), l=6, head=(ck+qk+r+7, None), top=w-r)
@@ -261,44 +263,44 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     y = Y(56); g('avagraha', 60+.5*D, P(f'M {53+.4*D} {hi} L 29 {hi} A 29 {(hi+y)/2} 21 {(hi-y)/2} 90 270 L {34+.4*D} {y} A {34+.4*D} {(y+h/2)/2} {25.5} {(y-h/2)/2} 90 -138', 90, 45, .55*lean), rr=8.5, head=0); a = 13+.3*D; g('abbr', 2*a+v*.9, ring(a+r*.9, Y(48), a, a, N(.9, .74)), l=8.5, rr=8.5, head=0)
     # ---- the signs that stand on the line
     g('aaMatra', v, S(r), l=12, top=r); g('danda', v, S(r, 0, 100), l=25, head=0, top=r); g('ddanda', 2*v+16, S(r, 0, 100), S(r+v+15, 0, 100), l=25, head=0, top=r)
-    kv = (.95-.2*hv, .95-.14*hv); ii = (18+.3*D); th = 139-h*kv[1]/2; b = 19+.1*D; g('iiMatra', v, S(r), P(f'M {r} 95 L {r} {th-b} A {r-ii} {th-b} {ii} {b} 0 180 L {r-2*ii} {th-b-4}', None, 0, .35*lean, kv), l=12, top=r)
-    ho = 100-min(3, .55*hd); up_ = .115*D-.336*max(0, 10.5-v); FL = -39-.5*D; A = lambda dx: P(f'M {-31+dx} {135.5-up_} C {-15+dx} 128.5 {-3+dx} 114 {dx} {ho}', 45, 0, .35*lean, kv); g('oMatra', v, S(r), A(r), l=12, top=r)
-    k2 = (.84-.14*hv, .88-.13*hv); B2 = lambda dx: (P(f'M {-22+dx} {139-up_} C {-9+dx} {129-.7*up_} {1.2+dx} 113 {2+dx} {ho}', 45, 0, .3*lean, k2), P(f'M {-41+dx} {121.5} C {-27+dx} 118.5 {-11+dx} 108.5 {-1+dx} {ho}', 45, 0, .3*lean, k2)); g('auMatra', v, S(r), *B2(r), l=12, top=r); g('oCandra', v, S(r), moon(r, 108+.17*D, 24+.02*D, .92-.06*max(0, hv)), l=12, top=r); g('visarga', 2*gd, ('gem', gd, 23, gd), ('gem', gd, 68, gd), l=11, rr=10, head=0)
+    kv = (.98-.14*hv, .98-.06*hv); ii = (18+.3*D); th = 139-h*kv[1]/2; b = 19+.1*D; g('iiMatra', v, S(r), P(f'M {r} 95 L {r} {th-b} A {r-ii} {th-b} {ii} {b} 0 180 L {r-2*ii} {th-b-4}', None, 0, .35*lean, kv), l=12, top=r)
+    ho = 100-min(3, .55*hd); up_ = .03*D-.336*max(0, 10.5-v); FL = -39-.5*D; A = lambda dx: P(f'M {-33+dx} {139.5-up_} C {-16.5+dx} 132 {-3.4+dx} 116 {dx} {ho}', 45, 0, .35*lean, kv); g('oMatra', v, S(r), A(r), l=12, top=r)
+    k2 = (.91-.13*hv, .93-.10*hv); B2 = lambda dx: (P(f'M {-22+dx} {144-up_} C {-9+dx} {133-.7*up_} {1.4+dx} 115.5 {2+dx} {ho}', 45, 0, .3*lean, k2), P(f'M {-44+dx} {124} C {-29+dx} 121 {-12+dx} 110 {-1+dx} {ho}', 45, 0, .3*lean, k2)); g('auMatra', v, S(r), *B2(r), l=12, top=r); g('oCandra', v, S(r), moon(r, 108+.17*D, 24+.02*D, .92-.06*max(0, hv)), l=12, top=r); g('visarga', 2*gd, ('gem', gd, 23, gd), ('gem', gd, 68, gd), l=11, rr=10, head=0)
     def iM(L):
         """a stem and one arch that comes down over the upright of the letter it belongs to, whatever the way"""
-        L -= r; a = L*.43; b = L-a-1; u = 139-h*kv[1]/2; c = u-30+h*.2; e = 22; return dict(w=v, q=[S(r), P(f'M {r} 95 L {r} {c} A {r+a} {c} {a} {u-c} 180 90 A {r+a} {c} {b} {u-c} 90 {e}', None, 45, .45*lean, kv)], l=12, r=12, head=(None, None), top=None, bot=None, x0=0)
+        L -= r; a = L*.43; b = L-a-1; u = N(143, 145.5)-h*kv[1]/2; c = u-33+h*.2; e = 22; return dict(w=v, q=[S(r), P(f'M {r} 95 L {r} {c} A {r+a} {c} {a} {u-c} 180 90 A {r+a} {c} {b} {u-c} 90 {e}', None, 45, .45*lean, kv)], l=12, r=12, head=(None, None), top=None, bot=None, x0=0)
     # ---- the signs above and below: they stand on x = 0, the middle of the upright they belong to
-    m = lambda n, *q: G.__setitem__(n, dict(q=list(q), mark=1)); m('eMatra', A(0)); m('aiMatra', *B2(0)); y0 = 100+2*gd; ge = gd*(1-.1*hv); m('anusvara', ('gem', 0, y0+1, gd)); xe = ge+r+4; m('anusvara.e', ('gem', xe, y0+4, ge)); m('anusvara.m', ('gem', xe-3, y0+4, ge)); m('anusvara.a', ('gem', xe-.5*hv, y0+4, ge))
-    hb = 100-h*kv[1]/2; hk = lambda x, a, b, e=42: P(f'M {x+5} {hb} L {x} {hb} A {x} {hb+b} {a} {b} 270 {e}', 90, 45, .5*lean, kv); m('reph', hk(0, 14.5+.25*D, 15.5)); m('reph.i', hk(10, 14.5+.25*D, 15.5)); m('reph.k', hk(2, 10.8+.4*D, 12.2+.2*D))
-    a = 12+.6*D; b = 14+.15*D; ft = 100-.5*hd; m('reph.m', P(f'M {-r*.6} {ft} L {-r*.6} 108 A {a-r*.6} 108 {a} {b} 180 42', 0, 45, .3*lean, (.92-.3*hv, .92-.3*hv))); a = 14+.6*D-.28*r; x = .08*r; m('reph.ii', P(f'M {x} {ft} L {x} 107 A {a+x} 107 {a} {15+.2*D} 180 42', 0, 45, .35*lean, kv))          # both stand in the headline. After the long i the hook grows out of the upright itself, so that no step shows beside it
-    rt = dict(reph=14.5+.25*D, **{'reph.k': 2+10.8+.4*D, 'reph.m': 2*(12+.6*D)-r*.6})
+    m = lambda n, *q: G.__setitem__(n, dict(q=list(q), mark=1)); m('eMatra', A(0)); m('aiMatra', *B2(0)); y0 = 100+2*gd; ge = gd*(1.05-.1*hv); ga = 1.08*gd; m('anusvara', ('gem', 0, 100+N(12.6, 13.4)+ga, ga)); xe = ge+r+4; m('anusvara.e', ('gem', xe, y0+4, ge)); m('anusvara.m', ('gem', xe-3, y0+4, ge)); m('anusvara.a', ('gem', xe-.5*hv, y0+4, ge))
+    RP = 17+.22*D, N(20, 21); kr = (kv[0], min(kv[1], hd/h)); hb = 100-h*kr[1]/2; hk = lambda x, a, b, e=42: P(f'M {x+5} {hb} L {x} {hb} A {x} {hb+b} {a} {b} 270 {e}', 90, 45, .5*lean, kr); m('reph', hk(0, *RP)); m('reph.i', hk(10, *RP)); m('reph.k', hk(2, 12.4+.4*D, 15.4+.1*D))
+    a = 13.4+.6*D; b = 16.6+.1*D; ft = 100-.5*hd; m('reph.m', P(f'M {-r*.6} {ft} L {-r*.6} 112 A {a-r*.6} 112 {a} {b} 180 42', 0, 45, .3*lean, (.95-.2*hv, .95-.17*hv))); a = 15.6+.6*D-.28*r; x = .08*r; m('reph.ii', P(f'M {x} {ft} L {x} 111.5 A {a+x} 111.5 {a} {18+.1*D} 180 42', 0, 45, .35*lean, kv))          # both stand in the headline. After the long i the hook grows out of the upright itself, so that no step shows beside it
+    rt = dict(reph=RP[0], **{'reph.k': 2+12.4+.4*D, 'reph.m': 2*(13.4+.6*D)-r*.6})
     for n, k in ('anusvara.r', 'reph.m'), ('anusvara.k', 'reph.k'), ('anusvara.i', 'reph'): m(n, ('gem', rt[k]*(.94 if k != 'reph.m' else .97)+r*.8+2.2+ge, y0+4, ge))
-    gn = ge*NEST[1]; gp = NEST[0]*N(7.2, 4.6); a = gn+gp+r*kv[0]; tn = 100+2*gn+1.7*gp+h*kv[1]/2; yn = 100+gn+.85*gp
-    cn, bn = (tn+hb)/2, (tn-hb)/2; x = a-r*.95; m('reph.p', P(f'M {x+1} {hb} L {x} {hb} A {x} {cn} {a} {bn} 270 {NEST[2]}', 90, 45, .5*lean, kv)); m('anusvara.k', ('gem', x+NEST[3]*gp, yn, gn))          # it curls up from the headline
+    gn = ge*NEST[1]; gp = NEST[0]*N(7.2, 5.6); a = gn+gp+r*kv[0]; tn = 100+2*gn+1.7*gp+h*kv[1]/2; yn = 100+gn+.85*gp
+    cn, bn = (tn+hb)/2, (tn-hb)/2; x = a-r*.95; m('reph.p', P(f'M {x+1} {hb} L {x} {hb} A {x} {cn} {a} {bn} 270 {NEST[2]}', 90, 45, .5*lean, kr)); m('anusvara.k', ('gem', x+NEST[3]*gp, yn, gn))          # it curls up from the headline
     x = a; m('reph.n', P(f'M {x-a} 97 L {x-a} {cn-2} A {x} {cn-2} {a} {bn+2} 180 {NEST[2]}', 0, 45, .4*lean, kv)); m('anusvara.r', ('gem', x+NEST[3]*gp, yn, gn))          # after a sign that comes from the left it stands on the upright
-    tu = min(3, h*kv[1]/2-.2); a = (tu-FL-h*kv[1]/2)/2; m('uMatra', P(f'A -1 {-a+tu} {a} {a} 143 -90 C {-11} {-2*a+tu} {-23.5} {-2*a+tu+4.6} {-32} {-2*a+tu+12.4}', 135, 45, .45*lean, kv)); a = (3-FL-h*kv[1]/2)/2; m('uMatra.r', P(f'M 0 6 C {.6*a} 4 {a} {-a*.45} {a} {-a+2} A 0 {-a+3} {a} {a} 0 -90 C {-11} {-2*a+3} {-23} {-2*a+7.4} {-31} {-2*a+15}'.replace(f'{a} {-a+2} A', f'{a} {-a+3} A'), 90, 45, .45*lean, kv))
-    tk = lambda x: min(3, h*(.93-.2*hv)/2-.2) if x < 0 else 3; ak = lambda x: (tk(x)-FL-h*(.93-.2*hv)/2)/2; uu = lambda x: P(f'A {x} {-ak(x)+tk(x)} {ak(x)} {ak(x)} -62 -270 C {x+1.35*ak(x)} {tk(x)} {x+34.5} {-12} {x+39} {FL+3}', 'sq', 0, .45*lean, (.93-.26*hv, .93-.2*hv)); m('uuMatra', uu(-1)); m('uuMatra.r', uu(4+.4*v))
-    tr = h*(.93-.2*hv)/2; ar = (tr-FL-tr)/2; ri = lambda x, d='': P(d+f'A {x} {-ak(x)+tk(x)} {ak(x)} {ak(x)} 90 315', 0 if d else 'sq', 135, .45*lean, (.93-.26*hv, .93-.2*hv)); m('riMatra', P(f'M 0 {tr} L -1 {tr} A -1 {tr-ar} {ar} {ar} 90 315', 90, 135, .45*lean, (.93-.26*hv, .93-.2*hv))); m('riMatra.r', ri(2+.3*v)); Hc_ = N(36, 40); kd_ = (.9-.27*hv, .9-.24*hv); kc_ = (kv[0]*.93, kv[1]*.9); ct_ = -h*kd_[1]/2; ac_ = (Hc_-h*kd_[1])/2; xc_ = -4
+    tu = min(3, h*kv[1]/2-.2); a = (tu-FL-h*kv[1]/2)/2; m('uMatra', P(f'A -1 {-a+tu} {a} {a} 143 -90 C {-11} {-2*a+tu} {-25.5} {-2*a+tu+4.4} {-36.5} {-2*a+tu+13.8}', 135, 45, .45*lean, kv)); a = (3-FL-h*kv[1]/2)/2; m('uMatra.r', P(f'M 0 6 C {.6*a} 4 {a} {-a*.45} {a} {-a+2} A 0 {-a+3} {a} {a} 0 -90 C {-11} {-2*a+3} {-25} {-2*a+7} {-35} {-2*a+16}'.replace(f'{a} {-a+2} A', f'{a} {-a+3} A'), 90, 45, .45*lean, kv))
+    KW = (.97-.16*hv, .95-.2*hv); tk = lambda x: min(3, h*KW[1]/2-.2) if x < 0 else 3; ak = lambda x: (tk(x)-FL-h*KW[1]/2)/2; us = 5.2*hv; uu = lambda x, s=0: P(f'A {x} {-ak(x)+tk(x)} {ak(x)} {ak(x)} -62 -270 C {x+(1.35-.05*s)*ak(x)} {tk(x)} {x+34.5-1.15*s} {-12} {x+39-s} {FL+3}', 'sq', 0, .45*lean, KW); m('uuMatra', uu(-1-1.5*hv, us)); m('uuMatra.r', uu(4+.4*v))
+    tr = h*KW[1]/2; ar = (tr-FL-tr)/2; ri = lambda x, d='': P(d+f'A {x} {-ak(x)+tk(x)} {ak(x)} {ak(x)} 90 315', 0 if d else 'sq', 135, .45*lean, KW); m('riMatra', P(f'M 0 {tr} L -1 {tr} A -1 {tr-ar} {ar} {ar} 90 315', 90, 135, .45*lean, KW)); m('riMatra.r', ri(2+.3*v)); Hc_ = N(36, 40); kd_ = (.94-.2*hv, .94-.17*hv); kc_ = (kv[0]*.93, kv[1]*.9); ct_ = -h*kd_[1]/2; ac_ = (Hc_-h*kd_[1])/2; xc_ = -4
     m('uuMatra.d', P(f'A {xc_} {ct_-ac_} {ac_} {ac_} -62 -270 C {xc_+1.4*ac_} {ct_} {xc_+31} {ct_-.33*Hc_} {xc_+35} {-Hc_+3}', 'sq', 0, .45*lean, kd_)); m('riMatra.d', P(f'A {xc_+3} {ct_-ac_} {ac_} {ac_} 90 312', 'sq', 'sq', .45*lean, kd_))
     cu_ = -h*kc_[1]/2; au_ = (Hc_-h*kc_[1])/2; m('uMatra.d', P(f'A 0 {cu_-au_} {au_} {au_} 143 -90 C {-10} {cu_-2*au_} {-20.5} {cu_-2*au_+4.2} {-28.5} {cu_-2*au_+11.4}', 135, 45, .45*lean, kc_)); gs_ = gd*N(.94, .82); m('nukta.d', ('gem', 0, -gs_, gs_)); a = 11.5+.3*D; b = 11+.1*D; k = (.86-.26*hv, .86-.26*hv); m('rriMatra', P(f'A -1 {3-b} {a} {b} 90 270 L 10 {3-2*b}', 'sq', 90, .3*lean, k), P(f'M 10 {3-2*b} L 0 {3-2*b} A 0 {3-3*b-1} {a+1.5} {b+1} 90 315', 90, 135, .3*lean, k))
     for n, two in ('liMatra', 0), ('lliMatra', 1):          # the same letter, small, under the line
         q, tp, w = li(two, k=1, o=1.5+.7*D); z = .62; m(n, *[(p[0], small(p[1], z, -tp*z, -6-U*z), *p[2:5], .74-.14*hv) for p in q])
-    m('udatta', ('box', -r*.75, 108, r*.75, 130)); m('anudatta', ('box', -19, -8-h*.8, 19, -8)); m('candra', moon(0, 107, 22+.1*D, .9-.2*hv)); m('candrabindu', moon(0, 107, 22+.35*D, .9-.2*hv), ('gem', 0, 107+22+.35*D+gd*.55, gd*.88))
+    m('udatta', ('box', -r*.75, 108, r*.75, 130)); m('anudatta', ('box', -19, -8-h*.8, 19, -8)); m('candra', moon(0, 107, 22+.1*D, .9-.2*hv)); mk_ = .98-.16*hv; ym = 100+N(6, 5.4)+h*mk_/2; am = 23+.2*D; m('candrabindu', moon(0, ym, am, mk_), ('gem', 0, ym+am+gd*N(.5, .3), gd*.94))
     a = 13.5+.35*D; p1 = gd*(.76-.06*hv); sb = lambda x, y: (moon(x+a+r*.5, y, a, .78-.2*hv), ('gem', x+a+r*.5, y+a+3+p1*.7, p1)); m('candrabindu.e', *sb(r+3, 109))
     for n, k in ('candrabindu.r', 'reph'), ('candrabindu.q', 'reph.m'), ('candrabindu.k', 'reph.k'): m(n, *sb(rt[k]+r*.6+2, 109))
     m('anusvara.c', ('gem', 0, 107+22+.35*D+gd*.55, gd*.88)); m('candrabindu.c', *sb(-a-r*.5, 107+17+.2*D)); m('nukta', ('gem', 0, -4.5-gd, gd))
-    dn = 28+.6*D-.35*v*(.86-.2*hv); h0 = 1.6+.6*hv+.354*v*(.86-.2*hv); m('halant', P(f'M -2 {-h0} L {-2+dn+5-h0} {-5-dn}', 'sq', 'sq', 0, (.86-.2*hv, .9-.2*hv))); m('halant.d', P(f'M -2 -17 L {-2+dn} {-17-dn}', 'sq', 'sq', 0, (.86-.2*hv, .9-.2*hv)))
+    kh = 1.-.12*hv; dn = 31+.6*D-.35*v*kh; h0 = 1.6+.6*hv+.354*v*kh; m('halant', P(f'M -2 {-h0} L {-2+dn+5-h0} {-5-dn}', 'sq', 'sq', 0, kh)); m('halant.d', P(f'M -2 -17 L {-2+dn} {-17-dn}', 'sq', 'sq', 0, kh))
     UNDER = {'floor': (4.0, 4.0), 'k': (0.97, 0.13, 0.97, 0.22)}
-    KU = (UNDER['k'][0]-UNDER['k'][1]*hv, UNDER['k'][2]-UNDER['k'][3]*hv)
+    KU = KW
     def under(n, new, tx, ty, xe, ye, yb):          # n: the letter; its tail starts at tx ty and would end at xe ye; yb: the lower edge of its bowl
-        z = G[n]; q = z['q'][:-1] if n not in ('da_ra', 'da_dha', 'da_va') else [y for i, y in enumerate(z['q']) if i != 2]; up3 = N(4.4, 3.6)*(n in ('da_va', 'da_dha')); fl = min(FL+N(2, 0), yb-N(42, 47)+up3); lo_ = fl+h*KU[1]/2; tp_ = yb+up3-N(9.6, 9.6)-h*KU[1]/2-(N(6.5, 3) if n == 'da_ra' else 0)
+        z = G[n]; q = z['q'][:-1] if n not in ('da_ra', *DEEP) else [y for i, y in enumerate(z['q']) if i != 2]; up3 = N(4.4, 3.6)*(n in DEEP); fl = min(FL+N(2, 0), yb-N(42, 47)+up3); lo_ = fl+h*KU[1]/2; tp_ = yb+up3-N(9.6, 9.6)-h*KU[1]/2-(N(6.5, 3) if n == 'da_ra' else 0)
         if n == 'da_ra': q = q[:-1]+[P(f'M {48+.2*D} {yr0} C {42.6+.2*D} {db-3.2} {36+.1*D} {db-10.6} {29} {db-16.6}', None, 'sq', None, .92)]          # with a sign below, the leg of ra is a little shorter
         def meet(o, X, Y_):          # the bowl ends exactly on the tail it runs into
             t = o[1].split() if o[0] == 'pen' else []
             return (o[0], ' '.join(t[:-2]+[repr(tx+(ty-float(t[-1]))*(X-tx)/(ty-Y_)), t[-1]]), *o[2:]) if t and t[-3] == 'L' and abs(float(t[-1])-h/2-yb) < .01 else o
         put = lambda e, *w, more=0, to=None: G.__setitem__(new+e, dict(z, q=[*(q if to is None else [meet(o, *to) for o in q]), *w], top=z['top'], bot=None, w=z['w']+more))
-        gu, fu, th = N(8.8, 9.6)-up3+(4 if n == 'da_ra' else 0), fl, math.radians(N(66, 70)); tu_ = yb-gu-h*kv[1]/2; bu = (tu_-fu-h*kv[1]/2)/2; cy_ = tu_-bu; yt = cy_+bu*math.sin(th); xt = tx+(ty-yt)*(xe-N(0, 4.5)-tx)/(ty-ye); cx_ = xt-bu*math.cos(th)
-        uf = N(0, 1.8); put('_u', P(f'M {tx} {ty+.8} L {tx} {ty} C {tx} {ty-.36*(ty-yt)} {xt-.30*(xt-tx)} {yt+.36*(ty-yt)} {xt} {yt}', 'sq', 0, leg, 1), P(f'A {cx_} {cy_} {bu} {bu} 143 -90 C {cx_-.5*bu} {cy_-bu} {cx_-1.13*bu} {cy_-.75*bu} {cx_-1.57*bu} {cy_-.34*bu}', 135, 45, .45*lean, kv), more=N(.7, .6), to=(xt, yt))
+        kq = tuple(p+(q_-p)*hv for p, q_ in zip(kv, KU)); gu, fu, th = N(8.8, 9.6)-up3+(4 if n == 'da_ra' else 0), fl-3.4*hv, math.radians(N(66, 70)); tu_ = yb-gu-h*kq[1]/2; bu = max((tu_-fu-h*kq[1]/2)/2, (v*kq[0]/2+6.4*hv)/(1+.14*hv)); au_ = bu*(1+.14*hv); cy_ = tu_-bu; yt = cy_+bu*math.sin(th); xt = tx+(ty-yt)*(xe-N(0, 4.5)-tx)/(ty-ye); cx_ = xt-au_*math.cos(th)
+        uf = N(0, 1.8); put('_u', P(f'M {tx} {ty+.8} L {tx} {ty} C {tx} {ty-.36*(ty-yt)} {xt-.30*(xt-tx)} {yt+.36*(ty-yt)} {xt} {yt}', 'sq', 0, leg, 1), P(f'A {cx_} {cy_} {au_} {bu} {143-6*hv} -90 C {cx_-.5*au_} {cy_-bu} {cx_-1.13*au_} {cy_-.75*bu} {cx_-1.57*au_} {cy_-.34*bu}', 135, 45, .45*lean, kq), more=N(.7, .6), to=(xt, yt))
         xe_ = xe-N(0, 4.5); sl = (xe_-tx)/(ty-ye); yl = fl+N(7.5, 6); xl = xe_+(ye-yl)*sl*1.06; uf = N(0, 1.8); long_ = P(f'M {tx} {ty+.8} L {tx} {ty} C {tx} {ty-(ty-yl)*.26} {tx+(xl-tx)*.46} {ty-(ty-yl)*.56} {xl} {yl}', 'sq', 'sq', leg, 1)
         b2 = (tp_-lo_)/2; a2 = b2*1.04; xj = tx+(ty-tp_)*sl*N(.92, .8); T_ = ty-tp_
         short_ = lambda y1, e: P(f'M {tx} {ty+.8} L {tx} {ty} C {tx} {ty-.34*T_} {xj-.30*(xj-tx)} {tp_+.32*T_} {xj} {y1}', 'sq', e, leg, 1)
@@ -310,7 +312,7 @@ def write(v, h, hd, vs, D, hv, lean, leg, top, bot, t, fx=1):
     # ---- ra under a letter: a stroke that falls to the left from the foot of the upright, or a roof under a letter that has none
     lo = lambda x, y=17, k=1.: P(f'M {x} {y} C {x-8*k} {y-7.6*k} {x-17.5*k} {y-18*k} {x-(27+.3*D)*k} {y-(28+.3*D)*k}', None, 'sq', None, .92-.06*hv)
     rf = lambda x, y: (P(f'M {x} {y} C {x+6} {y-5} {x+13} {y-12} {x+21+.4*D} {y-20-.4*D}', None, 'sq', 0, .88-.12*hv), P(f'M {x} {y} C {x-6} {y-5} {x-13} {y-12} {x-21-.4*D} {y-20-.4*D}', None, 'sq', 0, .88-.12*hv))
-    brushed(locals()); written(locals())
+    brushed(locals()); meet(locals(), written(locals()))
     return G, iM, lo, rf, bot, top, vs
 NEST = 1., .9, 50, .35          # the dot inside the hook of reph: air round it, its size, where the hook ends, how far it stands to the right
 def small(d, z, dx, dy):
@@ -323,13 +325,14 @@ def small(d, z, dx, dy):
     return ' '.join(map(str, o))
 def brushed(e):
     """i and jha come straight from the hand: one form for both, with the waist and the round belly of the written letter"""
-    N, g, H, foot_, S, L_, r, rs, X, wy_, half, reach = (e[k] for k in 'N g H foot_ S L_ r rs wx_ wy_ half reach'.split()); up = X(80)+rs-r
-    q = (*foot_(43, 76, 14, '12,62 v 21,48.2 > 37.5,50.4 > 54,33.5 v 31,17 < 7,27 @140', 45, l=.3*e['lean']), H('7,27 @-40 50,-10/46.6,-7.2 @-41', 45, 45, .3*e['lean']))
-    g('i', X(54), *q, l=6, rr=6, top=X(43), bot=(X(48), -12)); g('jha', up+rs, *q, L_(X(37.5), wy_(50.4), up), S(up), l=6, top=up); up2 = up+N(3.5, 11); g('jha.wide', up2+rs, *q, L_(X(37.5), wy_(50.4), up2), S(up2), l=6, top=up2)          # jhra: the small leg needs its own room beside the belly
+    N, g, H, foot_, S, L_, r, rs, X, wy_, half, reach = (e[k] for k in 'N g H foot_ S L_ r rs wx_ wy_ half reach'.split()); up = X(87)+rs-r
+    W = 1.16; W_ = lambda x: 6+(x-6)*W; wide = lambda t: re.sub(r'(-?[\d.]+),(-?[\d.]+)', lambda m: f'{W_(float(m[1])):.2f},{m[2]}', t)          # both bowls 16 percent wider than the first drawing: as wide as readers know them
+    q = (*foot_(W_(43), 76, 12.5, wide('12,62 v 21,48.2 > 37.5,50.4 > 54,33.5 v 31,17 < 7,27 @140'), 45, l=.3*e['lean']), H(wide('7,27 @-40 50,-12.6/46.6,-9.8 @-41'), 45, 45, .3*e['lean']))
+    bar = X(W_(37.5)); g('i', X(W_(54)), *q, l=6, rr=6, top=X(W_(43)), bot=(X(W_(48)), -12)); g('jha', up+rs, *q, L_(bar, wy_(50.4), up), S(up), l=6, top=up); up2 = up+N(3.5, 11); g('jha.wide', up2+rs, *q, L_(bar, wy_(50.4), up2), S(up2), l=6, top=up2)          # jhra: the small leg needs its own room beside the belly
     y = wy_(N(56.5, 60.5)); hi = 100-e['h']/2; cx = X(27.5); D = e['D']; P = e['P']; e['n0']('three', 58+.5*D, P(f'A {cx} {(hi+y)/2} {20+.2*D} {(hi-y)/2} 145 -90 L {X(19)} {y}', 135, 90), H('19,56.5/19,60.5 > 29,56.5/29,60.5 > 52,35.5/53,37 v 30,14.5/30,14.5 < 8.5,26/8.5,26.5 @140', 90, 45, .3*e['lean']), H('8.5,26/8.5,26.5 @-40 51,-11 @-41', 45, 45, .3*e['lean']))
-    for f in ('jha.h', 'jha.s.h'): half(f, *q, L_(X(37.5), wy_(50.4), X(54)+r+reach))
+    for f in ('jha.h', 'jha.s.h'): half(f, *q, L_(bar, wy_(50.4), X(W_(54))+r+reach))
 
-import math, numpy as np
+import re, math, numpy as np
 def written(e):
     """letters and figures whose build follows the way they are written in every established Hindi type: where the hand falls, turns and lifts"""
     N, D, Y, g, n0, P, H, S, L_, r, h, v, rs, hi, lean, leg, hang, hook, danda, ring, knob, barl, rad = (e[k] for k in 'N D Y g n0 P H S L_ r h v rs hi lean leg hang hook danda ring knob barl rad'.split())
@@ -356,8 +359,8 @@ def written(e):
     g('dda', w, *q, l=7, rr=6, top=xd, bot=(x2, yb-h/2-.4)); gd = e['gd']; xg = r+N(78, 86.6); g('nga', xg+gd, *q, ('gem', xg, N(54, 52), gd*.95), l=7, rr=5, top=xd, bot=(x2, yb-h/2-.4))
     # dva, ddha: the bowl of da with its hook and leg, under it the loop of va, which runs up into the leg; dha adds its first stroke at the left, clear of the bowl
     yst, AT = e['yst'], TT[0]; yv, bv, vb = N(30.5, 28.5), N(16.4, 15.6), N(-8.6, -12.4); ra, rb, kv_ = N(22.4, 23.6), (yv-vb)/2, N(1, .94); yv_ = yv-h*(1-kv_)/2; rb = (yv_-vb)/2; rx, ry = r+N(24.6, 23.6), (yv_+vb)/2; W_ = N(72, 86)
-    TAIL = {}; RQ = N(294, 300)          # how far round the ring goes before it leaves for the leg
-    def deep(dx, *more):
+    rx_, ry_, ra_ = rx, ry, ra; TAIL = {}; RQ = N(294, 300)          # how far round the ring goes before it leaves for the leg
+    def deep(dx, *more, rx=rx, ry=ry):
         xd, xc, xh = dx+r+N(45.4, 45), dx+r+N(24.6, 23.6), dx+N(52, 61.4); hk = hook(xc, xh, yv, bv, dx+N(69.4, 82), N(-6, -8)); Z = yv+bv; xe, ye = dx+N(69.4, 82), N(-6, -8); LL = Z-ye; at = lambda t: ((1-t)**3*xh+3*(1-t)**2*t*xh+3*(1-t)*t*t*(xh+.42*(xe-xh))+t**3*xe, (1-t)**3*Z+3*(1-t)**2*t*(Z-.40*LL)+3*(1-t)*t*t*(ye+.36*LL)+t**3*ye); tx, ty = at(.22); q = rad(RQ); ax, ay = dx+rx+ra*math.cos(q), ry+rb*math.sin(q); iy = (tx-ax)*rb*math.cos(q)/(-ra*math.sin(q))
         TAIL[dx > 0] = (*hk[1], xe, ye, vb-h/2)
         return danda(xd, yst, AT), P(hang(xd, yst, AT, xc, xc-dx-r, yv)[0]+'270 '+hk[0], 90, 0), hk[2], P(f'A {dx+rx} {ry} {ra} {rb} 90 {RQ} C {ax+.62*(tx-ax)} {ay+.62*iy} {tx+N(1, 0)*.62*(ty-ay-iy)*(at(.23)[0]-at(.21)[0])/(at(.21)[1]-at(.23)[1])} {ty-.62*(ty-ay-iy)} {tx} {ty}', 'sq', None, .3*lean, kv_), *more          # the loop is one stroke: it starts under the bowl, goes round and runs up into the leg, so no white triangle is left between bowl, ring and leg
@@ -380,4 +383,5 @@ def written(e):
     y = Y(56); o = 59+.4*D; q = e['G']['om']['q'][:2]; k = 19+.3*D; gd = e['gd']; a = N(23.4, 26); ot, of = Y(N(61, 60)), Y(N(9, 11)); my_, mr = (ot+of)/2, (ot-of)/2; sy = my_+N(8, 7); c_, a_, b_ = 32+.2*D, 27+.2*D, (y-h/2)/2; sx = c_+a_*math.sqrt(1-((sy-(y-b_))/b_)**2)+.26*v; t0 = 180-math.degrees(math.asin((sy-my_)/mr)); cx = sx-a*math.cos(rad(t0)); mx = o+N(17, 22); my = 88+.2*D
     g('om', cx+a+r, *q, P(f'A {cx} {my_} {a} {mr} {t0} -90 L {cx-N(3, 2)} {of}', None, 'sq', .4*lean, N(1, .92)), e['moon'](mx, my, k, .9), ('gem', mx, my+20+gd*.6+.3*D, gd*.9), l=8.5, rr=8.5, head=0)
     # the long i: its arch is a wide round, not a small hook
-    kv, hv = e['kv'], e['hv']; ii = 24+.25*D; th = 140-h*kv[1]/2; b = 23+.1*D; g('iiMatra', v, S(r), P(f'M {r} 95 L {r} {th-b} A {r-ii} {th-b} {ii} {b} 0 180 L {r-2*ii} {th-b-3}', None, 0, .35*lean, kv), l=12, top=r)
+    kv = e['kv']; bw, cw = N(42, 45), N(19.5, 25); th = N(143, 146.5)-h*kv[1]/2; b1 = N(35, 34); b2 = N(16.4, 16.3); g('iiMatra', v, S(r), P(f'M {r} 95 L {r} {th-b1} A {r-bw} {th-b1} {bw} {b1} 0 90 A {r-bw} {th-b2} {cw} {b2} 90 {N(222, 222)}', None, 45, .35*lean, kv), l=12, top=r)
+    return dict(deep=deep, TAIL=TAIL, ysa=ysa, ra=ra_, rb=rb, rx=rx_, ry=ry_, yv=yv, bv=bv)

@@ -2,21 +2,21 @@
 <glyph name="L" format="2">
   <advance width="534"/>
   <unicode hex="004C"/>
-  <anchor x="244" y="720" name="top"/>
+  <anchor x="242" y="720" name="top"/>
   <anchor x="241" y="0" name="bottom"/>
-  <anchor x="361" y="495" name="topright"/>
+  <anchor x="357" y="495" name="topright"/>
   <outline>
     <contour>
       <point x="8" y="0" type="line"/>
-      <point x="195" y="0" type="line"/>
-      <point x="315" y="720" type="line"/>
+      <point x="191" y="0" type="line"/>
+      <point x="311" y="720" type="line"/>
       <point x="128" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="101" y="0" type="line"/>
+      <point x="100" y="0" type="line"/>
       <point x="474" y="0" type="line"/>
-      <point x="496" y="131" type="line"/>
-      <point x="123" y="131" type="line"/>
+      <point x="499" y="147" type="line"/>
+      <point x="124" y="147" type="line"/>
     </contour>
   </outline>
 </glyph>

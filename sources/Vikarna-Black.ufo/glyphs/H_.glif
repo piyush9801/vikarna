@@ -7,21 +7,21 @@
   <outline>
     <contour>
       <point x="62" y="0" type="line"/>
-      <point x="254" y="0" type="line"/>
-      <point x="254" y="720" type="line"/>
+      <point x="250" y="0" type="line"/>
+      <point x="250" y="720" type="line"/>
       <point x="62" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="539" y="0" type="line"/>
+      <point x="543" y="0" type="line"/>
       <point x="730" y="0" type="line"/>
       <point x="730" y="720" type="line"/>
-      <point x="539" y="720" type="line"/>
+      <point x="543" y="720" type="line"/>
     </contour>
     <contour>
-      <point x="158" y="306" type="line"/>
-      <point x="635" y="306" type="line"/>
-      <point x="635" y="434" type="line"/>
-      <point x="158" y="434" type="line"/>
+      <point x="156" y="299" type="line"/>
+      <point x="637" y="299" type="line"/>
+      <point x="637" y="441" type="line"/>
+      <point x="156" y="441" type="line"/>
     </contour>
   </outline>
 </glyph>

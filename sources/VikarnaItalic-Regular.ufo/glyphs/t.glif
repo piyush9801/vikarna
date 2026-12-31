@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="t" format="2">
-  <advance width="340"/>
+  <advance width="342"/>
   <unicode hex="0074"/>
-  <anchor x="243" y="660" name="top"/>
-  <anchor x="143" y="0" name="bottom"/>
-  <anchor x="379" y="560" name="topright"/>
+  <anchor x="244" y="660" name="top"/>
+  <anchor x="144" y="0" name="bottom"/>
+  <anchor x="380" y="560" name="topright"/>
   <outline>
     <contour>
-      <point x="257" y="666" type="line"/>
-      <point x="157" y="581" type="line"/>
-      <point x="90" y="179" type="line" smooth="yes"/>
-      <point x="68" y="48"/>
-      <point x="119" y="0"/>
-      <point x="224" y="0" type="curve" smooth="yes"/>
+      <point x="258" y="666" type="line"/>
+      <point x="158" y="580" type="line"/>
+      <point x="91" y="179" type="line" smooth="yes"/>
+      <point x="69" y="48"/>
+      <point x="120" y="0"/>
+      <point x="225" y="0" type="curve" smooth="yes"/>
       <point x="257" y="0" type="line"/>
       <point x="269" y="73" type="line"/>
-      <point x="241" y="73" type="line" smooth="yes"/>
-      <point x="190" y="73"/>
-      <point x="161" y="95"/>
-      <point x="174" y="172" type="curve" smooth="yes"/>
+      <point x="242" y="73" type="line" smooth="yes"/>
+      <point x="191" y="73"/>
+      <point x="163" y="95"/>
+      <point x="176" y="172" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="61" y="462" type="line"/>
-      <point x="359" y="462" type="line"/>
-      <point x="371" y="540" type="line"/>
+      <point x="62" y="462" type="line"/>
+      <point x="360" y="462" type="line"/>
+      <point x="373" y="540" type="line"/>
       <point x="75" y="540" type="line"/>
     </contour>
   </outline>

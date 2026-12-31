@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ka_n.n.h" format="2">
-  <advance width="1130"/>
+  <advance width="1134"/>
   <outline>
     <contour>
       <point x="513" y="953" type="curve" smooth="yes"/>
@@ -63,8 +63,8 @@
     </contour>
     <contour>
       <point x="-10" y="1157" type="line"/>
-      <point x="1139" y="1157" type="line"/>
-      <point x="1139" y="1260" type="line"/>
+      <point x="1143" y="1157" type="line"/>
+      <point x="1143" y="1260" type="line"/>
       <point x="-10" y="1260" type="line"/>
     </contour>
   </outline>

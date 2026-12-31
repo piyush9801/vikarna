@@ -2,10 +2,10 @@
 <glyph name="scedilla" format="2">
   <advance width="480"/>
   <unicode hex="015F"/>
-  <anchor x="285" y="540" name="top"/>
-  <anchor x="156" y="-236" name="bottom"/>
+  <anchor x="286" y="540" name="top"/>
+  <anchor x="157" y="-236" name="bottom"/>
   <outline>
     <component base="s"/>
-    <component base="uni0327" xOffset="462"/>
+    <component base="uni0327" xOffset="463"/>
   </outline>
 </glyph>

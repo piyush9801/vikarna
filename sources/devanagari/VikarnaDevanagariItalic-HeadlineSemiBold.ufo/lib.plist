@@ -230,6 +230,36 @@
       <string>da_dha_u</string>
       <string>da_dha_uu</string>
       <string>da_dha_ri</string>
+      <string>tta_ya</string>
+      <string>ttha_ya</string>
+      <string>dda_ya</string>
+      <string>ddha_ya</string>
+      <string>cha_ya</string>
+      <string>lla.h</string>
+      <string>rra.h</string>
+      <string>da_ba</string>
+      <string>da_ba_u</string>
+      <string>da_ba_uu</string>
+      <string>da_ba_ri</string>
+      <string>da_gha</string>
+      <string>da_gha_u</string>
+      <string>da_gha_uu</string>
+      <string>da_gha_ri</string>
+      <string>da_bha</string>
+      <string>da_bha_u</string>
+      <string>da_bha_uu</string>
+      <string>da_bha_ri</string>
+      <string>da_ga</string>
+      <string>da_ga_u</string>
+      <string>da_ga_uu</string>
+      <string>da_ga_ri</string>
+      <string>tta_va</string>
+      <string>ttha_ttha</string>
+      <string>dda_va</string>
+      <string>nga_ga</string>
+      <string>nga_ka</string>
+      <string>cha_va</string>
+      <string>ha_la</string>
       <string>ka_ra</string>
       <string>kha_ra</string>
       <string>ga_ra</string>
@@ -308,6 +338,7 @@
       <string>na_n_ra</string>
       <string>ra_n</string>
       <string>lla_n</string>
+      <string>lla_n.h</string>
       <string>dda_n.l</string>
       <string>ddha_n.l</string>
       <string>ka_n.l</string>
@@ -805,6 +836,34 @@
       <string>iMatra.356</string>
       <string>iMatra.357</string>
       <string>iMatra.358</string>
+      <string>iMatra.359</string>
+      <string>iMatra.360</string>
+      <string>iMatra.361</string>
+      <string>iMatra.362</string>
+      <string>iMatra.363</string>
+      <string>iMatra.364</string>
+      <string>iMatra.365</string>
+      <string>iMatra.366</string>
+      <string>iMatra.367</string>
+      <string>iMatra.368</string>
+      <string>iMatra.369</string>
+      <string>iMatra.370</string>
+      <string>iMatra.371</string>
+      <string>iMatra.372</string>
+      <string>iMatra.373</string>
+      <string>iMatra.374</string>
+      <string>iMatra.375</string>
+      <string>iMatra.376</string>
+      <string>iMatra.377</string>
+      <string>iMatra.378</string>
+      <string>iMatra.379</string>
+      <string>iMatra.380</string>
+      <string>iMatra.381</string>
+      <string>iMatra.382</string>
+      <string>iMatra.383</string>
+      <string>iMatra.384</string>
+      <string>iMatra.385</string>
+      <string>iMatra.386</string>
       <string>iMatra.0.s</string>
       <string>iMatra.1.s</string>
       <string>iMatra.2.s</string>
@@ -1164,6 +1223,34 @@
       <string>iMatra.356.s</string>
       <string>iMatra.357.s</string>
       <string>iMatra.358.s</string>
+      <string>iMatra.359.s</string>
+      <string>iMatra.360.s</string>
+      <string>iMatra.361.s</string>
+      <string>iMatra.362.s</string>
+      <string>iMatra.363.s</string>
+      <string>iMatra.364.s</string>
+      <string>iMatra.365.s</string>
+      <string>iMatra.366.s</string>
+      <string>iMatra.367.s</string>
+      <string>iMatra.368.s</string>
+      <string>iMatra.369.s</string>
+      <string>iMatra.370.s</string>
+      <string>iMatra.371.s</string>
+      <string>iMatra.372.s</string>
+      <string>iMatra.373.s</string>
+      <string>iMatra.374.s</string>
+      <string>iMatra.375.s</string>
+      <string>iMatra.376.s</string>
+      <string>iMatra.377.s</string>
+      <string>iMatra.378.s</string>
+      <string>iMatra.379.s</string>
+      <string>iMatra.380.s</string>
+      <string>iMatra.381.s</string>
+      <string>iMatra.382.s</string>
+      <string>iMatra.383.s</string>
+      <string>iMatra.384.s</string>
+      <string>iMatra.385.s</string>
+      <string>iMatra.386.s</string>
       <string>iMatra.0.t</string>
       <string>iMatra.1.t</string>
       <string>iMatra.2.t</string>
@@ -1523,6 +1610,34 @@
       <string>iMatra.356.t</string>
       <string>iMatra.357.t</string>
       <string>iMatra.358.t</string>
+      <string>iMatra.359.t</string>
+      <string>iMatra.360.t</string>
+      <string>iMatra.361.t</string>
+      <string>iMatra.362.t</string>
+      <string>iMatra.363.t</string>
+      <string>iMatra.364.t</string>
+      <string>iMatra.365.t</string>
+      <string>iMatra.366.t</string>
+      <string>iMatra.367.t</string>
+      <string>iMatra.368.t</string>
+      <string>iMatra.369.t</string>
+      <string>iMatra.370.t</string>
+      <string>iMatra.371.t</string>
+      <string>iMatra.372.t</string>
+      <string>iMatra.373.t</string>
+      <string>iMatra.374.t</string>
+      <string>iMatra.375.t</string>
+      <string>iMatra.376.t</string>
+      <string>iMatra.377.t</string>
+      <string>iMatra.378.t</string>
+      <string>iMatra.379.t</string>
+      <string>iMatra.380.t</string>
+      <string>iMatra.381.t</string>
+      <string>iMatra.382.t</string>
+      <string>iMatra.383.t</string>
+      <string>iMatra.384.t</string>
+      <string>iMatra.385.t</string>
+      <string>iMatra.386.t</string>
       <string>comma</string>
     </array>
   </dict>
