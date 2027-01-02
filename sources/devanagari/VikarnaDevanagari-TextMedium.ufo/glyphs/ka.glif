@@ -57,10 +57,9 @@
       <point x="1745" y="811"/>
       <point x="1547" y="1004"/>
       <point x="1320" y="1004" type="curve" smooth="yes"/>
-      <point x="1106" y="1004"/>
-      <point x="866" y="818"/>
-      <point x="865" y="555" type="curve" smooth="yes"/>
-      <point x="865" y="551" type="line"/>
+      <point x="937" y="1004"/>
+      <point x="890" y="659"/>
+      <point x="856" y="549" type="curve"/>
     </contour>
     <contour>
       <point x="-10" y="1205" type="line"/>

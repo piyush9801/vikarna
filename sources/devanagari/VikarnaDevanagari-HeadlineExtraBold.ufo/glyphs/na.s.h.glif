@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="na.s.h" format="2">
-  <advance width="1148"/>
+  <advance width="1152"/>
   <outline>
     <contour>
       <point x="476" y="830" type="curve" smooth="yes"/>
@@ -45,8 +45,8 @@
     </contour>
     <contour>
       <point x="-10" y="1079" type="line"/>
-      <point x="1003" y="1079" type="line"/>
-      <point x="1003" y="1260" type="line"/>
+      <point x="1002" y="1079" type="line"/>
+      <point x="1002" y="1260" type="line"/>
       <point x="-10" y="1260" type="line"/>
     </contour>
   </outline>

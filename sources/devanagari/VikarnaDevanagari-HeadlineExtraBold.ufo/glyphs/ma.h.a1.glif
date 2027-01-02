@@ -3,10 +3,9 @@
   <advance width="1236"/>
   <outline>
     <contour>
-      <point x="638" y="584" type="line"/>
-      <point x="743" y="584" type="line"/>
+      <point x="713" y="669" type="line"/>
+      <point x="743" y="639" type="line"/>
       <point x="743" y="669" type="line"/>
-      <point x="638" y="669" type="line"/>
     </contour>
     <contour>
       <point x="631" y="669" type="line"/>
@@ -36,8 +35,8 @@
     </contour>
     <contour>
       <point x="643" y="471" type="line"/>
-      <point x="643" y="368"/>
-      <point x="535" y="296"/>
+      <point x="643" y="367"/>
+      <point x="536" y="296"/>
       <point x="439" y="296" type="curve" smooth="yes"/>
       <point x="368" y="296"/>
       <point x="291" y="332"/>

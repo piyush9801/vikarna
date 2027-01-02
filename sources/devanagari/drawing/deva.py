@@ -52,6 +52,7 @@ def letters(T=0, wt=400):
     def ink(q, c, name, dx=0):
         """one stroke in units"""
         if q[0] == 'box': return [poly(*(a for z in ((q[1]*X+dx, q[2]*s), (q[3]*X+dx, q[2]*s), (q[3]*X+dx, q[4]*s), (q[1]*X+dx, q[4]*s)) for a in z))], [((q[1]*X+dx, q[2]*s), (q[1]*X+dx, q[4]*s)), ((q[3]*X+dx, q[2]*s), (q[3]*X+dx, q[4]*s))]
+        if q[0] == 'tri': return [poly(q[1]*X+dx, q[2]*s, q[3]*X+dx, q[4]*s, q[3]*X+dx, q[2]*s)], None
         if q[0] == 'gem': x, y, r = q[1]*X+dx, q[2]*s, q[3]*s; return [poly(x, y-r, x+r, y, x, y+r, x-r, y)], None
         k = q[5]; kv, kh = k if isinstance(k, tuple) else (k, k); ch = getattr(c, 'level', c); ps = penned(q[1], v*fx*c*kv, h*ch*kh, LEAN[T][wt], q, fx, name, h*ch); m = lambda z: (z[0]*s+dx, z[1]*s); out = []
         for p in ps: o = Path(); o.p = [(z[0], *map(m, z[1:])) for z in p.p]; o.x, o.y = o.p[-1][-1]; o.hole = p.hole; out.append(o)
@@ -82,6 +83,9 @@ def letters(T=0, wt=400):
         if n not in ROOF:                                      # its lower edge leaves the upright well above the foot or right at it: no crumb of the foot looks out
             o = flat(ink(q[0], 1, f'{n}_ra:0')[0][0]); xl = (t-base[1][6]/2)*X-1; e = min(y1+(y0-y1)*(xl-x1)/(x0-x1) for (x0, y0), (x1, y1) in zip(o, o[1:]+o[:1]) if (x0 > xl) != (x1 > xl)); hh = h*s
             if -5 < e < .48*hh: q = (lo(t, (25 if n == 'jha' else 17)+((.5*hh-e) if e > .27*hh or n == 'jha' else (-7-e))/s, kj if n == 'jha' else 1.),)
+            if n in ('gha', 'dha'):                            # the white between the bowl and this stroke ends at the upright in a clean point, not in a flat of a few units
+                at = lambda P, x: [y0+(y1-y0)*(x-x0)/(x1-x0) for o in P for (x0, y0), (x1, y1) in zip(o, o[1:]+o[:1]) if (x0 > x) != (x1 > x)]; f = flat(ink(q[0], 1, f'{n}_ra:0')[0][0]); d_y = min(at([flat(p) for p in z['p']], xl+.5))-max(at([f], xl+.5))
+                if 0 < d_y < 13 and (d_y < 2.5 or min(at([f], xl+.5)) > .3*hh): u = q[0][1].split(); i_ = [i for i, t_ in enumerate(u) if not t_.isalpha()][1::2]; u = [repr(float(t_)+(d_y+.6)/s) if i in i_ else t_ for i, t_ in enumerate(u)]; q = ((*q[0][:1], ' '.join(u), *q[0][2:]),)
         for i, k in enumerate(q): ps += ink(k, 1, f'{n}_ra:{i}')[0]
         if n in ROOF: b = (b[0], round(min(q[1] for p in ps for c in p.p for q in c[1:])-2.2*s))          # a sign hangs clear below the roof
         G[n+'_ra'] = dict(z, p=z['p']+ps, bot=b)

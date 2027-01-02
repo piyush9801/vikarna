@@ -36,6 +36,32 @@ The letters lean, and some change their shape, like the a.
 
 ![The word slant in English and in Hindi, upright and italic](documentation/page/06-italic.png)
 
+## How the letters are built
+
+### From circles, ovals and straight lines
+
+Circles and ovals come first, then the straight strokes. The numbers are thousandths of the type size.
+
+![The letters b and ka, built step by step from circles, ovals and straight lines](documentation/page/17-built.gif)
+
+### English
+
+Blue shows where a curve leaves its oval, so that it flows into the next stroke.
+
+![The construction of R, a, g, the ampersand, 5 and 2, with their sizes](documentation/page/18-built-english.png)
+
+### Hindi
+
+The letters hang from one bar. The pen is heavier at the top left and lighter at the bottom.
+
+![The construction of the Hindi letters tha, dha, gha, a, va and ha, with their sizes](documentation/page/19-built-hindi.png)
+
+### Where the eye corrects the circle
+
+Drawn as two plain ovals, the S leans back by 9.6 degrees. Its open ends are drawn wider, and it stands upright.
+
+![The letter S as two plain ovals, then with wider open ends in blue](documentation/page/20-corrected.gif)
+
 ## What it does
 
 ### It carries a name across a platform
@@ -193,6 +219,16 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 
 ## Changelog
 
+**Version 1.204, 2 January 2027**
+- New drawings of ठ, ध and घ. The neck of ठ stands to the right, like that of ट. The bowls of ध and घ are rounder. The letters joined from them follow: ठ्य ठ्ठ ट्ठ ठ्र, द्ध and द्घ
+- Smoother curves in इ ई ज झ भ म ख ल ह, in the figures ३ ५ ६ ९, in the sign ू and in most half letters, above all half प, ष and स before न
+- Small corners are gone from the italics of इ, ई and झ, and from the insides of G, e and c in Bold
+- Lines keep their length
+- On this page: how the letters are built
+
+<details>
+<summary><b>Earlier versions</b></summary>
+
 **Version 1.203, 31 December 2026**
 - Eighteen more Hindi letters join: छ्य ट्य ठ्य ड्य ढ्य ळ्य, ट्व ड्व छ्व, द्ग द्घ द्ब द्भ, ङ्क ङ्ग, ठ्ठ ळ्ळ and ह्ल, as in नाट्य, उद्घाटन and अद्भुत. Before, they showed a halant
 - The short र of Marathi and Nepali, as in वाऱ्या and गर्‍यो
@@ -202,9 +238,6 @@ Piyush Kumar and Aayush Kumar designed Vikarna. They used AI tools to assist wit
 - Heavy English weights are more even: the level bars of E, the middle of S, the waist of 8, the right stroke of v, and capitals beside small letters
 - Small faults repaired: hair-thin cuts in ख and ८ of Vikarna Title, the hook under द्वु, and the tail of ू under ह in Black
 - Lines keep their length, except where a word has इ, ई, झ, १ or one of the new joined letters
-
-<details>
-<summary><b>Earlier versions</b></summary>
 
 **Version 1.202, 29 December 2026**
 - Curves leave their stems more softly, as in n h m and u, and in the Hindi letters

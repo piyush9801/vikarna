@@ -1,7 +1,7 @@
 """the ends of the arms of the half letters: how much longer (e), how slanted the cut (s: -1 the lower corner leads, 1 the upper corner leads), and how far the next letter moves (d).
 data/arms.json holds one choice for every form for the whole range of weights: one figure for every weight, neighbours close to each other"""
 import json, math
-from outline import Path, poly, flat, lines; from deva import DATA, ROW
+from outline import Path, poly, flat, lines, split, at; from deva import DATA, ROW
 def corners(end, e, s):
     """the two corners of the end, moved: e along the way the arm runs, and s thicknesses of slant, half each"""
     a, b = end; l = math.hypot(b[0]-a[0], b[1]-a[1]) or 1; n = ((b[1]-a[1])/l, -(b[0]-a[0])/l)
@@ -10,8 +10,15 @@ def corners(end, e, s):
     return (a[0]+n[0]*ka, a[1]+n[1]*ka), (b[0]+n[0]*kb, b[1]+n[1]*kb)
 # pairs set by hand: the next letter begins with a soft curve (ease.py), so it stands a little closer here or a hair of white stays between the two. {T: {place of the weight: how far it moves}}
 HAND = {('dha.h', 'pa'): {'1': {0: -5}}, ('dha.h', 'pha'): {'1': {0: -6}}, ('la.h', 'pha'): {'1': {7: -31, 8: -30}},
+        # the end of the arm and two strokes of the next letter left a white speck between them
+        ('bha.h', 'ca'): {'0': {3: -4, 4: -4, 5: -5, 6: -7, 7: -3}, '1': {2: -4, 3: -4, 4: -3, 5: -4, 6: -3}}, ('ma.h', 'cha'): {'0': {0: -4, 1: -4, 2: -3, 3: -2, 5: -3, 6: -6, 7: -3}, '1': {0: -3, 1: -1}},
+        ('ma.h', 'dha'): {'0': {0: -4, 1: -4, 2: -3}, '1': {0: -6, 1: -4, 2: -2}}, ('ma.h', 'gha'): {'0': {1: -2, 2: -3, 3: -2}, '1': {1: -1, 2: -1}},
         # the arm of half ka lands on the corner of ya: in the heavy weights the corner looked out below it
         ('ka.h', 'ya'): {'1': {4: 20, 5: 22, 6: 23, 7: 22, 8: 25}, '0': {3: 12, 4: 17, 5: 18, 6: 19, 7: 21, 8: 22}}}
+# the same speck where the letters keep their places: the arm reaches deeper into the next letter. {pair: {drawing: how much longer, Thin to Black}}
+LONG = {('ma.h', 'ca'): {'0': (0, 0, 0, 0, 2, 8, 21, 15, 8), '1': (0, 0, 5, 5, 6, 20, 16, 12, 5)}, ('ssa.h', 'ha'): {'0': (0, 0, 0, 2, 6, 24, 12, 4, 0), '1': (0, 0, 0, 3, 18, 9, 3, 0, 0)}}
+# here only the lower corner of the arm reaches in, or the upper one comes out on the other side: how slanted the cut is
+LEAD = {('pa.h', 'ha'): {'0': (.14, .42, .22, .1, .03, .03, .03, 0, 0), '1': (.2, .34, .14, .07, .02, .02, 0, 0, 0)}}
 
 # halves whose arm ends inside the stroke of the next letter: before ga the end would come out again inside its bowl, as a thorn
 TUCK = {A: 'ga' for A in ('ca.h', 'gha.h', 'tha.h', 'dha.h', 'pa.h', 'pha.h', 'pha_n.h', 'ka.h', 'ka_n.h', 'ta.h', 'ya.h', 'ya_n.h', 'ssa.h')}
@@ -26,6 +33,10 @@ def load():
         for T in '01': q['d'][T][b] = [t.get(T, {}).get(i, v) for i, v in enumerate(q['d'][T].get(b, [0]*9))]
     for A, b in TUCK.items():
         q = z.setdefault(A, dict(cuts=[], to={}, d={'0': {}, '1': {}}, clean=[])); q['cuts'].append(b); q['to'][b] = len(q['cuts']); q['clean'] = [n for n in q.get('clean', ()) if n != b]
+        for T in '01': q['d'][T].setdefault(b, [0]*9)
+    for (A, b), e in [*LONG.items(), *LEAD.items()]:
+        q = z.setdefault(A, dict(cuts=[], to={}, d={'0': {}, '1': {}}, clean=[])); assert not q['to'].get(b), (A, b)
+        q['cuts'].append({T: [[0, -v] if (A, b) in LEAD else [v, 0] for v in e[T]] for T in '01'}); q['to'][b] = len(q['cuts']); q['clean'] = [n for n in q.get('clean', ()) if n != b]
         for T in '01': q['d'][T].setdefault(b, [0]*9)
     for A in RINGS:          # an arm that runs into a ring has an ending of its own there, thinner at the tip
         if A not in z: continue
@@ -82,8 +93,8 @@ def aimed(g, end, to):
             for h in (back, ahead):
                 if not any(same(h, e) for e in end) and abs(h[1]-u[1]) > 1: return u[0]+(u[0]-h[0])*(y-u[1])/(u[1]-h[1])-x, (x, y)
     raise ValueError('no edge found on the arm')
-def tucked(g, end, to, at, aim=None):
-    """the letter with both corners of its arm moved along their own edges into the middle of the stroke of the next letter, which starts at `at`. Same points as before, so it changes evenly with the weight. aim: a point of the next letter for the upper corner"""
+def tucked(g, end, to, at_, aim=None):
+    """the letter with both corners of its arm moved along their own edges into the middle of the stroke of the next letter, which starts at `at_`. Same points as before, so it changes evenly with the weight. aim: a point of the next letter for the upper corner"""
     ink = [flat(p, 16) for p in to['p'][:-1 if to.get('headline', True) else None]]; same = lambda a, b: abs(a[0]-b[0])+abs(a[1]-b[1]) < .2
     def inside(x, y): return any(sum((y0 > y) != (y1 > y) and x < x0+(y-y0)*(x1-x0)/(y1-y0) for (x0, y0), (x1, y1) in zip(o, o[1:]+o[:1])) % 2 for o in ink)
     out = [p.map(lambda *q: q) for p in g['p']]; new = [None, None]
@@ -94,15 +105,24 @@ def tucked(g, end, to, at, aim=None):
             if e is None or new[0]: continue
             j = j if q[j][0] != 'M' or not same(on[-1], on[0]) or i != n-1 else 1
             for k, c, h, side in ((e, i, q[i][2] if q[i][0] == 'C' else on[i-1], 0), (1-e, j, q[(j+1) % n][1] if q[(j+1) % n][0] == 'C' else on[(j+1) % n], 1)):
-                x, y = on[c]; dx, dy = x-h[0], y-h[1]; l = math.hypot(dx, dy); dx, dy = dx/l, dy/l; run = []
+                x, y = on[c]; dx, dy = x-h[0], y-h[1]; l = math.hypot(dx, dy); dx, dy = dx/l, dy/l; run = []; f = (c+1) % n
+                C = (on[c-1], *q[c][1:]) if side == 0 and q[c][0] == 'C' else (q[f][3], q[f][2], q[f][1], on[c]) if side == 1 and q[f][0] == 'C' else None; W_ = [(0., 1., x, y)]          # the edge that ends in this corner, and every place on it: how far back from the corner, and where
+                for u in range(399, -1, -1) if C else ():
+                    a, b = at(C, u/400)[0]; W_.append((W_[-1][0]+math.hypot(a-W_[-1][2], b-W_[-1][3]), u/400, a, b))
+                way = lambda t: next((z[1:] for z in W_ if z[0] >= -t), None) if C and t < 0 else (None, x+dx*t, y+dy*t)
                 for t in range(-240, 121):
-                    if inside(x+dx*t/2-at, y+dy*t/2): run.append(t/2)
+                    z = way(t/2)
+                    if z and inside(z[1]-at_, z[2]): run.append(t/2)
                     elif run: break
-                m = (run[0]+run[-1])/2 if run else 0; new[k] = (x+dx*m, y+dy*m); to_ = lambda v: (v[0]+dx*m, v[1]+dy*m)
-                if aim and y > end[1-k][1]: new[k] = (aim[0]+at, aim[1]); to_ = lambda v, sx=aim[0]+at-x, sy=aim[1]-y: (v[0]+sx, v[1]+sy)
-                if side == 0: q[c] = q[c][:-2]+(to_(q[c][-2]), new[k]) if q[c][0] == 'C' else (q[c][0], new[k])
+                m = (run[0]+run[-1])/2 if run else 0; u, *new[k] = way(m); new[k] = tuple(new[k]); to_ = lambda v: (v[0]+dx*m, v[1]+dy*m)
+                if aim and y > end[1-k][1]: u = None; new[k] = (aim[0]+at_, aim[1]); to_ = lambda v, sx=aim[0]+at_-x, sy=aim[1]-y: (v[0]+sx, v[1]+sy)
+                if u is not None and C:          # the corner goes back: the curve is cut there and keeps its bend
+                    D = split(C, 0., u)
+                    if side == 0: q[c] = ('C', *D[1:])
+                    else: q[c] = q[c][:-1]+(D[3],); q[f] = ('C', D[2], D[1], D[0])
+                elif side == 0: q[c] = q[c][:-2]+(to_(q[c][-2]), new[k]) if q[c][0] == 'C' else (q[c][0], new[k])
                 else:
-                    q[c] = q[c][:-1]+(new[k],); f = (c+1) % n
+                    q[c] = q[c][:-1]+(new[k],)
                     if q[f][0] == 'C': q[f] = ('C', to_(q[f][1]))+q[f][2:]
     return out, (new if new[0] and new[1] else None)
 def apply(G, J, T, wt):

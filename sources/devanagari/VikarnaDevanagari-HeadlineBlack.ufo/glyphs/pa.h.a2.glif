@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa.h.a2" format="2">
+  <advance width="1266"/>
+  <outline>
+    <contour>
+      <point x="100" y="1247" type="line"/>
+      <point x="100" y="715" type="line" smooth="yes"/>
+      <point x="101" y="580"/>
+      <point x="143" y="265"/>
+      <point x="504" y="265" type="curve" smooth="yes"/>
+      <point x="622" y="265"/>
+      <point x="945" y="288"/>
+      <point x="1210" y="374" type="curve" smooth="yes"/>
+      <point x="1210" y="374" type="line"/>
+      <point x="1210" y="661" type="line"/>
+      <point x="995" y="533"/>
+      <point x="667" y="469"/>
+      <point x="517" y="469" type="curve" smooth="yes"/>
+      <point x="441" y="469"/>
+      <point x="351" y="489"/>
+      <point x="350" y="653" type="curve" smooth="yes"/>
+      <point x="350" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1056" type="line"/>
+      <point x="1276" y="1056" type="line"/>
+      <point x="1276" y="1260" type="line"/>
+      <point x="-10" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

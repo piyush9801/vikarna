@@ -44,7 +44,9 @@
       <point x="1004" y="866"/>
       <point x="860" y="709"/>
       <point x="859" y="576" type="curve"/>
-      <point x="857" y="514" type="line"/>
+      <point x="858" y="555"/>
+      <point x="857" y="535"/>
+      <point x="857" y="514" type="curve"/>
     </contour>
     <contour>
       <point x="555" y="-53" type="line"/>

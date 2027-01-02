@@ -40,13 +40,15 @@
       <point x="1367" y="560" type="line"/>
       <point x="1413" y="514" type="line"/>
       <point x="1413" y="606" type="line"/>
-      <point x="1330" y="736"/>
-      <point x="1241" y="952"/>
-      <point x="1057" y="952" type="curve" smooth="yes"/>
-      <point x="938" y="952"/>
-      <point x="799" y="843"/>
-      <point x="799" y="588" type="curve" smooth="yes"/>
-      <point x="799" y="499" type="line"/>
+      <point x="1329" y="736"/>
+      <point x="1238" y="952"/>
+      <point x="1059" y="952" type="curve" smooth="yes"/>
+      <point x="937" y="952"/>
+      <point x="799" y="848"/>
+      <point x="799" y="583" type="curve" smooth="yes"/>
+      <point x="799" y="530"/>
+      <point x="798" y="527"/>
+      <point x="799" y="499" type="curve"/>
     </contour>
     <contour>
       <point x="507" y="-36" type="line"/>

@@ -9,20 +9,7 @@
       <point x="789" y="1247" type="line"/>
     </contour>
     <contour>
-      <point x="811" y="966" type="line"/>
-      <point x="567" y="929" type="line" smooth="yes"/>
-      <point x="262" y="882"/>
-      <point x="85" y="646"/>
-      <point x="85" y="428" type="curve" smooth="yes"/>
-      <point x="85" y="170"/>
-      <point x="388" y="45"/>
-      <point x="624" y="45" type="curve" smooth="yes"/>
-      <point x="633" y="45"/>
-      <point x="655" y="50"/>
-      <point x="655" y="72" type="curve" smooth="yes"/>
-      <point x="655" y="91"/>
-      <point x="637" y="106"/>
-      <point x="619" y="106" type="curve" smooth="yes"/>
+      <point x="619" y="106" type="line"/>
       <point x="421" y="106"/>
       <point x="152" y="203"/>
       <point x="152" y="423" type="curve" smooth="yes"/>
@@ -30,6 +17,14 @@
       <point x="314" y="827"/>
       <point x="580" y="869" type="curve" smooth="yes"/>
       <point x="799" y="904" type="line"/>
+      <point x="811" y="966" type="line"/>
+      <point x="567" y="929" type="line" smooth="yes"/>
+      <point x="262" y="882"/>
+      <point x="85" y="646"/>
+      <point x="85" y="428" type="curve" smooth="yes"/>
+      <point x="85" y="170"/>
+      <point x="388" y="45"/>
+      <point x="624" y="45" type="curve"/>
     </contour>
     <contour>
       <point x="595" y="45" type="line"/>
@@ -81,14 +76,14 @@
       <point x="710" y="-72"/>
       <point x="822" y="-207" type="curve"/>
       <point x="868" y="-167" type="line"/>
-      <point x="757" y="-32"/>
-      <point x="713" y="21"/>
-      <point x="646" y="84" type="curve"/>
+      <point x="698" y="38"/>
+      <point x="657" y="103"/>
+      <point x="616" y="89" type="curve"/>
     </contour>
     <contour>
-      <point x="606" y="84" type="line"/>
-      <point x="518" y="21"/>
-      <point x="458" y="-31"/>
+      <point x="620" y="90" type="line"/>
+      <point x="572" y="78"/>
+      <point x="472" y="-19"/>
       <point x="300" y="-167" type="curve"/>
       <point x="333" y="-207" type="line"/>
       <point x="492" y="-70"/>

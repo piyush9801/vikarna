@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ssa.h.a2" format="2">
+  <advance width="1252"/>
+  <outline>
+    <contour>
+      <point x="949" y="451" type="line"/>
+      <point x="285" y="964" type="line"/>
+      <point x="169" y="897" type="line"/>
+      <point x="833" y="384" type="line"/>
+    </contour>
+    <contour>
+      <point x="100" y="1247" type="line"/>
+      <point x="100" y="725" type="line" smooth="yes"/>
+      <point x="101" y="553"/>
+      <point x="168" y="286"/>
+      <point x="504" y="286" type="curve" smooth="yes"/>
+      <point x="633" y="286"/>
+      <point x="930" y="316"/>
+      <point x="1197" y="416" type="curve" smooth="yes"/>
+      <point x="1197" y="416" type="line"/>
+      <point x="1197" y="655" type="line"/>
+      <point x="1197" y="655" type="line" smooth="yes"/>
+      <point x="1050" y="566"/>
+      <point x="743" y="436"/>
+      <point x="519" y="436" type="curve" smooth="yes"/>
+      <point x="391" y="436"/>
+      <point x="323" y="487"/>
+      <point x="323" y="671" type="curve" smooth="yes"/>
+      <point x="323" y="1247" type="line"/>
+    </contour>
+    <contour>
+      <point x="-10" y="1056" type="line"/>
+      <point x="1262" y="1056" type="line"/>
+      <point x="1262" y="1260" type="line"/>
+      <point x="-10" y="1260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

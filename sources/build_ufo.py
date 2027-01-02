@@ -16,7 +16,7 @@ import letters
 from letters import FIT, FITB, ITAL, SLOPE, SWAP, WIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, VERSION = 'Vikarna', (1, 203)
+FAMILY, VERSION = 'Vikarna', (1, 204)
 REPO = 'https://github.com/piyush9801/vikarna'
 MAKER = 'Piyush Kumar'; DESIGNER = 'Piyush Kumar, Aayush Kumar'
 CUTS = [('', 1, 14), ('Title', 0, 48)]                    # the reading cut is the default
@@ -742,6 +742,7 @@ if __name__ == '__main__':
         for i, f in enumerate(fonts):
             more = R.get(('14', '48')[i//4], {}).get(('Thin', 'Regular', 'Bold', 'Black')[i%4], {}); kr = f.kerning; val = lambda a, b: next((kr[q] for q in ((a, b), (a, back[1].get(b)), (back[0].get(a), b), (back[0].get(a), back[1].get(b))) if q in kr), 0)
             kr.update({(cm[ord(p[0])], cm[ord(p[1])]): val(cm[ord(p[0])], cm[ord(p[1])])+more.get(p, 0) for p in pairs})
+    from lineup import lineup; put = lineup(fonts)[0]; print('smooth points put back on one line', len(put), 'in', len({q[0] for q in put}), 'glyphs')
     ys = []
     for f in fonts:
         def ext(n, dy=0):

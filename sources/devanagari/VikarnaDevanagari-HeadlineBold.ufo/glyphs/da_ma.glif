@@ -28,19 +28,24 @@
       <point x="744" y="644"/>
       <point x="539" y="645" type="curve" smooth="yes"/>
       <point x="375" y="645" type="line" smooth="yes"/>
-      <point x="332" y="645"/>
-      <point x="300" y="677"/>
+      <point x="334" y="645"/>
+      <point x="300" y="674"/>
       <point x="300" y="707" type="curve" smooth="yes"/>
-      <point x="300" y="761"/>
-      <point x="370" y="768"/>
+      <point x="300" y="756"/>
+      <point x="371" y="767"/>
       <point x="409" y="771" type="curve" smooth="yes"/>
-      <point x="776" y="803" type="line"/>
+      <point x="776" y="804" type="line"/>
     </contour>
     <contour>
       <point x="642" y="175" type="line"/>
       <point x="830" y="175" type="line"/>
       <point x="830" y="339" type="line"/>
       <point x="642" y="339" type="line"/>
+    </contour>
+    <contour>
+      <point x="719" y="336" type="line"/>
+      <point x="732" y="323" type="line"/>
+      <point x="732" y="336" type="line"/>
     </contour>
     <contour>
       <point x="489" y="408" type="curve" smooth="yes"/>
@@ -58,17 +63,17 @@
     </contour>
     <contour>
       <point x="642" y="196" type="line"/>
-      <point x="642" y="117"/>
-      <point x="535" y="83"/>
-      <point x="470" y="83" type="curve" smooth="yes"/>
-      <point x="427" y="83"/>
-      <point x="338" y="98"/>
-      <point x="338" y="155" type="curve" smooth="yes"/>
-      <point x="338" y="234"/>
-      <point x="445" y="268"/>
-      <point x="509" y="268" type="curve" smooth="yes"/>
-      <point x="553" y="268"/>
-      <point x="642" y="254"/>
+      <point x="642" y="129"/>
+      <point x="558" y="83"/>
+      <point x="466" y="83" type="curve" smooth="yes"/>
+      <point x="386" y="83"/>
+      <point x="338" y="116"/>
+      <point x="338" y="162" type="curve" smooth="yes"/>
+      <point x="338" y="221"/>
+      <point x="421" y="268"/>
+      <point x="516" y="268" type="curve" smooth="yes"/>
+      <point x="599" y="268"/>
+      <point x="642" y="233"/>
       <point x="642" y="195" type="curve"/>
     </contour>
     <contour>

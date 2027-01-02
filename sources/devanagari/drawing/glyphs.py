@@ -65,6 +65,35 @@ APART = {tuple(x) for x in json.load(open(DATA+'apart.json'))}          # the pa
 PAIRS = json.load(open(DATA+'pair-counts.json')); SET = {}          # how often two letters meet in Hindi; which letter an arm was laid level with
 def remap(p, f):
     z = Path(); z.hole = p.hole; z.p = [(c[0], *map(f, c[1:])) for c in p.p]; return z
+CUPS = [n+'.n.h' for n in ('ca', 'pa', 'ssa', 'gha', 'dha', 'ya', 'tha')]; soft_ = lambda t: 1-(1-min(1, max(0, t)))**2
+def follow(a, p, all_, e, mv, y0, y1, d0, d1):
+    """where an arm is laid a little lower or higher (its underside by d0, its top by d1), the stroke it grows out of goes along: all of it near the arm, less and less towards its far end. So no bump and no barb stays behind"""
+    on = [c[-1] for c in p.p]; lo = min(q[1] for q in on); hi = max(q[1] for q in on); near = lambda q, z: abs(q[0]-z[0])+abs(q[1]-z[1]) < .2
+    if a[:2] == 'sa':
+        if lo > y1+5: f = lambda q: q          # the headline
+        elif lo < y0-20: f = lambda q: mv(q) if mv(q) != q else (q[0], q[1]+(d0*soft_((q[1]-lo)/(y0-lo)) if q[1] < y0 else d0+(d1-d0)*min(1, (q[1]-y0)/(y1-y0))))
+        elif hi > y1+20: f = lambda q: mv(q) if mv(q) != q or q[1] <= y1 else (q[0], q[1]+d1*soft_((hi-q[1])/(hi-y1)))
+        else: f = mv
+        return [(c[0], *map(f, c[1:])) for c in p.p]
+    ends = [next((i for i, q in enumerate(on) if near(q, z)), None) for z in e]
+    if None in ends:
+        if a == 'ssa.n.h' and lo < y0 and hi > y1:          # the slanting stroke of ssa ends on that stroke
+            x_ = (min(q[0] for q in on)+max(q[0] for q in on))/2; b_ = min(c[-1][1] for z in all_ for c in z.p); return [(c[0], *[(q[0], q[1]+d0*soft_((q[1]-b_)/(y0-b_))) if q[0] > x_ else q for q in c[1:]]) for c in p.p]
+        return p.p
+    n = len(on)-(1 if near(on[0], on[-1]) else 0); c = [list(q) for q in p.p]; sg = lambda i: c[i] if i else (c[n] if len(c) > n else None)          # the piece that ends in point i
+    for i, other, y_, d in ((ends[0], ends[1], e[0][1], d1 if e[0][1] > e[1][1] else d0), (ends[1], ends[0], e[1][1], d1 if e[1][1] > e[0][1] else d0)):
+        i %= n; other %= n; w = -1 if (i+1) % n == other else 1; run = [i]
+        while len(run) < n and on[(run[-1]+w) % n][1] <= on[run[-1]][1]+.3: run.append((run[-1]+w) % n)
+        b_ = on[run[-1]][1]; g = lambda q: (q[0], q[1]+d*soft_((q[1]-b_)/max(1, y_-b_))); new = {}
+        for k, j in enumerate(run):
+            if k:
+                z = sg(j if w == 1 else run[k-1])
+                if z and z[0] == 'C': z[1:3] = [g(q) for q in z[1:3]]
+            new[j] = g(on[j])
+        for j, q in new.items():
+            c[j][-1] = q
+            if j == 0 and len(c) > n: c[n][-1] = q
+    return [tuple(q) for q in c]
 def level(G):
     """the dense letters have a little less weight, their level strokes too. Where an arm runs on into the level stroke of one letter, its top is laid on the top of that stroke, or a step of a few units shows"""
     SET.clear()          # what the weight before left behind does not belong to this one
@@ -83,8 +112,15 @@ def level(G):
             for p in g['p']:
                 z = Path(); z.hole = p.hole; ys = [q[1] for c in p.p for q in c[1:]]; y_ = min(ys)
                 if a[:2] == 'ja' and len(p.p) > 6: f = lambda q: (q[0], y_+(q[1]-y_)+(hi-y1)*max(0, (q[1]-y_)/(y1-y_))**1.4)          # the hook of ja hangs on the bar: it follows as a whole
+                elif a[:2] == 'sa' or a in CUPS: z.p = follow(a, p, g['p'], e, mv, y0, y1, lo-y0, hi-y1); out.append(z); continue
                 else: f = mv
-                z.p = [(c[0], *map(f, c[1:])) for c in p.p]; out.append(z)
+                z.p = [(c[0], *map(f, c[1:])) for c in p.p]
+                if f is mv:          # a curve that begins or ends on the arm goes along as a whole, or its first bit turns into a barb
+                    for i, c in enumerate(p.p):
+                        if c[0] != 'C' or not i: continue
+                        a_, b_ = p.p[i-1][-1][1], c[-1][1]; da, db = z.p[i-1][-1][1]-a_, z.p[i][-1][1]-b_
+                        if abs(a_-b_) > 1 and (da or db): z.p[i] = ('C', *[(q[0], q[1]+(db+(da-db)*min(1, max(0, (q[1]-b_)/(a_-b_))) if mv(q) == q else mv(q)[1]-q[1])) for q in c[1:3]], z.p[i][-1])
+                out.append(z)
             G[a] = dict(g, p=out, end=[mv(q) for q in e]); SET[a] = b
     q = [z for l in lines(G['ja']['p'][0]) for z in l]; hi = max(z[1] for z in q if z[0] < min(v[0] for v in q)+R_['v']); lo = hi-R_['h']*G['ja']['c']          # the top of the left end of ja, level with its bar
     for a in ('ta.j.h', 'na.j.h', 'na_n.j.h'):
@@ -200,7 +236,8 @@ def kern_feature(P, tag='kern', name='K'):
     f += f'feature {tag} {{\n  lookupflag IgnoreMarks;\n'+''.join(f'  pos @{name}L{i} @{name}R{j} {P[a[0], b[0]]};\n' for i, a in enumerate(L) for j, b in enumerate(R) if (a[0], b[0]) in P)+f'}} {tag};\n'; return f, len(L), len(R)
 def compose(T, wt=400):
     """every letter of the font for one cut and weight, before the i sign gets its widths: the letters, their codes, the full and half letters, the arch each needs, how far a half letter stands from the next"""
-    G = letters(T, wt); LG = latin((wt-100)/300 if wt < 400 else 1+(wt-400)/500, T); cm = {v: k for k, v in U.items()}; SQ = 48 if T else 45
+    G = letters(T, wt); G.update({n: dict(G[n], bot=(G[n]['bot'][0], G[n]['bot'][1]-k)) for n, k in (('ha_ya', 10), ('tta_va', 4), ('cha_va', 4)) if G.get(n, {}).get('bot')})          # here the sign hangs a little lower, or a white speck stays between its arch and the letter
+    LG = latin((wt-100)/300 if wt < 400 else 1+(wt-400)/500, T); cm = {v: k for k, v in U.items()}; SQ = 48 if T else 45
     for n, (u, m) in VOWEL.items(): A, B = G['a'], G[m]; G[n] = dict(p=A['p']+shift(B['p'], A['w']), w=A['w']+B['w'], top=A['w']+B['top']); cm[u] = n
     for n, (u, b, m) in OVER.items(): A = G[b]; G[n] = dict(A, p=A['p']+shift(G[m]['p'], A['top'])); cm[u] = n
     d = bounds(G['nukta']['p']); half = (d[2]-d[0])/2; mid = (d[1]+d[3])/2

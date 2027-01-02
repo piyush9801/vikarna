@@ -3,7 +3,7 @@ Nine weights, each in a reading cut (size 14) and a headline cut (size 48). Ever
 All drawings are made at once, because each glyph needs the same points in all of them"""
 import sys, os, re, math, json, shutil, numpy as np; from multiprocessing import Pool; from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.normpath(HERE+'/../../../tools/devanagari'))
-import space, grid; from grid import seat, kept, bend; from tidy import best; from ease import eased; from whole import plain; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
+import space, grid; from grid import seat, kept, bend; from tidy import best; from ease import eased; from fair import fair; from land import land; from whole import plain; from glyphs import compose, features, kern_feature, PAIRS; from deva import letters, IM, SLOPE; from match import match; from outline import Path, bounds, slant
 import ufoLib2; from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 C = [(T, w) for T in (1, 0) for w in range(100, 1000, 100)]; HOME = C.index((1, 400)); SIZE = {1: 14, 0: 48}
 BEND = {'opsz': {14: 14, 20: 16, 32: 32, 48: 48}, 'wght': {100: 20, 200: 33, 300: 50, 400: 70, 500: 80, 600: 91, 700: 104, 800: 137, 900: 170}}          # how the axes run, the same as in the Latin (sources/Vikarna.designspace), so that both can live in one font
@@ -77,10 +77,12 @@ def clean(q):
     import hashlib, pickle; f = f"{d}/{hashlib.sha1(repr(q).encode()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tidy.py'), 'rb').read()).hexdigest()}"
     if os.path.exists(f): return pickle.load(open(f, 'rb'))
     r = best(q)[0]; pickle.dump(r, open(f'{f}.{os.getpid()}', 'wb')); os.replace(f'{f}.{os.getpid()}', f); return r
-def drawn_(q): return eased(clean(q))          # the fewest points, then every curve grows out of its straight (ease.py)
+MOVE = np.array([1.6, 2, 2.6, 3.2, 3.6, 4.2, 4.8, 5.4, 6]*2)          # how far an edge may move while its bend is evened out, from Thin to Black
+STROKE = np.array([28, 45, 63, 80, 92, 105, 121, 139, 158, 20, 34, 50, 66, 78, 92, 108, 126, 148], float)          # how thick an upright is, from Thin to Black, reading cut and headline cut
+def drawn_(q): return fair(eased(clean(q)), MOVE, slope=SLOPE, stroke=STROKE)          # the fewest points, every curve grows out of its straight (ease.py), the bend changes slowly (fair.py)
 def finish(a):
     """one letter as points: hidden ends made plain (whole.py), then whole units"""
-    n, P = a; return n, [contour(*q) for q in (plain(P)[0] if P else [])]
+    n, P = a; return n, [contour(*q) for q in (plain(land(P, MOVE))[0] if P else [])]
 NUM = re.compile(r'(?<![\w.@:=,-])-?\d+(?![\w.:=,])'); VAR = re.compile(r':(-?\d+)(?=[\s)])')
 def doubled(fea):
     """every distance twice as large. Names, weights and sizes stay"""
@@ -94,7 +96,7 @@ CUT = {1: 'Text', 0: 'Headline'}; IT = 'Italic' if SLOPE else ''; FAMILY = 'Vika
 def master(a):
     """one drawing as an editable font source"""
     out, (T, w), order, codes, glyphs, rules = a; u = ufoLib2.Font(); i = u.info
-    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 203
+    i.familyName, i.styleName, i.unitsPerEm = FAMILY, f'{CUT[T]} {NAMES[w]}', 1000*K; i.ascender, i.descender, i.xHeight, i.capHeight = (v*K for v in (1080, -480, 540, 720)); i.versionMajor, i.versionMinor = 1, 204
     i.openTypeHheaAscender = i.openTypeOS2TypoAscender = 1080*K; i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -480*K; i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0; i.openTypeOS2WeightClass = w
     if IT: i.italicAngle = -9.46
     i.copyright = 'Copyright 2026 The Vikarna Project Authors (https://github.com/piyush9801/vikarna)'; i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'; i.openTypeNameLicenseURL = 'https://openfontlicense.org'

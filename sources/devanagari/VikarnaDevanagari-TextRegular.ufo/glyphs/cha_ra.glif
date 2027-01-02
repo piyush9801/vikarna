@@ -86,14 +86,14 @@
       <point x="868" y="-100"/>
       <point x="1017" y="-249" type="curve"/>
       <point x="1107" y="-159" type="line"/>
-      <point x="959" y="-12"/>
-      <point x="902" y="45"/>
-      <point x="819" y="114" type="curve"/>
+      <point x="881" y="67"/>
+      <point x="831" y="126"/>
+      <point x="778" y="130" type="curve"/>
     </contour>
     <contour>
-      <point x="725" y="114" type="line"/>
-      <point x="642" y="45"/>
-      <point x="585" y="-12"/>
+      <point x="766" y="130" type="line"/>
+      <point x="713" y="124"/>
+      <point x="662" y="65"/>
       <point x="437" y="-159" type="curve"/>
       <point x="527" y="-249" type="line"/>
       <point x="676" y="-100"/>

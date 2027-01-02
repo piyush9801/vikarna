@@ -19,18 +19,20 @@ def seat(F_, on, far=False):
     n = len(on); out = {}; D = []; same = [[any(on[k] and on[j % n] and abs(f[k][a]-f[j % n][a]) < .02 for f in F_ for j in (k-1, k+1)) for a in (0, 1)] for k in range(n)]          # an upright stays upright, a level edge level
     for m, W, _ in model():
         f = F_[m]; o = [(sum(D[j][k][0]*w for j, w in W.items()), sum(D[j][k][1]*w for j, w in W.items())) for k in range(n)]; q = [(u+R(x-u), v+R(y-v)) for (x, y), (u, v) in zip(f, o)]
-        J = [i for i in range(n) if on[i] and not (on[i-1] and on[(i+1) % n]) and bend(f[i-1], f[i], f[(i+1) % n]) < 1.5]; is_ = set(J)
+        twin = lambda i, j: on[i] and on[j] and math.dist(f[i], f[j]) < 1          # a straight piece that has no length in this weight: its two ends are one point, and what counts is the handle behind it
+        B = [(i-2) % n if twin(i, i-1) else (i-1) % n for i in range(n)]; N = [(i+2) % n if twin(i, (i+1) % n) else (i+1) % n for i in range(n)]
+        J = [i for i in range(n) if on[i] and not (on[B[i]] and on[N[i]]) and bend(f[B[i]], f[i], f[N[i]]) < 1.5]; is_ = set(J); fixed = {i for i in range(n) if B[i] != (i-1) % n or N[i] != (i+1) % n}
         for turn in range(6 if far else 4):
-            w = turn > 3; bad = [i for i in J if bend(q[i-1], q[i], q[(i+1) % n]) > (.5 if w else .25)]
+            w = turn > 3; bad = [i for i in J if bend(q[B[i]], q[i], q[N[i]]) > (.5 if w else .25)]
             if not bad: break
-            for k in dict.fromkeys(k % n for i in bad for k in (i, i-1, i+1)):
-                near = [i for i in ((k-1) % n, k, (k+1) % n) if i in is_]; x, y = q[k]; best = None
+            for k in dict.fromkeys(k for i in bad for k in (i, B[i], N[i]) if k not in fixed):
+                near = [i for i in J if k in (B[i], i, N[i])]; x, y = q[k]; best = None
                 D_ = (-2, -1, 0, 1, 2) if w and not on[k] else (-1, 0, 1)
                 for dx in (0,) if same[k][0] else D_:
                     for dy in (0,) if same[k][1] else D_:
                         c = (x+dx, y+dy); d = math.dist(c, f[k])
                         if d > (2.3 if w and not on[k] else 1.3): continue
-                        q[k] = c; v = sum(bend(q[i-1], q[i], q[(i+1) % n])**2 for i in near)+(.1 if w else .35)*d*d
+                        q[k] = c; v = sum(bend(q[B[i]], q[i], q[N[i]])**2 for i in near)+(.1 if w else .35)*d*d
                         if best is None or v < best[0]: best = v, c
                 q[k] = best[1] if best else (x, y)
         out[m] = q; D.append([(round(x-u), round(y-v)) for (x, y), (u, v) in zip(q, o)])
